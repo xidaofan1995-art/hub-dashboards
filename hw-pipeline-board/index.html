@@ -282,6 +282,9 @@ svg.chart rect.bar-anim{transition:y 1s cubic-bezier(.22,.8,.3,1),height 1s cubi
 .md table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:420px}
 .md th,.md td{border-bottom:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
 .md th{color:var(--ink3);font-weight:600}
+.review-files{display:flex;flex-wrap:wrap;gap:8px}
+.review-files .btn{flex:1 1 160px;justify-content:center;text-align:center;white-space:normal}
+.md .review-source{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0 0}
 @media (max-width:640px){.doc{padding:16px}}
 .ftabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:10px;background:var(--line2);margin-bottom:4px}
 .ftabs button{padding:8px 4px;border:0;border-radius:8px;background:none;color:var(--ink2);font-weight:600;font-size:12px;min-width:0;white-space:nowrap;transition:background .2s,color .2s}
@@ -502,8 +505,9 @@ function countUps(scope){
 
 /* ================= 视图切换 ================= */
 function route(){
-  const v=(location.hash||'#flow').slice(1);
+  const [v,query]=(location.hash||'#flow').slice(1).split('?',2);
   state.view=['flow','review','matrix','runs'].includes(v)?v:'flow';
+  if(state.view==='review'&&query)selectLinkedReview(new URLSearchParams(query));
   document.body.dataset.view=state.view;
   document.querySelectorAll('.view').forEach(s=>{const on=s.id==='v-'+state.view;s.hidden=!on;if(on){s.classList.remove('enter');void s.offsetWidth;s.classList.add('enter')}});
   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===state.view));
@@ -607,7 +611,7 @@ function renderInsp(swap){
    <div><h3>${esc(it.name)}</h3><div class="sub">${esc(objName)}</div></div>
    <div><span class="chip" style="background:var(--${k}-soft);color:var(--${k})"><i style="background:var(--${k})"></i>台账 · ${t}</span>${isBlocked(it.id)?' <span class="chip" style="background:var(--wait-soft);color:var(--wait)">待手动推进</span>':''}${sent?' <span class="chip" style="background:var(--run-soft);color:var(--run)">已提交 · 本地记录</span>':''}</div>
    ${it.summary?`<div class="sub" style="color:var(--ink2)">${esc(it.summary)}</div>`:''}
-   ${it.drive_url?`<div><a class="btn" href="${esc(it.drive_url)}" target="_blank" rel="noopener">原文（Drive）· ${esc(it.file_title||'交付物文件')}</a></div>`:it.archive_available?'<div class="sub">已归档 · 原文见 Drive 权威台账</div>':it.version?`<div class="sub">暂无交付物文件</div>`:''}
+   ${archiveButton(it)||(!it.version?'':'<div class="sub">暂无交付物文件</div>')}
    ${triHtml(it)}
    ${it.version?`<div class="cap">质量门</div>${gateHtml(it)}`:''}
    ${adv?`<div class="cap">立即推进</div>
@@ -631,7 +635,7 @@ function renderInsp(swap){
   };
   wireReceipt(box);
 }
-function goReview(id){state.sel=id;const it=byId[id];state.filter=state.sent.has(id)?'sent':(it&&it.status==='待审')?'wait':'all';state.full=innerWidth>1100;if(location.hash==='#review')route();else location.hash='#review'}
+function goReview(id){selectReviewItem(byId[id]);if(location.hash==='#review')route();else location.hash='#review'}
 
 
 /* ================= 立即推进 · 本地记录 ================= */
@@ -699,6 +703,108 @@ function renderBottom(){
 /* ================= 审阅视图 ================= */
 const REVSTAT=['已通过','待审'];
 function draftKey(it){return it.id+'@'+it.version}
+const archiveStorageKey='hw-board-private-archive-links-v1';
+const archiveLinks=new Map();
+const reviewTexts=new Map();
+const driveIdPattern=/^[A-Za-z0-9_-]{10,150}$/;
+try{
+  for(const [key,id] of JSON.parse(localStorage.getItem(archiveStorageKey)||'[]')){
+    if(typeof key==='string'&&typeof id==='string'&&driveIdPattern.test(id))archiveLinks.set(key,id);
+  }
+}catch(e){}
+function saveArchiveLinks(){
+  try{localStorage.setItem(archiveStorageKey,JSON.stringify([...archiveLinks]));return true;}
+  catch(e){return false;}
+}
+function driveLinkId(value){
+  try{
+    const url=new URL(value);
+    if(url.protocol!=='https:'||url.username||url.password||url.port)return '';
+    if(url.hostname==='drive.google.com'){
+      return (/^\/file\/d\/([A-Za-z0-9_-]{10,150})(?:\/|$)/.exec(url.pathname)||[])[1]||'';
+    }
+    if(url.hostname==='docs.google.com'){
+      return (/^\/document\/d\/([A-Za-z0-9_-]{10,150})(?:\/|$)/.exec(url.pathname)||[])[1]||'';
+    }
+  }catch(e){}
+  return '';
+}
+function archiveName(it){return it.file_title||`${it.id}-${it.name}-v${it.version}.md`;}
+function archiveId(it){return driveLinkId(it.drive_url)||archiveLinks.get(draftKey(it))||'';}
+function archiveButton(it){
+  const publishedUrl=driveLinkId(it.drive_url)?it.drive_url:'';
+  const id=archiveId(it);
+  if(id){
+    const href=publishedUrl||`https://drive.google.com/file/d/${id}/view`;
+    return `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">在 Drive 打开归档全文</a>`;
+  }
+  if(!it.archive_available)return '';
+  const query=encodeURIComponent(`title:${archiveName(it)}`);
+  return `<a class="btn" href="https://drive.google.com/drive/search?q=${query}" target="_blank" rel="noopener noreferrer">在 Drive 查找归档</a>`;
+}
+function selectReviewItem(it){
+  if(!it)return;
+  state.sel=it.id;
+  state.filter=state.sent.has(it.id)?'sent':it.status==='待审'?'wait':'all';
+  state.full=innerWidth>1100;
+}
+function selectLinkedReview(params){
+  const item=byId[params.get('item')];
+  if(!item||!item.version||!REVSTAT.includes(item.status))return;
+  selectReviewItem(item);
+  const id=params.get('archive')||'';
+  if(!item.archive_available||String(item.version)!==params.get('v')||!driveIdPattern.test(id))return;
+  archiveLinks.set(draftKey(item),id);
+  if(saveArchiveLinks()){
+    history.replaceState(history.state,'','#review?item='+encodeURIComponent(item.id));
+  }
+}
+function importArchiveLedger(raw){
+  const ledger=JSON.parse(raw);
+  if(ledger?.schema!=='hw-ledger/1'||!Array.isArray(ledger.items))throw new Error('请选择硬件流水线权威台账 JSON。');
+  const links=new Map();
+  for(const entry of ledger.items){
+    const item=byId[entry?.id];
+    if(!item?.version||entry.version!==item.version)continue;
+    const id=driveLinkId(entry.drive_url);
+    if(!id||(entry.drive_id&&entry.drive_id!==id))continue;
+    const key=draftKey(item);
+    if(links.has(key)&&links.get(key)!==id)throw new Error('台账中出现同一交付版本的不同归档链接。');
+    links.set(key,id);
+  }
+  if(!links.size)throw new Error('台账中未找到与当前看板版本匹配的归档。');
+  for(const [key,id] of links)archiveLinks.set(key,id);
+  return saveArchiveLinks();
+}
+function renderReviewReader(item){
+  const doc=$('doc');doc.hidden=!state.full;
+  const container=$('doc-body');
+  const key=draftKey(item);
+  const text=reviewTexts.get(key);
+  container.innerHTML=`<h2 style="margin-top:0">${esc(item.name)} · v${esc(item.version)}</h2>
+    ${archiveButton(item)}
+    ${!text?'<p class="muted" style="margin-top:8px">可在 Drive 直接阅读，或下载对应的 Markdown，导入后在此页阅读并评分。</p>':''}
+    <button type="button" class="btn" id="review-pick-file">${text?'更换本地文件':'导入本地 Markdown'}</button>
+    <input type="file" id="review-markdown-file" accept=".md,text/markdown,text/plain" hidden>
+    <p class="muted" id="review-file-message" role="status"></p>
+    ${text?'<pre class="review-source" tabindex="0"></pre>':''}`;
+  if(text)container.querySelector('.review-source').textContent=text;
+  const picker=$('review-markdown-file');
+  $('review-pick-file').onclick=()=>picker.click();
+  picker.onchange=async()=>{
+    const file=picker.files?.[0];
+    if(!file)return;
+    try{
+      if(file.name!==archiveName(item))throw new Error('请选择 '+archiveName(item)+'。');
+      const markdown=await file.text();
+      if(!markdown.trim())throw new Error('此文件为空，请重新选择。');
+      reviewTexts.set(key,markdown);
+      if(state.cur===item)renderReviewReader(item);
+    }catch(e){
+      if(state.cur===item)$('review-file-message').textContent=e.message;
+    }finally{picker.value='';}
+  };
+}
 function renderReview(){
   const all=ITEMS.filter(x=>x.version&&REVSTAT.includes(x.status));
   const waitL=all.filter(x=>x.status==='待审'&&!state.sent.has(x.id));
@@ -718,9 +824,9 @@ function renderReview(){
    <h1>${esc(cur.name)}</h1>
    <div class="kv"><div><div class="k">当前版本</div><div class="v">v${cur.version}</div></div><div><div class="k">生成者</div><div class="v">${avHtml(cur)} ${AVN[cur.producer]}</div></div><div><div class="k">质检结果</div><div class="v">G1 ${cur.check_passed?'通过':'—'} · G2 ${nz(cur.reviewer_score)?cur.reviewer_score+' 分':'缺评审'}</div></div><div><div class="k">台账状态</div><div class="v" style="color:var(--${k})">${t}</div></div></div>
    <div class="steps">${['本地未提交','已提交 · 待处理','已接收生效'].map((s2,i)=>`<div class="s${i}${(sent?1:cur.my_score?2:-1)===i?' on':''}">${i+1}. ${s2}</div>`).join('')}</div>
-   <p class="stdesc">${sent?'已提交，等待执行员下一班处理；处理前台账状态不变。':cur.summary||'尚未提交审批。'}</p>
-   ${cur.summary?`<p class="sub" style="color:var(--ink2);margin:10px 0 0">${esc(cur.summary)}</p>`:''}
-   <button type="button" class="btn fullbtn" id="fullbtn" aria-expanded="${state.full}">${state.full?'收起全文':'查看全文'}</button>`;
+   <p class="stdesc">${sent?'已保存本地记录。':esc(cur.summary||'尚未提交审批。')}</p>
+   <div class="review-files">${archiveButton(cur)}<button type="button" class="btn" id="fullbtn" aria-expanded="${state.full}" aria-controls="doc">${state.full?'收起本地阅读区':'在看板阅读全文'}</button></div>
+   ${cur.archive_available&&!archiveId(cur)?'<button type="button" class="btn" style="margin-top:8px" id="import-archive-ledger">从台账载入原文链接</button><input type="file" id="archive-ledger-file" accept=".json,application/json" hidden><p class="muted" role="status" id="archive-ledger-message"></p>':''}`;
   const d=state.drafts[draftKey(cur)]||{};
   const score=d.score!=null?d.score:(nz(cur.my_score)?cur.my_score:(nz(cur.self_score)?cur.self_score:75));
   const note=d.note!=null?d.note:(cur.status==='草稿'?'':'');
@@ -731,12 +837,31 @@ function renderReview(){
    <div class="cap">v${cur.version} · 当前版本评分</div>${triHtml(cur)}
    <div class="cap">质量门</div>${gateHtml(cur)}`;
   paintBars($('insp2'));
-  $('doc').hidden=!state.full;
-  $('doc-body').innerHTML=cur.drive_url?`<h2 style="margin-top:0">${esc(cur.name)} · ${esc(cur.objKey)} ${esc(cur.did)}</h2>${cur.summary?`<p>${esc(cur.summary)}</p>`:''}<p><a class="btn pri" href="${esc(cur.drive_url)}" target="_blank" rel="noopener">打开原文（Drive）· ${esc(cur.file_title||'交付物文件')}</a></p><p class="muted">全文在 Drive 原文里，本页只放摘要与链接，不复制全文。</p>`:'<p class="muted">这份交付物暂无文件：台账里没有 drive_url。</p>';
+  renderReviewReader(cur);
   $('inbox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;renderReview();updateBar()});
   $('inbox').querySelectorAll('.it[data-id]').forEach(b=>b.onclick=()=>{state.sel=b.dataset.id;state.full=innerWidth>1100;renderReview();updateBar()});
   $('inbox').querySelectorAll('.it[data-id]').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}});
-  const fb=$('fullbtn'); if(fb)fb.onclick=()=>{state.full=!state.full;renderReview();updateBar()};
+  const fb=$('fullbtn'); if(fb)fb.onclick=()=>{
+    state.full=!state.full;renderReview();
+    if(state.full)$('doc').scrollIntoView({block:'start'});
+  };
+  const ledgerPicker=$('archive-ledger-file');
+  if(ledgerPicker){
+    $('import-archive-ledger').onclick=()=>ledgerPicker.click();
+    ledgerPicker.onchange=async()=>{
+      const file=ledgerPicker.files?.[0];
+      if(!file)return;
+      try{
+        const saved=importArchiveLedger(await file.text());
+        if(state.cur!==cur)return;
+        renderReview();
+        if(!archiveId(cur))$('archive-ledger-message').textContent='本台账不包含这份交付物的当前版本。';
+        if(archiveId(cur))$toast(saved?'当前归档链接已保存在此浏览器。':'当前归档链接已载入本页。');
+      }catch(e){
+        if(state.cur===cur)$('archive-ledger-message').textContent=e.message;
+      }finally{ledgerPicker.value='';}
+    };
+  }
   const r=$('sc-r'),n=$('sc-n'),ta=$('sc-note');
   const saveDraft=()=>{state.drafts[draftKey(cur)]={score:r.value===''?null:+r.value,note:ta.value}};
   if(r)r.oninput=()=>{n.value=r.value;saveDraft()};
