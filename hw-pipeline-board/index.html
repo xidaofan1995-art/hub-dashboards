@@ -333,7 +333,8 @@ textarea.need{border-color:var(--back)!important;animation:shake .4s}
 /* 底部操作条（审阅视图） */
 .actbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--panel) 96%,transparent);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));backdrop-filter:blur(8px);box-shadow:0 -4px 16px rgba(17,19,24,.08);animation:barUp .4s cubic-bezier(.22,.8,.3,1) both}
 @keyframes barUp{from{transform:translateY(100%)}to{transform:none}}
-.actbar .ab-btns{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;max-width:1680px;margin:0 auto}
+.actbar .ab-btns{max-width:1680px;margin:0 auto}
+.actbar .ab-btns a{width:100%;text-decoration:none;justify-content:center}
 .actbar .btn{justify-content:center;padding:10px 6px;min-height:44px;font-size:13.5px;white-space:normal;text-align:center}
 .ab-msg{margin:0 auto 6px;max-width:1680px;font-size:12px;color:var(--ink2);overflow-wrap:anywhere}
 .ab-msg:empty{display:none}
@@ -363,6 +364,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <div class="sp"></div>
     <div class="status" id="status"><span class="pulse-dot" aria-hidden="true"></span><span id="status-t"><b style="color:var(--ink)">研究任务已恢复</b> · 每天两轮</span></div>
     <button type="button" class="btn pri" id="wake">刷新台账</button>
+    <a class="btn" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/" style="text-decoration:none">正式审批</a>
     <a class="btn" href="https://xidaofan1995-art.github.io/hub-dashboards/" style="text-decoration:none">⌂ 看板中心</a>
   </header>
   <p class="msg" id="wake-msg" aria-live="polite" hidden></p>
@@ -445,7 +447,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   </section>
 </div>
 
-<div class="actbar" id="actbar" hidden><p class="ab-msg" id="ab-msg" aria-live="polite"></p><div class="ab-btns"><button type="button" class="btn" data-a="save">保存意见</button><button type="button" class="btn bad" data-a="redo">退回修改</button><button type="button" class="btn okb" data-a="pass">通过并推进</button></div></div>
+<div class="actbar" id="actbar" hidden><p class="ab-msg" id="ab-msg"></p><div class="ab-btns"><a class="btn okb" id="official-review-item" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/">登录后正式审批</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -488,8 +490,7 @@ function depsMet(it){
 function advanceEligible(it){
   return it&&it.status!=='已通过'&&ENABLED.includes(it.did)&&depsMet(it);
 }
-const state={sel:'OP-HPS-001__D02',view:'flow',filter:'wait',sent:new Set(),drafts:{},full:false,confirmPass:null,logN:0};
-try{(JSON.parse(localStorage.getItem('hw-board-approvals-v1')||'[]')).forEach(id=>state.sent.add(id))}catch(e){}
+const state={sel:'OP-HPS-001__D02',view:'flow',filter:'wait',full:false,logN:0};
 
 const $toast=(t)=>{const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)};
 
@@ -603,13 +604,13 @@ function paintBars(box){requestAnimationFrame(()=>requestAnimationFrame(()=>{box
 function renderInsp(swap){
   const box=$('insp'),it=byId[state.sel];
   if(!it){box.innerHTML='<p class="empty">选择一个节点查看详情。下一批可派工的 5 项带「立即推进」。</p>';return}
-  const [k,t]=sv(it.status),sent=state.sent.has(it.id);
+  const [k,t]=sv(it.status);
   const adv=advanceEligible(it);
   const advRec=adv?getAdvance(it.id):null;
   const objName=it.obj_type==='category'?((CATS.find(c=>c.code===it.objKey)||{}).name||''):((PRODS.find(p=>p.key===it.objKey)||{}).name||it.objKey);
   box.innerHTML=`<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="mono muted" style="font-size:10.5px">${esc(it.id)}${it.version?' · v'+it.version:''}</span><span class="sp"></span>${it.version&&it.producer?`${avHtml(it)}<span class="muted" style="font-size:11px">${AVN[it.producer]}</span>`:''}</div>
    <div><h3>${esc(it.name)}</h3><div class="sub">${esc(objName)}</div></div>
-   <div><span class="chip" style="background:var(--${k}-soft);color:var(--${k})"><i style="background:var(--${k})"></i>台账 · ${t}</span>${isBlocked(it.id)?' <span class="chip" style="background:var(--wait-soft);color:var(--wait)">待手动推进</span>':''}${sent?' <span class="chip" style="background:var(--run-soft);color:var(--run)">已提交 · 本地记录</span>':''}</div>
+   <div><span class="chip" style="background:var(--${k}-soft);color:var(--${k})"><i style="background:var(--${k})"></i>台账 · ${t}</span>${isBlocked(it.id)?' <span class="chip" style="background:var(--wait-soft);color:var(--wait)">待手动推进</span>':''}</div>
    ${it.summary?`<div class="sub" style="color:var(--ink2)">${esc(it.summary)}</div>`:''}
    ${archiveButton(it)||(!it.version?'':'<div class="sub">暂无交付物文件</div>')}
    ${triHtml(it)}
@@ -738,7 +739,7 @@ function archiveButton(it){
 function selectReviewItem(it){
   if(!it)return;
   state.sel=it.id;
-  state.filter=state.sent.has(it.id)?'sent':it.status==='待审'?'wait':'all';
+  state.filter=it.status==='待审'?'wait':'all';
   state.full=innerWidth>1100;
 }
 function selectLinkedReview(params){
@@ -800,34 +801,25 @@ function renderReviewReader(item){
 }
 function renderReview(){
   const all=ITEMS.filter(x=>x.version&&REVSTAT.includes(x.status));
-  const waitL=all.filter(x=>x.status==='待审'&&!state.sent.has(x.id));
-  const sentL=all.filter(x=>state.sent.has(x.id));
-  const rest=all.filter(x=>!state.sent.has(x.id)&&x.status!=='待审');
-  const lists={wait:waitL,sent:sentL,all:[...waitL,...sentL,...rest]};
+  const waitL=all.filter(x=>x.status==='待审');
+  const approvedL=all.filter(x=>x.status==='已通过');
+  const lists={wait:waitL,approved:approvedL,all:[...waitL,...all.filter(x=>x.status!=='待审')]};
   const list=lists[state.filter]||waitL;
   const cur=list.find(x=>x.id===state.sel)||list[0]||null; state.cur=cur; if(cur)state.sel=cur.id;
   $('nb-wait').textContent=waitL.length||'';
-  $('inbox').innerHTML=`<div class="ftabs">${[['wait','待审',waitL.length],['sent','已提交',sentL.length],['all','全部',all.length]].map(([f,n,c])=>`<button type="button" data-f="${f}" aria-pressed="${state.filter===f}">${n} ${c}</button>`).join('')}</div>`+
-   (list.length?list.map((x,i)=>{const [k,t]=sv(x.status),sent=state.sent.has(x.id);
-     return `<div role="button" tabindex="0" class="it ${cur&&x.id===cur.id?'on':''}" style="--d:${i}" data-id="${x.id}"><div class="r1"><span class="dot" style="background:var(--${k})"></span><span>${esc(x.name)}</span></div><div class="meta"><span>${esc(x.objKey)} · ${esc(x.did)} v${x.version}</span>${avHtml(x)}</div><div class="meta"><span class="chip" style="background:var(--${k}-soft);color:var(--${k})">台账 · ${t}</span>${sent?'<span class="chip" style="background:var(--run-soft);color:var(--run)">已提交 · 待处理</span>':''}<span class="mono">自评 ${x.self_score??'–'} · 评审 ${x.reviewer_score??'—'}</span></div></div>`}).join(''):'<p class="empty">这一栏是空的。</p>');
+  $('inbox').innerHTML=`<div class="ftabs">${[['wait','待审',waitL.length],['approved','已通过',approvedL.length],['all','全部',all.length]].map(([f,n,c])=>`<button type="button" data-f="${f}" aria-pressed="${state.filter===f}">${n} ${c}</button>`).join('')}</div>`+
+   (list.length?list.map((x,i)=>{const [k,t]=sv(x.status);
+     return `<div role="button" tabindex="0" class="it ${cur&&x.id===cur.id?'on':''}" style="--d:${i}" data-id="${x.id}"><div class="r1"><span class="dot" style="background:var(--${k})"></span><span>${esc(x.name)}</span></div><div class="meta"><span>${esc(x.objKey)} · ${esc(x.did)} v${x.version}</span>${avHtml(x)}</div><div class="meta"><span class="chip" style="background:var(--${k}-soft);color:var(--${k})">台账 · ${t}</span><span class="mono">自评 ${x.self_score??'–'} · 评审 ${x.reviewer_score??'—'}</span></div></div>`}).join(''):'<p class="empty">这一栏是空的。</p>');
   $('inbox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;renderReview();updateBar()});
   if(!cur){$('dochead').innerHTML='<p class="empty">没有待审的交付物。</p>';$('insp2').innerHTML='';$('doc').hidden=true;updateBar();return}
-  const [k,t]=sv(cur.status),sent=state.sent.has(cur.id);
+  const [k,t]=sv(cur.status);
   $('dochead').innerHTML=`<div class="chips"><span class="chip">${esc(cur.objKey)}</span><span class="chip mono">${esc(cur.did)} · v${cur.version}</span></div>
    <h1>${esc(cur.name)}</h1>
    <div class="kv"><div><div class="k">当前版本</div><div class="v">v${cur.version}</div></div><div><div class="k">生成者</div><div class="v">${avHtml(cur)} ${AVN[cur.producer]}</div></div><div><div class="k">质检结果</div><div class="v">G1 ${cur.check_passed?'通过':'—'} · G2 ${nz(cur.reviewer_score)?cur.reviewer_score+' 分':'缺评审'}</div></div><div><div class="k">台账状态</div><div class="v" style="color:var(--${k})">${t}</div></div></div>
-   <div class="steps">${['本地未提交','已提交 · 待处理','已接收生效'].map((s2,i)=>`<div class="s${i}${(sent?1:cur.my_score?2:-1)===i?' on':''}">${i+1}. ${s2}</div>`).join('')}</div>
-   <p class="stdesc">${sent?'已保存本地记录。':esc(cur.summary||'尚未提交审批。')}</p>
+   <p class="stdesc">${esc(cur.summary||'')}</p>
    <div class="review-files">${archiveButton(cur)}<button type="button" class="btn" id="fullbtn" aria-expanded="${state.full}" aria-controls="doc">${state.full?'收起本地阅读区':'在看板阅读全文'}</button></div>
    ${cur.archive_available&&!archiveId(cur)?'<button type="button" class="btn" style="margin-top:8px" id="import-archive-ledger">从台账载入原文链接</button><input type="file" id="archive-ledger-file" accept=".json,application/json" hidden><p class="muted" role="status" id="archive-ledger-message"></p>':''}`;
-  const d=state.drafts[draftKey(cur)]||{};
-  const score=d.score!=null?d.score:(nz(cur.my_score)?cur.my_score:(nz(cur.self_score)?cur.self_score:75));
-  const note=d.note!=null?d.note:(cur.status==='草稿'?'':'');
-  $('insp2').innerHTML=`<div class="cap">我的评分与意见 · v${cur.version}</div>
-   <div class="scorer"><input type="range" id="sc-r" min="1" max="100" value="${score}" aria-label="评分" ${sent?'disabled':''}><input type="number" id="sc-n" min="1" max="100" inputmode="numeric" value="${d.score!=null||nz(cur.my_score)?score:''}" placeholder="${score}" aria-label="评分数值" ${sent?'disabled':''}></div>
-   <textarea id="sc-note" placeholder="意见。退回修改时必须写明原因，例如：第 6 节痛点证据太少，补电商差评" aria-label="意见" ${sent?'readonly':''}>${esc(note)}</textarea>
-   <p class="sub" style="margin:0">静态版：提交只保存在本页（localStorage），不写入真实审批 inbox；真实审批以台账为准。</p>
-   <div class="cap">v${cur.version} · 当前版本评分</div>${triHtml(cur)}
+  $('insp2').innerHTML=`<div class="cap">v${cur.version} · 当前版本评分</div>${triHtml(cur)}
    <div class="cap">质量门</div>${gateHtml(cur)}`;
   paintBars($('insp2'));
   renderReviewReader(cur);
@@ -855,41 +847,18 @@ function renderReview(){
       }finally{ledgerPicker.value='';}
     };
   }
-  const r=$('sc-r'),n=$('sc-n'),ta=$('sc-note');
-  const saveDraft=()=>{state.drafts[draftKey(cur)]={score:r.value===''?null:+r.value,note:ta.value}};
-  if(r)r.oninput=()=>{n.value=r.value;saveDraft()};
-  if(n)n.oninput=()=>{if(n.value!==''){r.value=Math.max(1,Math.min(100,+n.value||0))}saveDraft()};
-  if(ta)ta.oninput=()=>{ta.classList.remove('need');saveDraft()};
   updateBar();
 }
 function updateBar(){
-  const b=$('actbar'),it=state.view==='review'?state.cur:null;
+  const b=$('actbar'),it=state.view==='review'&&state.cur?.status==='待审'?state.cur:null;
   document.body.classList.toggle('hasbar',!!it);
-  if(!it){b.hidden=true;return}
-  b.hidden=false;
-  const sent=state.sent.has(it.id);
-  const approved=it.status==='已通过';
-  b.querySelectorAll('[data-a]').forEach(x=>{x.disabled=sent||approved});
-  const pass=b.querySelector('[data-a="pass"]');
-  pass.textContent=state.confirmPass===it.id?'确认通过并推进？':'通过并推进';
-  if(approved)$('ab-msg').textContent='已通过，无需重新审批。';
-  else if(sent)$('ab-msg').textContent='已保存在本页（本地记录），未写入真实审批 inbox。';
-  else if(!state.msg)$('ab-msg').textContent='';
+  b.hidden=!it;
+  if(!it)return;
+  const href=new URL('https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/');
+  href.searchParams.set('item',it.id);
+  $('official-review-item').href=href.href;
+  $('ab-msg').textContent='在正式审批页确认后，系统会出具回执。';
 }
-function submitReview(a){
-  const it=state.cur; if(!it||state.sent.has(it.id))return;
-  const ta=$('sc-note'),note=(ta?ta.value:'').trim();
-  if(a==='redo'&&!note){$('ab-msg').textContent='退回修改须先填写退回原因，执行员会按原因重写。';$('ab-msg').className='ab-msg err';if(ta){ta.classList.remove('need');void ta.offsetWidth;ta.classList.add('need');ta.focus()}return}
-  if(a==='pass'&&state.confirmPass!==it.id){state.confirmPass=it.id;$('ab-msg').textContent='再点一次「确认通过并推进」才会提交。';updateBar();setTimeout(()=>{state.confirmPass=null;updateBar()},5000);return}
-  state.confirmPass=null;state.sent.add(it.id);
-  try{localStorage.setItem('hw-board-approvals-v1',JSON.stringify([...state.sent]))}catch(e){}
-  const d=state.drafts[draftKey(it)];if(d&&d.score!=null)it.my_score=d.score;
-  $('ab-msg').textContent='';$('ab-msg').className='ab-msg';
-  $toast(a==='pass'?'已保存在本页（本地记录），未写入真实审批 inbox':a==='redo'?'退回原因已保存在本页（本地记录），未写入真实审批 inbox':'意见已保存在本页（本地记录）');
-  const nb=$('nb-wait');nb.classList.remove('pop');void nb.offsetWidth;nb.classList.add('pop');
-  renderReview();
-}
-$('actbar').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)submitReview(b.dataset.a)});
 
 /* ================= 矩阵 ================= */
 function renderMatrix(){
