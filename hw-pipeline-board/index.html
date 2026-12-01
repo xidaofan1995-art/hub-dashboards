@@ -364,7 +364,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <div class="sp"></div>
     <div class="status" id="status"><span class="pulse-dot" aria-hidden="true"></span><span id="status-t"><b style="color:var(--ink)">研究任务已恢复</b> · 每天两轮</span></div>
     <button type="button" class="btn pri" id="wake">刷新台账</button>
-    <a class="btn" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/" style="text-decoration:none">正式审批</a>
+    <a class="btn" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/?view=approval" style="text-decoration:none">正式审批</a>
     <a class="btn" href="https://xidaofan1995-art.github.io/hub-dashboards/" style="text-decoration:none">⌂ 看板中心</a>
   </header>
   <p class="msg" id="wake-msg" aria-live="polite" hidden></p>
@@ -447,7 +447,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   </section>
 </div>
 
-<div class="actbar" id="actbar" hidden><p class="ab-msg" id="ab-msg"></p><div class="ab-btns"><a class="btn okb" id="official-review-item" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/">登录后正式审批</a></div></div>
+<div class="actbar" id="actbar" hidden><p class="ab-msg" id="ab-msg"></p><div class="ab-btns"><a class="btn okb" id="official-review-item" href="https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/?view=approval">登录后正式审批</a></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -854,7 +854,7 @@ function updateBar(){
   document.body.classList.toggle('hasbar',!!it);
   b.hidden=!it;
   if(!it)return;
-  const href=new URL('https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/');
+  const href=new URL('https://simon-hardware-pipeline.xidaofan1995.chatgpt.site/?view=approval');
   href.searchParams.set('item',it.id);
   $('official-review-item').href=href.href;
   $('ab-msg').textContent='在正式审批页确认后，系统会出具回执。';
