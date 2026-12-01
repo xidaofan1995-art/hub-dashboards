@@ -393,7 +393,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
       <aside class="insp rise" style="--d:3" id="insp" aria-label="审阅检查器"></aside>
     </div>
     <div class="bottom" style="margin-top:12px">
-      <div class="pn rise" style="--d:3"><div class="ph"><b>RUN LOG</b><span class="livedot" aria-hidden="true"></span><span class="sp"></span><span>最近 6 条 · 台账运行记录共 38 条</span></div><div class="log" id="log"></div></div>
+      <div class="pn rise" style="--d:3"><div class="ph"><b>RUN LOG</b><span class="livedot" aria-hidden="true"></span><span class="sp"></span><span>最近 6 条 · 台账运行记录共 39 条</span></div><div class="log" id="log"></div></div>
       <div class="pn rise" style="--d:4"><div class="ph"><b>WORK ORDERS</b><span class="sp"></span><span id="wo-n"></span></div><div id="wo"></div></div>
       <div class="pn rise" style="--d:5"><div class="ph"><b>REVIEW QUEUE</b><span class="sp"></span>自评 · 评审</div><div id="rq"></div></div>
       <div class="pn rise" style="--d:6"><div class="ph"><b>SCORES</b><span class="sp"></span>自评 · 评审 · 你</div><div id="scores"></div></div>
@@ -435,9 +435,9 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <div class="panel" style="margin-top:12px"><h2>能力与说明 · 静态公开版</h2>
     <div style="font-size:12.5px;line-height:1.8;color:var(--ink2)">
     <div>· GitHub / Drive 连接器：已连接，可读台账与仓库。</div>
-    <div>· 台账读取：已实读 ledger-20261201-104200.json（2026-12-01 10:42），134 项（已通过 19 / 生成中 0 / 待生成 85 / 仅模板 30 / 待审 0 / 开放工单 0 / 已完成工单 14）。</div>
-    <div>· 推进请求：本页只记录在浏览器。请将回执发给 GPT 手动推进；定时运行只做研究。本轮已入账 5 条正式审批。</div>
-    <div>· 同步链路：Google Drive 权威台账 → GitHub Pages 静态快照。本轮已通过专用审批站核验正式回执。</div>
+    <div>· 台账读取：已实读 ledger-20261201-161040.json（2026-12-01 16:10），134 项（已通过 19 / 生成中 0 / 待生成 85 / 仅模板 30 / 待审 0 / 开放工单 0 / 已完成工单 14）。</div>
+    <div>· 推进请求：本页只记录在浏览器。请将回执发给 GPT 手动推进；定时轮接续桌面成果。此轮没有新增正式审批。</div>
+    <div>· 同步链路：Google Drive 权威台账 → GitHub Pages 静态快照。本轮已核对审批回执和去重索引。</div>
     <div>· 审批提交：通过「正式审批」入口确认，回执由主控同步至权威台账。</div>
     <div>· 所有者身份由私有正式审批站验证。</div>
     <div>· GitHub workflow_dispatch：连接器未提供。</div>
@@ -456,9 +456,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= 台账实读数据（快照） ================= */
-/* 来源：Google Drive「94-看板交接」ledger-20261201-104200.json，生成 2026-12-01 10:42:00，run gpt-recovery-20261201-103544。*/
+/* 来源：Google Drive「94-看板交接」ledger-20261201-161040.json，生成 2026-12-01 16:10:40，run gpt-desktop-20261201-160602。*/
 /* 本页为静态快照：主控读取 Drive 台账并发布，本页不自动同步、不写入任何外部系统。*/
-const META={ledger_file:'ledger-20261201-104200.json',generated_at:'2026-12-01 10:42:00',run_id:'gpt-recovery-20261201-103544',counts:{total:134,approved:19,generating:0,waiting:0,to_generate:85,template_only:30,open_work_orders:0,completed_work_orders:14},runs_total:38,inbox_consumed:'19/19'};
+const META={ledger_file:'ledger-20261201-161040.json',generated_at:'2026-12-01 16:10:40',run_id:'gpt-desktop-20261201-160602',counts:{total:134,approved:19,generating:0,waiting:0,to_generate:85,template_only:30,open_work_orders:0,completed_work_orders:14},runs_total:39,inbox_consumed:'19/19'};
 const STAGES=[[0,"品类机会",["D27"]],[1,"市场与需求",["D01","D02","D03","D04"]],[2,"概念与立项",["D05","D06","D07"]],[3,"设计开发",["D08","D09","D10","D11"]],[4,"供应链量产",["D12","D13","D14","D15"]],[5,"测试认证",["D16","D17","D18","D19"]],[6,"上市",["D20","D21","D22"]],[7,"运营迭代",["D23","D24","D25","D26"]]];
 const NAMES={"D27":"品类机会调研报告","D01":"市场调研报告","D02":"用户画像与场景地图","D03":"需求池与优先级","D04":"MRD","D05":"产品概念书","D06":"技术可行性评估","D07":"商业论证与项目章程","D08":"PRD","D09":"软硬件协同方案","D10":"BOM与目标成本","D11":"EVT/DVT验证报告","D12":"供应商评估与AVL","D13":"关键物料与备料计划","D14":"PVT试产报告","D15":"量产放行评审","D16":"测试计划与用例","D17":"可靠性测试报告","D18":"认证与合规清单","D19":"ESG要求","D20":"GTM计划","D21":"定价与渠道策略","D22":"售后与客服体系","D23":"数据看板与反馈闭环","D24":"版本路线图","D25":"风险登记册","D26":"召回预案"};
 const ST={'已通过':['ok','已通过'],'待生成':['todo','待生成'],'仅模板':['tpl','仅模板'],'待审':['wait','待审'],'生成中':['run','生成中'],'草稿':['back','已退回'],'缺资料':['back','缺资料']};
@@ -472,8 +472,8 @@ const ITEMS=[{"id":"CAM__D27","objKey":"CAM","obj_type":"category","cat_code":"C
 const BLOCKED=[];
 const BLOCKED_REASON="定时任务只做研究，相关正式交付待所有者手动推进";
 const ENABLED=['D27','D01','D02','D03','D04'];
-const RUNS=[{"time":"2026-12-01 10:42","source":"手动接续","result":"5 条正式审批已入账；摄像头补证已归档","note":"覆盖基站故障录像回退，并轻扫清洁机器人及洗护。"},{"time":"2026-11-30 19:36","source":"定时研究轮","result":"摄像头竞品补证1份；正式审批同步受阻","note":"核对3款配置，门锁与空气轻扫；未新增正式交付或审批。研究继续，下轮重试审批接入。"},{"time":"2026-11-30 19:36","source":"所有者手动启动","result":"本批 1 份交付完成待审","note":"需求研究已归档；等待所有者审阅。"},{"time":"2026-11-30 11:51","source":"所有者手动启动","result":"本批 3 份交付完成待审","note":"需求研究已归档；等待所有者审阅。"},{"time":"2026-11-30 11:08","source":"所有者手动启动","result":"摄像头研究优先；D04 v1 已归档待审","note":"接续原工单，完成市场需求文档；下一阶段由所有者决定。"},{"time":"2026-11-30 10:43","source":"所有者手动启动","result":"恢复每日两轮自动研究","note":"完成窗帘改造与空调控制器的桌面补证，整理 8 款竞品或替代方案。正式交付、审批和 D04 工单状态未变。"}];
-const RUNS_TOTAL=38;
+const RUNS=[{"time":"2026-12-01 16:10","source":"手动试跑定时流程","result":"CAM-001 桌面软硬件方案归档","note":"已完成录像降级用例和成本情景；下一步核供应线索。"},{"time":"2026-12-01 16:10","source":"手动接续","result":"5 条正式审批已入账；摄像头补证已归档","note":"覆盖基站故障录像回退，并轻扫清洁机器人及洗护。"},{"time":"2026-11-30 19:36","source":"定时研究轮","result":"摄像头竞品补证1份；正式审批同步受阻","note":"核对3款配置，门锁与空气轻扫；未新增正式交付或审批。研究继续，下轮重试审批接入。"},{"time":"2026-11-30 19:36","source":"所有者手动启动","result":"本批 1 份交付完成待审","note":"需求研究已归档；等待所有者审阅。"},{"time":"2026-11-30 11:51","source":"所有者手动启动","result":"本批 3 份交付完成待审","note":"需求研究已归档；等待所有者审阅。"},{"time":"2026-11-30 11:08","source":"所有者手动启动","result":"摄像头研究优先；D04 v1 已归档待审","note":"接续原工单，完成市场需求文档；下一阶段由所有者决定。"}];
+const RUNS_TOTAL=39;
 const SCORES_N={self:19,reviewer:18,my:12};
 const byId={}; ITEMS.forEach(i=>byId[i.id]=i);
 const itemOf=(k,d)=>byId[k+'__'+d];
@@ -537,12 +537,12 @@ function scoreBars(it){const v=[it.self_score,it.reviewer_score,it.my_score];if(
 
 function wsHtml(L,T,W,H){
   return `<div class="ws live" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">
-    <div class="wh"><span class="livetag"><i></i>SNAPSHOT</span><b>执行员工作区 · 快照</b><span class="mono muted">最近运行 gpt-recovery-20261201-103544 · 2026-12-01 10:42</span><span class="sp"></span><span class="muted">本轮研究完成</span></div>
+    <div class="wh"><span class="livetag"><i></i>SNAPSHOT</span><b>执行员工作区 · 快照</b><span class="mono muted">最近运行 gpt-desktop-20261201-160602 · 2026-12-01 16:10</span><span class="sp"></span><span class="muted">本轮研究完成</span></div>
     <div style="position:absolute;left:14px;right:14px;top:44px;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--ink2)">
-      <div>最近运行：<span class="mono">gpt-recovery-20261201-103544</span>（2026-12-01 10:42）</div>
+      <div>最近运行：<span class="mono">gpt-desktop-20261201-160602</span>（2026-12-01 16:10）</div>
       <div>5 条正式审批已入账，摄像头补证已归档。</div>
       <div>自动研究：北京时间每日 09:30 与 19:30。</div>
-      <div>摄像头自动研究继续，正式阶段由所有者手动推进。</div>
+      <div>摄像头桌面软硬件方案已归档，下轮接续公开供应线索。正式阶段由所有者手动推进。</div>
       <div class="muted">本页为静态快照，不模拟实时生成；主控发布新的 Drive 台账快照后更新。</div>
     </div></div>`;
 }
@@ -875,12 +875,12 @@ function renderMatrix(){
 /* ================= 运行 ================= */
 function renderRuns(){
   $('runs').innerHTML=RUNS.map((r,i)=>`<tr style="--d:${i}"><td class="mono">${esc(r.time.slice(5))}</td><td>${esc(r.source)}</td><td>${esc(r.result)}</td><td style="color:var(--ink2)">${esc(r.note)}</td></tr>`).join('');
-  const rn=$('runs-note');if(rn)rn.textContent='最近 6 条 · 台账运行记录共 38 条';
+  const rn=$('runs-note');if(rn)rn.textContent='最近 6 条 · 台账运行记录共 39 条';
   $('cats').innerHTML=CATS.map((c,i)=>{const d=catItem(c.code);return `<div class="catrow" style="--d:${i}"><span><b>${esc(c.name)}</b> <span class="mono muted">${esc(c.code)}</span><br><span class="muted">${esc(c.scope)}</span></span>${d?`<span class="chip" style="background:var(--${sv(d.status)[0]}-soft);color:var(--${sv(d.status)[0]})">${sv(d.status)[1]}</span>`:'<span class="chip">等下次运行</span>'}</div>`}).join('');
   renderLocalAdvances();
 }
 /* ================= 刷新 & 实时模拟 ================= */
-$('wake').onclick=()=>{const out=$('wake-msg');out.hidden=false;out.textContent='台账快照：ledger-20261201-104200.json · 生成 2026-12-01 10:42 · run gpt-recovery-20261201-103544。本页随主控发布更新。';};
+$('wake').onclick=()=>{const out=$('wake-msg');out.hidden=false;out.textContent='台账快照：ledger-20261201-161040.json · 生成 2026-12-01 16:10 · run gpt-desktop-20261201-160602。本页随主控发布更新。';};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(state.view==='flow')renderFlow()},180)});
 /* ================= 启动 ================= */
 $('nb-wait').textContent=ITEMS.filter(x=>x.status==='待审').length;
