@@ -435,7 +435,7 @@ body.hasbar .app{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <div class="panel" style="margin-top:12px"><h2>能力与说明 · 静态公开版</h2>
     <div style="font-size:12.5px;line-height:1.8;color:var(--ink2)">
     <div>· GitHub / Drive 连接器：已连接，可读台账与仓库。</div>
-    <div>· 台账读取：已实读 ledger-20261205-193333.json（2026-12-05 19:33），134 项（已通过 19 / 生成中 0 / 待生成 85 / 仅模板 30 / 待审 0 / 开放工单 0 / 已完成工单 14）。</div>
+    <div>· 台账读取：已实读 ledger-20261206-093545.json（2026-12-06 09:35），134 项（已通过 19 / 生成中 0 / 待生成 85 / 仅模板 30 / 待审 0 / 开放工单 0 / 已完成工单 14）。</div>
     <div>· 推进请求：本页只记录在浏览器。请将回执发给 GPT 手动推进；定时轮接续桌面成果。此轮没有新增正式审批。</div>
     <div>· 同步链路：Google Drive 权威台账 → GitHub Pages 静态快照。本轮已核对审批回执和去重索引。</div>
     <div>· 审批提交：通过「正式审批」入口确认，回执由主控同步至权威台账。</div>
@@ -456,9 +456,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= 台账实读数据（快照） ================= */
-/* 来源：Google Drive「94-看板交接」ledger-20261205-193333.json，生成 2026-12-05 19:33:33，run gpt-desktop-20261205-193109。*/
+/* 来源：Google Drive「94-看板交接」ledger-20261206-093545.json，生成 2026-12-06 09:35:45，run gpt-desktop-20261206-093226。*/
 /* 本页为静态快照：主控读取 Drive 台账并发布，本页不自动同步、不写入任何外部系统。*/
-const META={ledger_file:'ledger-20261205-193333.json',generated_at:'2026-12-05 19:33:33',run_id:'gpt-desktop-20261205-193109',counts:{total:134,approved:19,generating:0,waiting:0,to_generate:85,template_only:30,open_work_orders:0,completed_work_orders:14},runs_total:40,inbox_consumed:'19/19'};
+const META={ledger_file:'ledger-20261206-093545.json',generated_at:'2026-12-06 09:35:45',run_id:'gpt-desktop-20261206-093226',counts:{total:134,approved:19,generating:0,waiting:0,to_generate:85,template_only:30,open_work_orders:0,completed_work_orders:14},runs_total:40,inbox_consumed:'19/19'};
 const STAGES=[[0,"品类机会",["D27"]],[1,"市场与需求",["D01","D02","D03","D04"]],[2,"概念与立项",["D05","D06","D07"]],[3,"设计开发",["D08","D09","D10","D11"]],[4,"供应链量产",["D12","D13","D14","D15"]],[5,"测试认证",["D16","D17","D18","D19"]],[6,"上市",["D20","D21","D22"]],[7,"运营迭代",["D23","D24","D25","D26"]]];
 const NAMES={"D27":"品类机会调研报告","D01":"市场调研报告","D02":"用户画像与场景地图","D03":"需求池与优先级","D04":"MRD","D05":"产品概念书","D06":"技术可行性评估","D07":"商业论证与项目章程","D08":"PRD","D09":"软硬件协同方案","D10":"BOM与目标成本","D11":"EVT/DVT验证报告","D12":"供应商评估与AVL","D13":"关键物料与备料计划","D14":"PVT试产报告","D15":"量产放行评审","D16":"测试计划与用例","D17":"可靠性测试报告","D18":"认证与合规清单","D19":"ESG要求","D20":"GTM计划","D21":"定价与渠道策略","D22":"售后与客服体系","D23":"数据看板与反馈闭环","D24":"版本路线图","D25":"风险登记册","D26":"召回预案"};
 const ST={'已通过':['ok','已通过'],'待生成':['todo','待生成'],'仅模板':['tpl','仅模板'],'待审':['wait','待审'],'生成中':['run','生成中'],'草稿':['back','已退回'],'缺资料':['back','缺资料']};
@@ -472,7 +472,7 @@ const ITEMS=[{"id":"CAM__D27","objKey":"CAM","obj_type":"category","cat_code":"C
 const BLOCKED=[];
 const BLOCKED_REASON="定时任务只做研究，相关正式交付待所有者手动推进";
 const ENABLED=['D27','D01','D02','D03','D04'];
-const RUNS=[{"time":"2026-12-05 19:33","source":"桌面研究","result":"CAM-002 巴墨卖点与渠道草案已归档","note":"两地分别核入网、渠道和三年费用，实证待补。"},{"time":"2026-12-05 09:31","source":"桌面研究","result":"CAM-002 巴墨测试与合规计划已归档","note":"明确断网留证、低电、流量和两地准入的验收条件。"},{"time":"2026-12-04 22:01","source":"手动研究","result":"两项新品类机会及已通过品类后续研究已归档","note":"新增水务、厨电机会；窗帘、空调与人存接续下游验证。"},{"time":"2026-12-04 19:38","source":"桌面研究","result":"CAM-002 整机与核心器件供应候选已归档","note":"巴西、墨西哥保留分国配置候选，单模组仍需整机、证书及入网证据。"},{"time":"2026-12-04 09:43","source":"桌面研究","result":"CAM-002 软硬件协同与低电留证方案已归档","note":"对照太阳能与外部供电，明确弱网／低电时的留证边界。下一步核供应候选。"},{"time":"2026-12-03 19:31","source":"桌面研究","result":"CAM-002 4G接入与离线留证需求已归档","note":"分别记录入网、离线留证与重连补报；下一步软硬件协同。"}];
+const RUNS=[{"time":"2026-12-06 09:35","source":"桌面研究","result":"CAM-003 隐私与临时授权需求已归档","note":"完成遮罩和撤权的桌面需求。下一步为软硬件协同。"},{"time":"2026-12-05 19:33","source":"桌面研究","result":"CAM-002 巴墨卖点与渠道草案已归档","note":"两地分别核入网、渠道和三年费用，实证待补。"},{"time":"2026-12-05 09:31","source":"桌面研究","result":"CAM-002 巴墨测试与合规计划已归档","note":"明确断网留证、低电、流量和两地准入的验收条件。"},{"time":"2026-12-04 22:01","source":"手动研究","result":"两项新品类机会及已通过品类后续研究已归档","note":"新增水务、厨电机会；窗帘、空调与人存接续下游验证。"},{"time":"2026-12-04 19:38","source":"桌面研究","result":"CAM-002 整机与核心器件供应候选已归档","note":"巴西、墨西哥保留分国配置候选，单模组仍需整机、证书及入网证据。"},{"time":"2026-12-04 09:43","source":"桌面研究","result":"CAM-002 软硬件协同与低电留证方案已归档","note":"对照太阳能与外部供电，明确弱网／低电时的留证边界。下一步核供应候选。"}];
 const RUNS_TOTAL=40;
 const SCORES_N={self:19,reviewer:18,my:12};
 const byId={}; ITEMS.forEach(i=>byId[i.id]=i);
@@ -542,7 +542,7 @@ function wsHtml(L,T,W,H){
       <div>最近运行：<span class="mono">gpt-desktop-20261203-192849</span>（2026-12-03 19:31）</div>
       <div>5 条正式审批已入账，摄像头补证已归档。</div>
       <div>自动研究：北京时间每日 09:30 与 19:30。</div>
-      <div>摄像头巴西、墨西哥卖点与渠道草案已归档。正式阶段由所有者手动推进。</div>
+      <div>摄像头安心看护的隐私与临时授权需求已归档。正式阶段由所有者手动推进。</div>
       <div class="muted">本页为静态快照，不模拟实时生成；主控发布新的 Drive 台账快照后更新。</div>
     </div></div>`;
 }
@@ -880,7 +880,7 @@ function renderRuns(){
   renderLocalAdvances();
 }
 /* ================= 刷新 & 实时模拟 ================= */
-$('wake').onclick=()=>{const out=$('wake-msg');out.hidden=false;out.textContent='台账快照：ledger-20261205-193333.json · 生成 2026-12-05 19:33 · run gpt-desktop-20261205-193109。本页随主控发布更新。';};
+$('wake').onclick=()=>{const out=$('wake-msg');out.hidden=false;out.textContent='台账快照：ledger-20261206-093545.json · 生成 2026-12-06 09:35 · run gpt-desktop-20261206-093226。本页随主控发布更新。';};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(state.view==='flow')renderFlow()},180)});
 /* ================= 启动 ================= */
 $('nb-wait').textContent=ITEMS.filter(x=>x.status==='待审').length;
