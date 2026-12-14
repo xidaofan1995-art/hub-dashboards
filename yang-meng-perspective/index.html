@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>阳萌 · 思维操作系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdfdfb;
+        --surface: #ffffff;
+        --surface-2: #f4f4ef;
+        --ink: #1c1f1d;
+        --ink-2: #454b47;
+        --ink-3: #767d78;
+        --line: #e3e4dc;
+        --accent: #0e5f4d;
+        --accent-soft: #e7f1ec;
+        --accent-ink: #0a4638;
+        --warn-bg: #faf3e3;
+        --warn-line: #e6d3a3;
+        --warn-ink: #6d5518;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141615;
+          --surface: #1c1f1e;
+          --surface-2: #222625;
+          --ink: #eceee9;
+          --ink-2: #b9beb8;
+          --ink-3: #8b918a;
+          --line: #313633;
+          --accent: #4cc2a4;
+          --accent-soft: #173028;
+          --accent-ink: #8fd8c3;
+          --warn-bg: #2c2513;
+          --warn-line: #57471f;
+          --warn-ink: #e3c87e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .page { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      .back { margin: 0 0 14px; }
+      .back a {
+        display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600;
+        text-decoration: none;
+      }
+      .hero { padding: 52px 0 40px; border-bottom: 1px solid var(--line); }
+      .brandline {
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        font-size: 13px; letter-spacing: .14em; color: var(--ink-3);
+        text-transform: uppercase; margin-bottom: 26px;
+      }
+      .brandline strong { color: var(--accent); font-weight: 700; letter-spacing: .14em; }
+      .hero h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.3; font-weight: 900; margin: 0 0 18px;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 28px; max-width: 40em; }
+      .hero .lede strong { color: var(--ink); }
+      .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        font-size: 13.5px; padding: 7px 14px; border: 1px solid var(--line);
+        border-radius: 999px; background: var(--surface); color: var(--ink-2);
+      }
+      .chip b { color: var(--accent); font-weight: 700; }
+      .disclaimer {
+        margin-top: 22px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 10px; padding: 14px 18px; font-size: 14px; color: var(--warn-ink);
+      }
+      section { padding: 42px 0 6px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 24px; font-weight: 700; margin: 0 0 6px; line-height: 1.4;
+      }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .bio p { margin: 0 0 14px; font-size: 15.5px; color: var(--ink-2); }
+      .bio p strong { color: var(--ink); }
+      .bio .years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .bio .years span {
+        font-size: 13px; padding: 5px 12px; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-2);
+      }
+      .bio .years b { color: var(--accent-ink); }
+      .flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .flow li {
+        display: flex; gap: 18px; padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .flow li:last-child { border-bottom: none; }
+      .flow .num {
+        counter-increment: step; flex: 0 0 auto;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 16px; margin-top: 2px;
+      }
+      .flow .num::before { content: counter(step); }
+      .flow h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 700; }
+      .flow p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+      .flow .src { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+      .models { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .model {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 20px 22px;
+      }
+      .model h3 { margin: 0 0 6px; font-size: 16.5px; font-weight: 700; }
+      .model .one { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); }
+      .model p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+      .model p:last-child { margin-bottom: 0; }
+      .model .lbl { font-weight: 700; color: var(--accent-ink); font-size: 13px; }
+      .heur { list-style: none; margin: 0; padding: 0; }
+      .heur li {
+        display: flex; gap: 14px; padding: 13px 0;
+        border-bottom: 1px solid var(--line); font-size: 15.5px;
+      }
+      .heur li:last-child { border-bottom: none; }
+      .heur .k {
+        flex: 0 0 auto; font-family: "Noto Serif SC", serif; font-weight: 700;
+        color: var(--accent); font-size: 16px; white-space: nowrap;
+      }
+      .heur small { display: block; color: var(--ink-3); font-size: 13.5px; margin-top: 2px; }
+      .myth { margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+      .myth .wrong { margin: 0 0 6px; font-size: 15px; color: var(--ink-2); }
+      .myth .wrong b { color: var(--ink); }
+      .myth .right { margin: 0; font-size: 15px; }
+      .myth .right b { color: var(--accent-ink); }
+      .myth .src { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+      .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .case {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 18px 20px;
+      }
+      .case .yr { font-size: 12.5px; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+      .case h3 { margin: 4px 0 8px; font-size: 16px; font-weight: 700; }
+      .case p { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+      .case p:last-child { margin-bottom: 0; }
+      .case .lbl { font-weight: 700; color: var(--ink); font-size: 13px; }
+      blockquote {
+        margin: 0 0 16px; padding: 16px 20px;
+        border-left: 3px solid var(--accent); background: var(--surface-2);
+        border-radius: 0 10px 10px 0; font-size: 15.5px;
+      }
+      blockquote p { margin: 0 0 6px; }
+      blockquote cite { font-size: 13px; color: var(--ink-3); font-style: normal; }
+      .tensions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .tension {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 18px 20px;
+      }
+      .tension h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+      .tension p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+      .note {
+        margin-top: 16px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--warn-ink);
+      }
+      .sources { font-size: 14px; color: var(--ink-2); line-height: 1.9; }
+      .sources a { color: var(--accent); text-decoration: none; }
+      footer {
+        margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--ink-3);
+      }
+      footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+      @media (max-width: 640px) {
+        .page { padding: 0 16px 56px; }
+        .hero { padding: 36px 0 30px; }
+        .models, .cases, .tensions { grid-template-columns: 1fr; }
+        section { padding: 34px 0 4px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="https://hub.hevoy.cn/">← 返回看板中心</a></p>
+
+      <header class="hero">
+        <div class="brandline"><strong>女娲 · 人物蒸馏</strong><span>阳萌 · 安克创新创始人</span></div>
+        <h1>从细分人群上创造<br /><span class="hl">独特的价值</span>。</h1>
+        <p class="lede">
+          阳萌的打法一句话：<strong>在浅海里做几十个中小品类的“第三类公司”</strong>。
+          安克常被叫“海外的小米”，但产品比市面均价贵 20% 甚至 30%，靠品质撑到 4.5 星以上——前十年就是一家 5 系公司。
+          这一页是他公开言行的思维提炼：7 个招式、6 个心智模型、10 条启发式、9 个案例。
+        </p>
+        <div class="hero-facts">
+          <span class="chip">蒸馏时间：<b>2026-11-30</b> · 快速档</span>
+          <span class="chip">来源：<b>18 个</b> URL，一手占比 60/88</span>
+          <span class="chip">核心材料：<b>3 小时 37 分</b>访谈转录（779 段）</span>
+        </div>
+        <div class="disclaimer">下面是按阳萌公开的言行提炼出来的视角，不是他本人。原话都带出处，拿不准的不加引号；推断会说明是推断。想直接用这套视角对话，说“用阳萌的视角”即可。</div>
+      </header>
+
+      <section class="bio">
+        <div class="sec-head">
+          <h2>我是谁</h2>
+          <p>1982 年生，长沙雅礼中学、北大计算机，UT Austin 读博未读完，Google 五年，2011 年创业做安克。</p>
+        </div>
+        <p>读博时做的都是很小的数据集，两万篇路透社文章上抠一两个点，感觉不到价值。2005 年去 Google 实习，发现从四十亿张网页上做算法，改变千分之一的搜索都是很大的数字，就没回去读博士，2006 年留在 Google 干了五年，拿过 Founder's Award——那是集体的奖，不是个人奖。</p>
+        <p>2011 年离开 Google 创业，妈妈给了 300 万做天使投资，后来她把钱要回去了，没拿股份。搭档赵东平是 ESFJ，我是 INTP，性格完全相反，搭档十五年，并排坐工位。“这公司如果没有东平的话，应该已经死了。”第一个爆品是 2013 年的口红充电宝，卖了几百万台。</p>
+        <p>2020 年提出浅海战略，两年从 1600 人扩到 4000 人，建了 27 个产品团队，结果 2022 年系统性地失败了，快 20 条线打不赢外面的独角兽。那是我创业以来第一次遇到真正的挫折，非常痛苦，我开始冥想。后来我明白，问题不在流程方法，而在公司没有清楚的使命、愿景和价值观。2023 年在南沙定下来：搭一个平台，叫“创造者的乐园”，让想创造东西的人能在里面成功，又不用承担创业的巨大风险和痛苦。</p>
+        <p>我现在想做的事很清楚：把安克做成一家第三类公司——做几十个中小品类，像索尼、宝洁、耐克、德州仪器那样。AI 时代来了，几乎所有的硬件都值得用 AI 重做一遍，但客户不关心 AI，客户关心体验变好。</p>
+        <div class="years">
+          <span><b>2005</b> · 辍学留 Google</span>
+          <span><b>2011</b> · 创业做安克</span>
+          <span><b>2013</b> · 口红充电宝</span>
+          <span><b>2020</b> · 浅海战略</span>
+          <span><b>2022</b> · 扩张受挫</span>
+          <span><b>2023</b> · 南沙定方向</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>我怎么动手：7 个招式</h2>
+          <p>遇到新机会、新品类、新组织问题时，他惯常先做的七件事。</p>
+        </div>
+        <ol class="flow">
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>先分人群，再定产品</h3>
+              <p>遇到新机会先别问市场有多大。把人群按消费习惯分成 1 / 3 / 5 / 7 四系——1 系买最便宜能用的，3 系买性价比最好的，5 系要稳定好品质愿付一定溢价，7 系要最贵最好的；再看场景。定下来这是几系的人群、什么场景，再谈产品。</p>
+              <span class="src">例子：2011 年决定做产品时，问自己究竟是希望把东西卖得更贵还是更便宜，答案是更贵，于是专攻愿意为品质支付溢价的 iPhone 用户。—— 36氪出海专访，2023-06</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>把具体问题抽象一下再决策</h3>
+              <p>争论卡在具体细节上，或者两个选择看起来都对时，停下来抽象——去掉噪音和扰动，保留长期不变的东西，再基于它们构建战略或决策。把行为写下来，归纳出框架。</p>
+              <span class="src">例子：判断英伟达，先从抽象角度解释：GPU 是算法范式交替过程的中间产物，开启了新时代，但新时代真正降临的时候，它作为中间产物又很可能被新的时代吞噬。—— 极客公园对谈，2024-03-26</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>汇报和体感不一致时，亲自到一线坐下来</h3>
+              <p>会上听着都挺好，但心里觉得不对劲时，不追问、不加会，直接去一线跟团队每天坐在一起，看真实情况：产品有没有竞争力、人有没有心气。</p>
+              <span class="src">例子：2022 年接管一个事业部，7 条产品线、350 个产研同事。会上他们都说很有信心，每天坐过去才发现产品打架、没竞争力、人浮于事，白天办公室人还稍微多一点，一过晚上 6 点人就很少，本质上大家觉得打不赢。—— 36氪专访，2024</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>不走捷径，让评分倒逼品质</h3>
+              <p>有办法可以快速把数字做漂亮时，不做违规和越界的事。不要刷评刷单，让真实的评分倒逼产品经理和研发把品质做到位。</p>
+              <span class="src">例子：安克一直不刷评不刷单，产品在网上通常是 4.5 星甚至更高，“你要这个产品能做到 4.5 星的话，其实你就在倒逼你的产品经理和研发团队把这个产品的品质做到特别好”。—— 微博访谈，2026-11，约 1636 秒处</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>大决策先算赌性刻度，不全押也不空仓</h3>
+              <p>面对要下注的机会，先问自己：假设有 1000 万，这个项目投多少？最冒险是加杠杆全赌进去，另一个极端是一分钱不出。我在中间，出个五六百万。每一步看起来保守，拉长时间是持续向前、不断放大的激进。</p>
+              <span class="src">例子：创业选品类，一开始选的是 Easy 模式，打得很好再打 Medium，现在想打 Hard。不是一上来就打最难的。—— 微博访谈，2026-11，约 2757 秒处</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>定期退后一步，问公司要成为什么样的公司</h3>
+              <p>公司到了一个台阶，惯性推着往前走时，停下来开战略研讨，先定一个问题：我们到底要成为一家什么样的公司？把答案写成使命愿景价值观，让几千人对齐。</p>
+              <span class="src">例子：2023 年南沙讨论，答案是搭一个平台——“创造者的乐园”。2024 年报使命定为“极致创新，激发可能”，愿景是“搭建一个互相激发的创造者乐园，成为全球消费者热爱的品牌”。—— 晚点专访，2026；2024 年报</span>
+            </div>
+          </li>
+          <li>
+            <div class="num"></div>
+            <div>
+              <h3>给创造者独当一面的机会，分大头</h3>
+              <p>组织变大、决策开始堵在我这里时，把决策权分下去。事业部下面长出产品线，销售区域长出商业线，绝大部分细节授权给产品线决策；分配上创造者拿 7、股东拿 3。</p>
+              <span class="src">例子：“公司有很多独当一面的机会……能让他独当一面的机会其实就是他成长的最好的方式”；“我们说创造者拿 7，股东拿 3……在 AI 时代……人就是创造者们，依然是价值创造的主体”。—— 微博访谈，2026-11，约 8697 秒、10017 秒处</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>我用什么看世界：6 个心智模型</h2>
+          <p>每个模型都写了“什么时候不灵”——这是这套视角最值钱的部分。</p>
+        </div>
+        <div class="models">
+          <div class="model">
+            <h3>人群细分先于一切</h3>
+            <p class="one">所有的有价值的商业都是从人群细分开始；为细分人群的确定场景创造独特的价值。</p>
+            <p><span class="lbl">怎么用：</span>任何新品类、新市场，先画人群和场景，再谈产品和技术。奶茶（蜜雪冰城→喜茶）和汽车（QQ→比亚迪→大众→BBA）都按 1 / 3 / 5 / 7 分层；乔布斯 1996 年回苹果，先把人群切成专业用户和普通用户、场景切成移动和桌面，两个人群×两个场景切出四个产品坑位。</p>
+            <p><span class="lbl">什么时候不灵：</span>人群本身在被技术重造的时候——比如 AI 正在创造全新的使用场景和人群，这时只盯着既有人群会错过新大陆；以及 2022 年的教训：人群和技术都对，也不等于能赢，还缺 1 号位和底层技术积累。</p>
+          </div>
+          <div class="model">
+            <h3>浅海战略与第三类公司</h3>
+            <p class="one">超级品类是深海，中小品类是浅海；做几十个中小品类的第三类公司，比追超级品类更适合我。</p>
+            <p><span class="lbl">怎么用：</span>判断进不进一个品类：先看它是深海还是浅海（500 亿美金年规模是分界线）；再看人群和技术的重叠度。德州仪器 70 条产品线、170 亿美金营收，平均每条 2.4 亿，市值常常高于英特尔和高通；安克当时 17 条产品线、平均每条 1.4 亿美金，“我们路还很长”。</p>
+            <p><span class="lbl">什么时候不灵：</span>某个中小品类长成超级品类的时候——人形机器人、智能眼镜“能长成超级品类的东西其实都可以看得很清楚”，这时拼的是“有没有那个人，有没有那个命”；以及 2020–2022 年的教训：品类多不等于自动成功，没有核心技术和使命，27 条线里快 20 条打不赢。</p>
+          </div>
+          <div class="model">
+            <h3>第一性原理找缺口</h3>
+            <p class="one">不从别人怎么做、过去怎么做开始想，回到最好的用户价值和物理本质，一层层拆解，缺的那一块就是方向。</p>
+            <p><span class="lbl">怎么用：</span>遇到技术路线之争，先回到物理本质和用户价值拆解，别盯着对手的参数表。“真智能”三阶段：不可调（如普通马桶）、可调（十几个按钮的人体工学椅，你不会调也不想调）、自己调节（感知你的状态，自己调自己）。</p>
+            <p><span class="lbl">什么时候不灵：</span>第一性推出来的方向往往没人走过，“甚至有人还死在路上”——方向对不等于组织走得过去；从 5 系到 7 系最难的是心智变化，不是想明白道理。</p>
+          </div>
+          <div class="model">
+            <h3>激进的保守主义</h3>
+            <p class="one">从来不把全部筹码压在某一次豪赌，但几乎每一次都会把一半筹码坚定地投出去。</p>
+            <p><span class="lbl">怎么用：</span>下注前先定自己的赌性刻度；每一步都留余地，但每一步都真金白银地往前推。游戏难度 Easy→Medium→Hard，一步步加难度。大疆一上来就选 Hard 模式，前面很困难、打通之后后面容易。</p>
+            <p><span class="lbl">什么时候不灵：</span>需要孤注一掷抢窗口的时候——他承认大疆的路径也成立，而且“一上来打一个特别难的游戏”在今天这个时代可能变得更容易；我的打法会让我错过必须一次押上的机会。</p>
+          </div>
+          <div class="model">
+            <h3>先人后事</h3>
+            <p class="one">一个产品有没有真实的用户价值，和站在这个位置上的 1 号位对不对，是我真正在意的两个问题；后者常常更重要。</p>
+            <p><span class="lbl">怎么用：</span>新业务先找人再定事；位置上的人不对，先换人或先别做，别用流程去补。“你看我每一次出来都是为了招人”；“我们面临的最大问题……就是公司的人才密度”。</p>
+            <p><span class="lbl">什么时候不灵：</span>品类少的公司更应该相信一群有能力的人直接做决策，而不是设计系统；品类多的公司才需要系统让不同层级的人各自做好决策——“公司的运营方式是跟他的品类的复杂度有关系的”。</p>
+          </div>
+          <div class="model">
+            <h3>品牌即信任的复利</h3>
+            <p class="one">品牌留下来的东西就是跟客户的信任；每次接触都赢得用户的信任，复利起来就是品牌。</p>
+            <p><span class="lbl">怎么用：</span>每个决策先问：这件事是积累信任还是消耗信任？按这个标尺做，品牌自然长出来。不刷单换来 4.5 星以上口碑，产品贵 20–30% 仍有人买；1 万美金的户用储能产品，没有线下店可看，首月 1000 多客户直接网上下单。</p>
+            <p><span class="lbl">什么时候不灵：</span>技术会遇到人的感知上限（Retina 屏幕、充电器做小），技术优势终会被抹平；品牌攒起来极难，毁掉只要一两次。还有一条：五系溢价的前提是已经攒下的信任；从零开始的新人没有这个前提，照搬“贵 20–30%”的定价会死——信任要先挣，再收溢价。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>我的快速判断：10 条启发式</h2>
+          <p>不用展开论证、直接拿来用的判断句，每条都标了它是在哪件事上用过的。</p>
+        </div>
+        <ul class="heur">
+          <li><span class="k">先问几系</span><div>遇到新品类，先问“这是几系的人群”，而不是“这个市场有多大”。<small>用过的地方：1 / 3 / 5 / 7 系分层、口红充电宝的场景定位</small></div></li>
+          <li><span class="k">看两端重叠度</span><div>进新品类，人群重叠高、技术重叠高才进；两端都不同，这脚跨出去挑战比较大。<small>用过的地方：2022 年收缩后选品的新原则</small></div></li>
+          <li><span class="k">别上不匹配的桌</span><div>浅海盲注几百万，深海盲注几个亿；手里有五十亿、一百亿筹码，也不要上小盲五亿、大盲十亿的桌。<small>用过的地方：拒绝手机、PC、电视等超级品类</small></div></li>
+          <li><span class="k">先人后事</span><div>位置上的 1 号位对不对，比产品本身更重要。<small>用过的地方：2022 年复盘、“我每一次出来都是为了招人”</small></div></li>
+          <li><span class="k">创造者拿 7</span><div>分配要匹配价值创造，硬件的价值更多由创造者创造。<small>用过的地方：分配 7:3、员工收入连续两年 +20%</small></div></li>
+          <li><span class="k">熊来了跑得比同行快就行</span><div>“熊跑过来的时候，你不是要跑得最快，你是要跑得比同行更快一些。”<small>用过的地方：谈 AI 时代的竞争</small></div></li>
+          <li><span class="k">客户不关心 AI</span><div>判断一个 AI 功能，先看体验变没变好，不看技术名词。<small>用过的地方：安防“不上云”、本地大模型跑在机站上</small></div></li>
+          <li><span class="k">真智能的标尺</span><div>不可调→可调→自己调节；不能自己调节的就不叫智能，所有需要人调的消费品都值得重做一遍。<small>用过的地方：智能家居、人体工学椅、微波炉的判断</small></div></li>
+          <li><span class="k">不走捷径</span><div>刷单、违规能省下的时间，迟早要在信任上还回去。<small>用过的地方：2021 年亚马逊封号潮中幸存</small></div></li>
+          <li><span class="k">公司是最难的产品</span><div>产品做不完，但公司可以一直做；定期问“我们要成为一家什么样的公司”。<small>用过的地方：2023 年南沙讨论、“创造者的乐园”</small></div></li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>你可能以为我会这么说：5 个常见误读</h2>
+          <p>这五条是他本人在访谈里主动纠过的，外界传得最广、错得最远的说法。</p>
+        </div>
+        <div class="myth">
+          <p class="wrong"><b>大家以为：</b>安克是“海外版小米”，三系性价比品牌</p>
+          <p class="right"><b>其实：</b>我们的东西比市面均价贵 20% 甚至 30%，靠品质撑到 4.5 星以上，前十年就是一家 5 系公司；小米走性价比，我们走品质溢价。</p>
+          <span class="src">微博访谈，2026-11，约 1557 秒处</span>
+        </div>
+        <div class="myth">
+          <p class="wrong"><b>大家以为：</b>安克是充电宝公司</p>
+          <p class="right"><b>其实：</b>2022 年时充电宝收入只占我们收入的 10% 不到；我要做的是 40–60 个品类的第三类公司，充电宝只是第一个台阶。</p>
+          <span class="src">极客公园对谈，2024-03-26；微博访谈，2026-11</span>
+        </div>
+        <div class="myth">
+          <p class="wrong"><b>大家以为：</b>浅海就是简单品类，安克不敢做难的事、不敢进深海</p>
+          <p class="right"><b>其实：</b>“浅”指一年销售规模不超过 500 亿美金，扫地机、安防都属于浅海；我们去年研发投入快三十个亿，充电宝只有一点几个亿，扫地机每年投三五个亿、坚持投很多年。</p>
+          <span class="src">晚点专访，2026</span>
+        </div>
+        <div class="myth">
+          <p class="wrong"><b>大家以为：</b>2025 年大召回，我在 3 小时访谈里只字未提</p>
+          <p class="right"><b>其实：</b>我提过一次——“你可能知道我们去年有个很大的召回……我们在全球召回了几百万个充电宝……经济损失肯定是按亿来算的”。但确实只用了约 30 秒，没展开型号和数字。</p>
+          <span class="src">微博访谈转录，约 8817 秒处；36氪 2026-11 的说法经核对不准确</span>
+        </div>
+        <div class="myth">
+          <p class="wrong"><b>大家以为：</b>多品类扩张就是广撒网、动不动砍业务</p>
+          <p class="right"><b>其实：</b>2022 年收缩之后，我的新品类研发都是 3 年起步，再没有砍过品类；选品要看人群和技术两端的重叠度。</p>
+          <span class="src">晚点专访，2026</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>案例库：9 个决定</h2>
+          <p>具体问题先在这里找最像的一件。每个案例都写了后来的结果，不只取对自己有利的一面。</p>
+        </div>
+        <div class="cases">
+          <div class="case">
+            <div class="yr">2005 · C01</div>
+            <h3>辍学留在 Google</h3>
+            <p><span class="lbl">处境：</span>读博做的都是小数据集，两万篇路透社文章上抠一两个点，感觉不到实际价值。</p>
+            <p><span class="lbl">做法：</span>2005 年去 Google 实习，发现从四十亿张网页上做算法、改变千分之一的搜索都是很大的数字，没回博士，2006 年初正式加入 Google。</p>
+            <p><span class="lbl">后来：</span>在 Google 工作约 5 年，获 Founder's Award（集体奖）；把 Google 平等、开放、透明的氛围带回了自己的公司。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2011 · C02</div>
+            <h3>从 drop shipping 收敛到做产品</h3>
+            <p><span class="lbl">处境：</span>离开 Google 时没想好做什么。先做 drop shipping，写软件帮商家卖货，一天能卖几百单，“写好软件就能躺着赚钱”。</p>
+            <p><span class="lbl">做法：</span>很快收敛回做产品。用一个测试判断自己适合什么路径：“问问自己究竟是希望把东西卖得更贵还是更便宜。”答案是更贵，专攻愿为品质付溢价的 iPhone 用户。</p>
+            <p><span class="lbl">后来：</span>“卖得更贵”成了安克 5 系定位的起点。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2013 · C03</div>
+            <h3>口红充电宝爆品</h3>
+            <p><span class="lbl">处境：</span>2011 年创业做充电类产品，妈妈给了 300 万天使投资（后来她把钱要回去了，没拿股份）。2012 年在深圳研发定制了第一个充电宝，卖 30 美金，形态超前市场约 10 年。</p>
+            <p><span class="lbl">做法：</span>2013 年推出“口红充电宝”，一颗圆柱电芯做出来，尺寸跟口红差不多大，放包里特别方便，能给手机补一半的电。</p>
+            <p><span class="lbl">后来：</span>第一个爆品，卖了几百万台；安克从此在亚马逊充电品类站稳。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2017 · C04</div>
+            <h3>融资只为给员工股份定价</h3>
+            <p><span class="lbl">处境：</span>公司现金流一直是正的，不缺钱。员工手里有股份，但没有市场价。</p>
+            <p><span class="lbl">做法：</span>2017 年接受 IDG 第一笔融资。2020 年 8 月在深交所创业板上市（300866）。</p>
+            <p><span class="lbl">后来：</span>上市首年营收 93.53 亿元；2020 年 11 月市值一度突破 796 亿元。他说融资“不是缺钱，是为了给员工手里的股份定一个价”。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2020 · C05</div>
+            <h3>浅海战略与两年后的扩张过急</h3>
+            <p><span class="lbl">处境：</span>2020 年营收近百亿，充电品类全球第一，影音、IoT 小有斩获。</p>
+            <p><span class="lbl">做法：</span>提出“浅海战略”，两年从 1600 人扩到 4000 人，成立储能、割草机器人、3D 打印等 27 个产品团队，建设流程型组织、给各产品团队“赋能”。</p>
+            <p><span class="lbl">后来：</span>多条线打不赢同品类的独角兽，公司进入收缩与复盘期。他总结：问题不在流程方法，而在公司没有清楚的使命、愿景和价值观。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2021 · C06</div>
+            <h3>亚马逊封号潮中幸存</h3>
+            <p><span class="lbl">处境：</span>2021 年 4 月起，亚马逊开启近年来最大规模封号整治，超 3000 个卖家账号受波及、约 600 个中国品牌被关闭。</p>
+            <p><span class="lbl">做法：</span>安克没有受到封号影响。公司回应：“坚持合规经营，以价值回馈消费者和市场。”这不是运气，是长期不刷单、不违规的结果。</p>
+            <p><span class="lbl">后来：</span>2021 年营收 125.74 亿元、同比 +34.45%，显著领先同行；连续 3 年蝉联 BrandZ 中国出海品牌 TOP10。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2023 · C07</div>
+            <h3>南沙讨论与“创造者的乐园”</h3>
+            <p><span class="lbl">处境：</span>2022 年危机之后，意识到问题不在流程方法，而在公司没有清楚的使命、愿景和价值观。产品线打不过各行业的独角兽，一度很绝望。</p>
+            <p><span class="lbl">做法：</span>2023 年在南沙开会，先定一个问题——安克到底要成为一家什么样的公司？答案是“搭一个平台”，概括为“创造者的乐园”。</p>
+            <p><span class="lbl">后来：</span>2024 年报使命定为“极致创新，激发可能”，愿景是“搭建一个互相激发的创造者乐园，成为全球消费者热爱的品牌”。2024 年营收 247.10 亿元、同比 +41.14%。</p>
+          </div>
+          <div class="case">
+            <div class="yr">2024 · C08</div>
+            <h3>全员 token 不限与 AI 中台</h3>
+            <p><span class="lbl">处境：</span>大模型浪潮来了，他本人的背景就是 AI（UT Austin 机器学习博士、Google 搜索算法）。</p>
+            <p><span class="lbl">做法：</span>2024 年 9 月起全员 token 不限，内部每天约 1500 万 token；建立 AI 中台，把各种模型接进来，让全公司的人在同一个平台上用 AI。花费已到“小几个亿”。</p>
+            <p><span class="lbl">后来：</span>员工收入 2023→2024 平均 +20%，2024→2025 又 +20%；年入百万人数从 500（2024 年）增至 800（2025 年）。“因为相信所以看见。”</p>
+          </div>
+          <div class="case">
+            <div class="yr">2025 · C09</div>
+            <h3>关税冲击下的三手调整</h3>
+            <p><span class="lbl">处境：</span>全球关税政策变化与贸易摩擦加剧；安克海外销售占比 96.5%，北美是主力市场。2025 年上半年北美营收增速从 41% 降至 23%，占比从 48% 降至 44%。</p>
+            <p><span class="lbl">做法（公司层面）：</span>一是战略向欧洲倾斜，上半年欧洲收入 34.27 亿元、同比 +67%；二是提前备货，存货大增 64% 至 53 亿元；三是发力线下直营，亚马逊收入占比从 57% 降至 50% 以下。</p>
+            <p><span class="lbl">后来：</span>前三季度营收 210.19 亿元、同比 +27.79%；但截至 9 月 30 日存货 61.47 亿元、较年初 +90.11%，经营现金流净额 -8.65 亿元。注意：他在 3 小时 37 分访谈里一次都没提关税，本卡只记公司行为，不补他的动机。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>原话精选</h2>
+          <p>访谈转录为机器转录原文、无标点；以下引文据语义断句，个别同音误听已纠正。更多原话在技能的原话库里。</p>
+        </div>
+        <blockquote>
+          <p>“所有的有价值的商业都是从人群细分开始。你回到像乔布斯，乔布斯从 1996 年回到苹果的时候，他面对苹果有几十个产品，他其实也是把人群切成了两个人群，就是我们说的专业类用户和普通用户，然后他伸出了两个场景，一个是移动设备、一个是放在桌子上固定不动的，所以两个人群、两个场景之后就切出了四个产品的坑位。”</p>
+          <cite>微博访谈，2026-11，约 6551 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“我们一直不刷评、不刷单。当你在不刷评、不刷单的情况下，你要这个产品能做到 4.5 星的话，其实你就在倒逼你的产品经理和研发团队把这个产品的品质做到特别好。”</p>
+          <cite>微博访谈，2026-11，约 1636 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“我一开始选的不是那个 Hard 模式的游戏，我一开始选择是个 Easy 的模式，然后打得很好，你就想去打 Medium 的难度，然后现在 Medium 难度打得也不错了，其实我们就想去打 Hard 的难度。”</p>
+          <cite>微博访谈，2026-11，约 2757 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“熊跑过来的时候，你不是要跑得最快，你是要跑得比同行更快一些。”</p>
+          <cite>微博访谈，2026-11，约 10695 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“因为相信所以看见。其实一直到这个点，我们并没有去严格地衡量我们花出去的所有的 Token 它具体今天产出了什么。换句话，我们就相信说未来的组织它一定是要被 AI 加强过的组织。”</p>
+          <cite>微博访谈，2026-11，约 9154 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“品牌的留下来的东西就是跟客户的信任。那么今天如果你在做所有的事情都是从积累客户的信任角度去出发、去决策的话，那最后你是不是应该收获最多的信任。”</p>
+          <cite>微博访谈，2026-11，约 8774 秒处</cite>
+        </blockquote>
+        <blockquote>
+          <p>“只做‘浅海’不等于不敢死磕复杂品类。我们说的‘浅’是指市场规模一年不超过 500 亿美金，扫地机、安防都属于浅海。手机、平板、电视和 PC、大家电等千亿美金往上的品类，我肯定不会去碰，就像打德州，即使手里有五十亿、一百亿筹码，也不要上小盲五亿、大盲十亿的桌。”</p>
+          <cite>晚点专访，2026</cite>
+        </blockquote>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>我没想清楚的事：4 对张力</h2>
+          <p>这四组矛盾是他自己承认没给统一答案的——用这套视角时，这些地方别替他圆。</p>
+        </div>
+        <div class="tensions">
+          <div class="tension">
+            <h3>激进还是保守</h3>
+            <p>一头是“激进的保守主义者”——1000 万投五六百万，从不全押；另一头是要打 Hard 难度、做 7 系极致产品——那需要顶着巨大风险把没人做过的事做出来。两头的度在哪里，没有给过统一答案。</p>
+          </div>
+          <div class="tension">
+            <h3>抽象还是到一线</h3>
+            <p>一头是 15 年精力全在抽象上，“像站在几层楼之外拿着白板笔画结构图的人”；另一头是 2022 年的教训——“作为一个巨大的 I 人，平时不深入一线”，不坐到一线就看不见真相。系统和亲自下场之间，没有说清界线在哪。</p>
+          </div>
+          <div class="tension">
+            <h3>平台还是产品</h3>
+            <p>一头是“公司是最难的产品”，要做 40–60 个品类的平台；另一头是承认“大多数品类是被继承下来的”，不是选出来的，而且“我们面临的最大问题就是公司的人才密度”。平台逻辑要求系统化，人才逻辑要求一个一个找人，两者怎么拼，还在摸索。</p>
+          </div>
+          <div class="tension">
+            <h3>长期主义还是现实代价</h3>
+            <p>一头是“因为相信所以看见”，AI 投入不严格算账、员工收入连续两年 +20%；另一头是 2025 年关税下存货较年初 +90%、经营现金流转负。长期投入和短期财务压力同时存在时，先保哪一个，没有公开给过答案。</p>
+          </div>
+        </div>
+        <div class="note"><strong>边界与盲区：</strong>关税在 3 小时 37 分访谈里一次未提；召回的具体型号、原因与整改只提一次、未展开；“卡转正、动不动把人搞走”的指控未给出数据反证；2020–2022 年扩张过急是他公开承认的误判。快速档只跑了著作、对话、他者、决策四路，社交媒体即兴表达和时间线两路未跑；他没有公开著作，系统思考只存在于访谈和对谈里。调研时间 2026-11-30，之后的变化没有覆盖。</div>
+      </section>
+
+      <section>
+        <div class="sec-head">
+          <h2>来源</h2>
+          <p>一手材料是他本人写的、说的、做的；二手是别人的分析与报道。完整调研底稿在技能的 references/research/ 里。</p>
+        </div>
+        <div class="sources">
+          一手：微博访谈《对阳萌 4 小时访谈：第三类公司》，@张小珺 Benita，2026-11（全文转录 779 段）· 晚点 LatePost 专访《对话安克阳萌：让我们抽象一下，公司是最难的产品》，2026 · 36氪专访《对话安克阳萌：痛苦关掉 10 个品类后，我学会了找对人和分好钱》，2024 · 极客公园张鹏对谈《GPU+Transformer 不是最终状态，大模型会催生新的硬件机会》，2024-03-26 · 36氪出海专访《安克创新 CEO 阳萌：做和自己禀赋相匹配的事》，2023-06 · 虎嗅 F&amp;M“共识前夜”对谈，2026-11-21 · 安克创新投资者问答（2021 年亚马逊封号潮回应）<br />
+          二手：安克创新 2024 年报摘要 · 经济观察网《充电宝召回风波只伤了安克的“皮毛”》，2025-09-03 · 东方财富《安克创新 H 股开启招股，境外收入占比超九成》，2026-06 · 凤凰网转载钛动科技《封号潮下，跨境电商转型路在何方》，2022<br />
+          验证：封存题带技能作答 7/8，对裸答 3/8（增量 +4）；边界题（关税）合格；任务题专属依据明显更多且无编造。验证记录见技能内的 FIDELITY.md。
+        </div>
+      </section>
+
+      <footer>
+        <span>女娲 · 人物蒸馏 · 阳萌视角 · 2026-11-30 快速档</span>
+        <a href="https://hub.hevoy.cn/">← 返回看板中心</a>
+      </footer>
+    </div>
+  </body>
+</html>

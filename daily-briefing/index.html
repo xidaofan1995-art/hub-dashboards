@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>每日出海简报</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdfdfb;
+        --surface: #ffffff;
+        --surface-2: #f4f4ef;
+        --ink: #1c1f1d;
+        --ink-2: #454b47;
+        --ink-3: #767d78;
+        --line: #e3e4dc;
+        --accent: #0e5f4d;
+        --accent-soft: #e7f1ec;
+        --accent-ink: #0a4638;
+        --warn-bg: #faf3e3;
+        --warn-line: #e6d3a3;
+        --warn-ink: #6d5518;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141615;
+          --surface: #1c1f1e;
+          --surface-2: #222625;
+          --ink: #eceee9;
+          --ink-2: #b9beb8;
+          --ink-3: #8b918a;
+          --line: #313633;
+          --accent: #4cc2a4;
+          --accent-soft: #173028;
+          --accent-ink: #8fd8c3;
+          --warn-bg: #2c2513;
+          --warn-line: #57471f;
+          --warn-ink: #e3c87e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .page { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      .back { margin: 0 0 14px; }
+      .back a {
+        display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+        border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600;
+        text-decoration: none;
+      }
+      .hero { padding: 52px 0 40px; border-bottom: 1px solid var(--line); }
+      .brandline {
+        display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+        font-size: 13px; letter-spacing: .14em; color: var(--ink-3);
+        text-transform: uppercase; margin-bottom: 26px;
+      }
+      .brandline strong { color: var(--accent); font-weight: 700; letter-spacing: .14em; }
+      .hero h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(30px, 6vw, 46px);
+        line-height: 1.3; font-weight: 900; margin: 0 0 18px;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero .lede { font-size: 17px; color: var(--ink-2); margin: 0 0 28px; max-width: 40em; }
+      .hero .lede strong { color: var(--ink); }
+      .hero-facts { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        font-size: 13.5px; padding: 7px 14px; border: 1px solid var(--line);
+        border-radius: 999px; background: var(--surface); color: var(--ink-2);
+      }
+      .chip b { color: var(--accent); font-weight: 700; }
+      .day { padding: 40px 0 8px; border-bottom: 1px solid var(--line); }
+      .day:last-of-type { border-bottom: none; }
+      .day-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+      .day-head h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 24px; font-weight: 700; margin: 0; line-height: 1.4;
+      }
+      .day-head .tag {
+        font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent-ink);
+      }
+      .day-head .tag.trial { background: var(--surface-2); color: var(--ink-2); }
+      .day .sub { margin: 0 0 20px; color: var(--ink-2); font-size: 14.5px; }
+      .sec { margin-bottom: 22px; }
+      .sec h3 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 19px; font-weight: 700; margin: 0 0 12px;
+        padding-bottom: 8px; border-bottom: 1px solid var(--line);
+      }
+      .finding {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 18px 20px; margin-bottom: 12px;
+      }
+      .finding h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+      .finding p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+      .finding .src { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-3); }
+      .finding .src a { color: var(--accent); text-decoration: none; }
+      .patterns { list-style: none; margin: 0; padding: 0; counter-reset: pat; }
+      .patterns li {
+        display: flex; gap: 14px; padding: 11px 0;
+        border-bottom: 1px solid var(--line); font-size: 15px;
+      }
+      .patterns li:last-child { border-bottom: none; }
+      .patterns .n {
+        counter-increment: pat; flex: 0 0 auto;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 14px; margin-top: 2px;
+      }
+      .patterns .n::before { content: counter(pat); }
+      .patterns small { display: block; color: var(--ink-3); font-size: 13.5px; margin-top: 2px; }
+      .quotes blockquote {
+        margin: 0 0 12px; padding: 14px 18px;
+        border-left: 3px solid var(--accent); background: var(--surface-2);
+        border-radius: 0 10px 10px 0; font-size: 14.5px;
+      }
+      .quotes blockquote p { margin: 0 0 4px; }
+      .quotes cite { font-size: 12.5px; color: var(--ink-3); font-style: normal; }
+      .note {
+        margin-top: 16px; background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--warn-ink);
+      }
+      section.method { padding: 42px 0 6px; }
+      .sec-head { margin-bottom: 22px; }
+      .sec-head h2 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: 24px; font-weight: 700; margin: 0 0 6px; line-height: 1.4;
+      }
+      .sec-head p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .method p { margin: 0 0 12px; font-size: 15px; color: var(--ink-2); }
+      .method p strong { color: var(--ink); }
+      footer {
+        margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center;
+        flex-wrap: wrap; gap: 12px; font-size: 13.5px; color: var(--ink-3);
+      }
+      footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+      @media (max-width: 640px) {
+        .page { padding: 0 16px 56px; }
+        .hero { padding: 36px 0 30px; }
+        .finding { padding: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <p class="back"><a href="https://hub.hevoy.cn/">← 返回看板中心</a></p>
+
+      <header class="hero">
+        <div class="brandline"><strong>HEVOYAGE</strong><span>每日出海简报 · LAST30DAYS</span></div>
+        <h1>每天早上，<br /><span class="hl">看一眼出海在发生什么</span>。</h1>
+        <p class="lede">
+          覆盖四个板块：<strong>智能硬件出海</strong>、<strong>外贸与跨境政策</strong>、<strong>品类趋势</strong>、<strong>海关数据</strong>。
+          每天早上由 last30days 引擎（近 30 天 Reddit、Hacker News、GitHub、Polymarket 免 Key 来源）加中英文网页补充跑一遍，只留跟我相关且高质量的内容，证据薄的日子就写短，不注水。
+        </p>
+        <div class="hero-facts">
+          <span class="chip">更新：<b>每天早上约 9:26</b></span>
+          <span class="chip">本页保留最近 <b>14 天</b></span>
+          <span class="chip">输出：<b>中文</b> · 数字附来源</span>
+        </div>
+      </header>
+
+      <!-- DAILY-BRIEFING-ENTRIES -->
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 14 日（周一）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid，Reddit 17 条 + Hacker News 12 条，YouTube 因 yt-dlp 报错缺席），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 13 日简报之后的新动态与临近节点。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>Matter 摄像头控制器分两档：SmartThings 与 Home Assistant 已上线，三大生态未确认</h4>
+            <p>截至 12 月初的盘点，SmartThings（11 月 20 日宣布首个完整支持）与 Home Assistant（2026.11 起）能显示 Matter 摄像头画面；Apple Home、Google Home、Alexa 已承诺但未确认上线。认证摄像头仍以 Aqara Camera Hub G350 为代表，Tapo C260、C560WS、C660 Kit 已公布但等固件 - 现在卖 Matter 摄像头，先问买家用哪个控制器。</p>
+            <span class="src">来源：<a href="https://wormpoplabs.com/fr/blogs/guides/matter-cameras-what-works-2026">Wormpop Labs</a> · <a href="https://m.getsmartscene.com/smartthings-matter-cameras-one-app/">SmartScene</a></span>
+          </div>
+          <div class="finding">
+            <h4>明天 12 月 15 日：SmartThings 接 Home Assistant 改收费，Matter 多管理员可绕开</h4>
+            <p>旧集成 12 月 15 日后停用，新集成须付 SmartThings Developer Plan 4.99 美元/月（仅 9 个国家在售，截止日对所有用户生效）。Matter 设备可经多管理员直连 Home Assistant、不走三星云 API - 「无订阅、本地可控」从偏好变成了避费路径。</p>
+            <span class="src">来源：<a href="https://matterhome.io/news/smartthings-api-paid-plans-december-cutoff">Matterhome.io</a> · <a href="https://products-that-matter.com/news/smartthings-puts-home-assistant-behind-a-499-plan-matter-skips-it">Products That Matter</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>腿式机器人 12 月 29 日起出口管制：管到关节、软件和技术，接近参数也要申报</h4>
+            <p>商务部、海关总署 2026 年第 63 号公告：部分腿式机器人、一体化关节及专门设计的软件与技术出口须申请许可；不属于管制物项但参数接近的，须在报关单备注栏注明「不属于管制物项」并填具体参数，存疑期间不予放行。做机器人整机或关节的工厂，12 月 29 日前先自查参数。</p>
+            <span class="src">来源：<a href="https://www.mofcom.gov.cn/zfxxgk/fdzdgknr/ztfl/blgg/art/2026/art_a8622cfc2b124b97b60c31f6ff0b3cc1.html">商务部公告 2026 年第 63 号</a></span>
+          </div>
+          <div class="finding">
+            <h4>沙特 SABER 新增 13 个受管制税号：电动锁、铰链、脚轮都在内</h4>
+            <p>12 月 2 日起 7 个低压电气控制板/柜类与 6 个门窗配件类（密码锁、电动锁、耐火锁、铰链、脚轮）转入强制管制：出货前办 PCoC 产品证书（按型号、有效期 1 年、不可转让），每票货办 SC 装运证书，账户由沙特进口商开。五金与智能锁出沙特，先按 12 位沙特税号核对。</p>
+            <span class="src">来源：<a href="https://keerki.com/en/blog/saber-13-regulated-hs-codes-2026">Keerki</a> · <a href="https://www.supplier-globalsources.com/syp/zh/news/details_110043/">环球资源</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>美国室内摄像头 12 月 13 日价位：Tapo 30.78 美元对 Nest 129 美元</h4>
+            <p>价格快照（12 月 13 日更新）：TP-Link Tapo C210 30.78 美元、Aqara Camera Hub G3 84.99 美元、eufy Indoor Cam S350 99.99 美元，Google Nest Cam Indoor 三代 129 美元。中国品牌在室内摄像头把价格压到美国品牌四分之一到三分之二，且主打本地存储免订阅。</p>
+            <span class="src">来源：<a href="https://www.the-ranks.com/rankings/best-indoor-security-cameras">theRANKS</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>11 月单月：家电出口增速放缓至 +13.8%，手机回升至 +18.6%</h4>
+            <p>美元口径单月数据：11 月出口 4297.3 亿美元、同比 +30.2%；机电 +39.9%，其中集成电路 +122.1% 拉动总增速 6.8 个百分点；家用电器 +13.8%（前值 +20.9%）放缓，手机 +18.6%（前值 +13.3%）回升。注意与昨日人民币累计口径（前 11 个月家电 +6.1%、手机 +9.3%）不可混用。</p>
+            <span class="src">来源：<a href="https://finance.sina.cn/2026-12-09/detail-inkcnwnu5625749.d.html">中国银河证券（新浪财经转述海关总署数据）</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 平台开始为「桥」收费：SmartThings 云 API 12 月 15 日起收费、Matter 多管理员免费直连 - 选协议就是选未来的过路费，无订阅加本地可控的卖点有了具体金额（4.99 美元/月）。<br />2. 合规从税率转向参数与证书：腿式机器人按参数划线、接近也要申报，沙特按 12 位税号加双证书 - 出海报价前先核参数与税号，别等货到港。<br />3. 出口高增仍由芯片单价驱动，消费品类分化：11 月家电放缓、手机回升，室内摄像头美国价差达 4 倍 - 品类预期要拆到单月、单品类、单价位带。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 13 日（周日）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（无候选通过相关性门槛，Reddit 16 条 + Hacker News 14 条），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 12 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>Matter 认证 6 天新增 187 个型号，货架还没跟上</h4>
+            <p>12 月 1–6 日 CSA 台账新增 187 个 Matter 认证型号，总数达 13,458；其中移远占 130 个、涂鸦 28 个，86% 走 Wi-Fi 而非 Thread。截至 12 月 6 日，这批型号在 MatterCatalog 上均无美国店铺链接 - 认证量不等于可买到的产品量。</p>
+            <span class="src">来源：<a href="https://www.getsmartscene.com/matter-certifications-december-2026-187-devices/">SmartScene</a></span>
+          </div>
+          <div class="finding">
+            <h4>Hue 有线摄像头进 Apple Home，但只有实时画面和通知</h4>
+            <p>12 月 8 日固件让有线 Secure 摄像头与门铃进入 Apple Home，官方口径仅限实时画面与通知，不含 HomeKit Secure Video 录制，电池款不在支持范围，录像仍回 Hue App。摄像头跨生态仍是「看得见、存不了」的半开放状态。</p>
+            <span class="src">来源：<a href="https://www.philips-hue.com/en-my/support/release-notes/secure-cameras">Philips Hue 官方发布说明</a> · <a href="https://9to5mac.com/2026/12/10/philips-hue-doorbell-and-cameras-just-got-more-useful-with-apple-home/">9to5Mac</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>美国外国 IOR 新规给缓冲：1 月 5 日生效，警告期到 5 月 5 日</h4>
+            <p>CBP 公告 CSMS #70652318：外国进口商强化要求 2027 年 1 月 5 日生效不变，但初期外国 IOR 可临时用 CTPAT 认证（而非必须验证）的报关行申报，ACE 系统至 2027 年 5 月 5 日只发警告、不直接驳回；报关行补交 CTPAT 申请的截止日待公布。警告期是整改窗口，不是豁免。</p>
+            <span class="src">来源：<a href="https://content.govdelivery.com/bulletins/gd/USDHSCBP-436119e">CBP CSMS #70652318</a> · <a href="https://ecomfo.fufuaispace.com/items/thawzuaj91gn0357tu5itft9c">亿邦动力</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟新产品责任指令 12 月 9 日起适用：没欧盟主体，仓库担责</h4>
+            <p>指令 (EU) 2024/2853 适用于 12 月 9 日后投放欧盟市场的产品。制造商在欧盟外时，进口商与授权代表连带担责；两者皆无时，履约服务商（仓储、打包、派送方）担责。直发加海外仓模式要先确认欧盟境内谁是责任主体。</p>
+            <span class="src">来源：<a href="https://www.wolftheiss.com/insights/eu-product-liability-directive-tracker-2026/">Wolf Theiss</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>小米 AI 眼镜 Pro 2799 元：卖点从拍摄转向感知与眼动</h4>
+            <p>12 月 10 日发布，国补价 2379.15 元（初代 1999 元）：5000 万像素主摄拍 4K，另加 100 万像素低功耗感知摄像头（仅城市伴游、会议随拍、小爱陪伴模式持续观察）与鼻托眼动追踪，1 米误差小于 1.5 度为官方口径；宣称综合续航 16 小时非常开时长，体验仍待实测。</p>
+            <span class="src">来源：<a href="https://www.tanguiji.com/items/ufla0hktdtlvri4upkr8huyck">极客公园（碳硅纪转述）</a> · <a href="https://article.juejin.cn/post/7717946042181140516">掘金</a></span>
+          </div>
+          <div class="finding">
+            <h4>无订阅门铃美国价位带：58–100 美元，本地存储成标配</h4>
+            <p>12 月 12 日价格快照：Tapo D210 58 美元、D225 89.99 美元，eufy E340 与 Aqara G410 均 99.99 美元，均支持 microSD 本地存储、无需订阅。中国品牌在门铃品类把「无订阅加本地存」打成了默认配置。</p>
+            <span class="src">来源：<a href="https://knowledgelib.io/home/smart-home/video-doorbells-no-subscription/2026">Knowledgelib</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>前 11 个月手机出口额 +9.3%、量 -11.1%：增长靠单价不靠台数</h4>
+            <p>海关总署主要出口商品表（人民币累计口径）：机电 +25.9%，家电出口额 +6.1%、量 +8.2%（单价略降）；手机额增量增背离，靠结构与单价。另据深圳数据，前 10 个月单独列名机器人出口 151.5 亿元、同比增长逾 13 倍，销往 120 多个国家和地区 - 基数小，勿外推到智能家居品类。</p>
+            <span class="src">来源：<a href="https://www.noahwiseinsight.com/article/nwi-2026-1210-china-nov-trade-category-divergence.html">NoahWiseInsight（引海关总署）</a> · <a href="https://news.zol.com.cn/1282/12821419.html">中关村在线</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 摄像头跨生态的开放是分层的：实时画面先开，录制与存储后开甚至不开；做摄像头出海，平台支持要逐项核对（直播、通知、录制、本地存），不能只看「支持某生态」。<br />2. 合规责任在向本地主体转移：美国 IOR 缓冲到 2027 年 5 月、欧盟 12 月 9 日起无欧盟主体则履约商担责；没有本地责任人的直发模式，成本正在变成显性门槛。<br />3. 出口增长的量价结构分化：手机靠单价、家电靠量、机器人靠小基数爆发；给品类做预期先拆量与价，别拿机电 +25.9% 的总盘子套单个品类。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 12 日（周六）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid，Reddit 17 条 + Hacker News 14 条，YouTube 因 yt-dlp 报错缺席），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 11 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>华为伊斯坦布尔全球发布：WATCH Air 厚 6.9mm、重 27g</h4>
+            <p>12 月 10 日全球发布会推出 Pura X Max 国际版、迄今最薄的 WATCH Air（典型续航 5 天）、WiFi Mesh X2 Pro（Wi-Fi 7、双频 3.6Gbps）与 FreeBuds 7；可穿戴出海拼的是重量与续航的同时跨坎。</p>
+            <span class="src">来源：<a href="https://unwire.hk/2026/12/11/huawei-istanbul-launch-pura-x-max/fun-tech/">unwire.hk</a></span>
+          </div>
+          <div class="finding">
+            <h4>更正昨日口径：Apple Home 的 LG 摄像头不是 Matter 设备</h4>
+            <p>该系列分两类：门锁、温控器与传感器是 Matter 设备；四款 LG 摄像头（含门铃，199.95–399.95 美元）是 HomeKit Secure Video、支持 Thread 与 Wi-Fi，官方未称其为 Matter。摄像头 12 月 11–17 日发货，温控器 C 线适配器已延至约 2027 年 2 月中。另据 Matter Alpha 12 月 11 日目录，Matter 1.5 摄像头现有 12 款设备、7 个品牌。</p>
+            <span class="src">来源：<a href="https://matterhome.io/news/apple-home-collection-lg-schneider-matter">Matterhome.io</a> · <a href="https://www.matteralpha.com/category/camera">Matter Alpha</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>178 项对华 301 豁免 1 月 9 日到期，截至 12 月 9 日未见再延</h4>
+            <p>豁免延至 2027 年 1 月 9 日 23:59（美东）；若失效，清单 1–3 恢复加征 25%、清单 4A 恢复 7.5%，且按入境时（非启运时）税率计，压在水上的柜子赶不上。往年续延常在到期前 0–3 天才公布。</p>
+            <span class="src">来源：<a href="https://www.prepvia.com/blogs/section-301-exclusions-november-9-2026">Prepvia</a></span>
+          </div>
+          <div class="finding">
+            <h4>平台本地化再加两道门槛：韩国境内代理、马来西亚电子发票</h4>
+            <p>韩国要求大型外国平台自 2027 年 1 月 21 日起指定境内代理；马来西亚外国平台电子发票 2027 年 1 月 1 日起不延期。另：荷兰 12 月 12 日起自动核验受限商品报关，亚马逊西班牙站 VAT 税号须在 12 月 24 日前更新。</p>
+            <span class="src">来源：<a href="https://www.whyitlands.com/briefings/cn-platforms-go-local">WhyItLands</a> · <a href="https://www.ziniao.com/blog/6644.html">紫鸟浏览器</a></span>
+          </div>
+          <div class="finding">
+            <h4>紧固件 7318.15.80 输美叠加税率约 58.97%（商业计算器口径）</h4>
+            <p>TariffChart 12 月 11 日同步口径：中国原产钢螺栓螺丝叠加 MFN 8.5% + 301 清单 3 的 25% + 232 钢铁 25%，含 MPF/HMF 有效税率约 58.97%；这是计算器估算、非官方裁定，报价前须按具体子目核对。</p>
+            <span class="src">来源：<a href="https://tariffchart.com/hts/7318-15-80/">TariffChart</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>AI 眼镜拿走近四成融资，硬件竞赛拼轻量化</h4>
+            <p>据 VR 陀螺对 72 家 AI 消费硬件企业的统计，截至 12 月 8 日 AI 眼镜融资同比 +334.7%、占样本融资总额 39.5%；同期 PICO Space Pro 头显 264 克、15999 元，Meta Muse Charm 299 美元带独立 5G。</p>
+            <span class="src">来源：<a href="https://www.laoxu.date/html/202612/2472.html">老徐小屋</a></span>
+          </div>
+          <div class="finding">
+            <h4>倍思 U2 Pro 太阳能双摄摄像头降至 129.99 美元</h4>
+            <p>12 月 11 日亚马逊价（标价 200 美元，黑五低点 119 美元）：3K 固定 + 360 度自动追踪双摄、7800mAh 电池配可拆太阳能板、双 PIR 与 AI 人宠车识别；中国品牌在户外摄像头上继续用双摄加太阳能打价格带。</p>
+            <span class="src">来源：<a href="https://cinemamix360.com/2026/12/11/baseus-latest-u2-pro-3k-solar-dual-lens-camera-with-a-tracking-spotlight-drops-to-130-reg-200/">CinemaMix360 / 9to5Toys</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>11 月机电出口 2879.7 亿美元（+40%），增量近半来自芯片与计算机</h4>
+            <p>中国机电产品进出口商会 12 月 8 日引海关统计（美元口径）：前 11 个月机电出口 27349.9 亿美元（+31.6%，占货物出口 64.9%）；集成电路出口额 +122.5% 主要由单价上涨支撑，与计算机合计占当月机电增量 44.8%。前 11 个月手机 +14.3%、家电 +10.7%（美元口径，勿与人民币口径混用）；对东盟 +31.9%、欧盟 +17.9%、美国 +14.5%。</p>
+            <span class="src">来源：<a href="https://trade-asi.com/fr/news/cccme-mechanical-electrical-exports-nov-2026/">Trade-ASI / 机电商会</a> · <a href="https://desk.sh.gov.cn/zxfw/xwzx/20261209/d1e0b8b47e664b06a0b8a7ab15d39d64.html">上海市企业出海综合服务平台</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. Matter 摄像头仍是早期市场：目录只有 12 款设备、7 个品牌，连苹果渠道的 LG 摄像头都走 HomeKit 而非 Matter；做 Matter 摄像头出海，平台支持面（目前 SmartThings 领先）比参数更决定销量。<br />2. 1 月节点继续加密：1 月 1 日马来西亚电子发票、1 月 5 日 301 意见截止与 IOR 新规、1 月 9 日 178 项豁免到期、1 月 21 日韩国境内代理，合规日历要按周排。<br />3. 出口高增长主要由芯片单价与计算机拉动，手机、家电只是十几个百分点；拿机电 +40% 给智能硬件品类做预期会系统性高估。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 11 日（周五）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 10 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>苹果×LG 再上三款 Home Collection 配件，Matter 免网关</h4>
+            <p>12 月 5 日上架：智能温控器 199.95 美元、泛光灯摄像头 399.95 美元、温度传感器 39.95 美元，均支持 Matter、无需另购网关，Home App 统一管理；摄像头支持 HomeKit Secure Video 与低照度彩色夜视，室内款有人回家时自动低头停录。</p>
+            <span class="src">来源：<a href="https://www.ithome.com/1/037/329.htm">IT之家</a></span>
+          </div>
+          <div class="finding">
+            <h4>Ring 巡逻机器人 12 月 16 日开售，999.99 美元</h4>
+            <p>Rover Cam 自主巡逻单层 5000 平方英尺、4K 潜望摄像头，可联动报警触发巡逻；Drone Cam 250 美元、暂定 2027 年 1 月 27 日上市，尚待 FCC 批准，单次飞行约 8 分钟。</p>
+            <span class="src">来源：<a href="https://wisevoter.com/world/us/2026/12/10/ring-rover-drone-indoor-security-cameras">Wisevoter</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>美国 IOR 新规 1 月 5 日生效，外国进口商须走 CTPAT 或持牌报关行</h4>
+            <p>自 2027 年 1 月 5 日起，外国进口商（如以 DDP 方式发货的中国卖家）只有是已验证 CTPAT 成员或使用持牌报关行才能报关；与 301 书面意见截止同日，1 月上旬合规节点再加一个。</p>
+            <span class="src">来源：<a href="https://airliftusa.com/tariff-updates/china">Airlift USA</a></span>
+          </div>
+          <div class="finding">
+            <h4>第二轮半导体 301 关税 2027 年 6 月 23 日上调，税率未公布</h4>
+            <p>目前为 0%，届时上调至未公布税率；TikTok Shop 自 11 月 5 日起对符合条件的未收到货（DNR）订单自动创建索赔，卖家不用再手动申诉。</p>
+            <span class="src">来源：<a href="https://gatewaylines.com/press-releases/complete-guide-section-301-china-tariffs-2027">Gateway Lines</a> · <a href="https://storecalc.com/en/updates.html">StoreCalc</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>离网 AI 摄像头 SpecFive Sentinel-1 发布：本地推理 + 网状报警，不用订阅</h4>
+            <p>12 月 10 日发布，379.99 美元：1 TOPS 本地推理识别人车动物，Meshtastic LoRa 可在无蜂窝、无互联网时发警报；5MP、IP66，支持姿态报警（倒地、举手、奔跑等），无云订阅。</p>
+            <span class="src">来源：<a href="https://world.einnews.com/pr_news/961558200/specfive-launches-sentinel-1-edge-ai-security-camera-with-off-grid-mesh-alerting">EIN News</a></span>
+          </div>
+          <div class="finding">
+            <h4>Arlo 三代门铃 79.99 美元、太阳能摄像头 99.99 美元，AI 预警成标配</h4>
+            <p>12 月 8 日：三代门铃 2K、12 倍变焦、180° 视野；Essential 太阳能摄像头 2K、满电无光可用 6 个月；Arlo Secure 新增威胁评估与 24 小时活动摘要，订阅享 60 天视频历史。</p>
+            <span class="src">来源：<a href="https://newsfilter.io/articles/give-the-gift-of-true-protection-this-holiday-with-arlo-smart-home-security-98073a5f60685883aaa8a4cdb9051c20">PR Newswire</a></span>
+          </div>
+          <div class="finding">
+            <h4>小米 AI 眼镜 Pro 12 月 10 日发布，2799 元</h4>
+            <p>1/2.75 英寸大底、4K 全场景录制，定位“第一人称 Vlog 相机”与随身 AI 入口，国补价 2379.15 元；同日三星 Gemini 智能眼镜开售，395 美元起。</p>
+            <span class="src">来源：<a href="https://news.pro.gold/en/n/4677876">PRO Flash</a> · <a href="https://virylo.net/en/tech-releasing-december-2026-samsungs-gemini-glasses-ring/">Virylo</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>11 月出口 +30.2% 但 AI 货运动能放缓，对美出口 474 亿美元</h4>
+            <p>财新：11 月出口连续三个月超 30%，但 AI 相关出货动能放缓，增速较 10 月回落 5 个百分点；对美出口 +40.2% 至 474 亿美元；1–11 月对欧盟顺差 3500 亿美元（+31%）。</p>
+            <span class="src">来源：<a href="https://www.caixinglobal.com/2026-12-08/chinas-exports-extend-30-plus-growth-streak-as-ai-shipments-cool-102513259.html">财新国际</a> · <a href="https://podcast.europeanchamber.com.cn/2026/12/09/november-foreign-trade/">中国欧盟商会播客</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 摄像头正在分叉：苹果/LG 走生态认证加隐私溢价（199–399 美元），Ring 走巡逻机器人（999 美元），SpecFive 走离网本地 AI（379 美元、无订阅）；低价 2K 机型反而在门铃上打价格战（Arlo 79.99 美元）。<br />2. 2027 年 1 月 5 日是双重节点：301 书面意见截止与外国 IOR 新规同日生效；6 月 23 日半导体第二轮 301 上调是下一个远期节点，报价要按时间表分段排。<br />3. 出口高增长的含金量在下降：11 月 +30.2% 但 AI 出货动能放缓、对美 +40.2% 仍是低基数效应，别把同比当成需求爆发。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 10 日（周四）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 9 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>小米 12 月连发 4 款科技家电旗舰，智能音箱转向“讲需求”</h4>
+            <p>卢伟冰 12 月 4 日预告：米家洗衣机 Pro 热泵洗烘一体机（12kg 洗涤 / 9kg 热泵烘干）、米家全效空气净化器 2 Ultra（升降式出风口、最远送风 10 米）、米家扫旋电动牙刷 Max、Xiaomi 智能音箱 2 Pro（基于 MiMo 大模型，首搭“超级小爱专家模式”，智能家居控制从“发指令”转向“讲需求”）。</p>
+            <span class="src">来源：<a href="https://www.ithome.com/1/036/815.htm">IT之家</a></span>
+          </div>
+          <div class="finding">
+            <h4>Matter 1.5 闭合设备已进 Home Assistant，但尚无可用产品</h4>
+            <p>HA 2026.12（12 月 2 日发布）加入 Matter 1.5 闭合设备（车库门、大门、屋顶窗）支持；当周 Matter 认证新增 187 款，累计 13,458 款；ESPHome 2026.12.0b1 引入实体键变更。</p>
+            <span class="src">来源：<a href="https://smarthomefieldguide.com/blog/2026-12-07-standards-news-weekly-matter-1-5-closures-esphome-keys/">Smart Home Field Guide</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>对华加权关税现约 24.3%，较 IEEPA 失效前回落约 9 个百分点</h4>
+            <p>华创证券张瑜 12 月 3 日梳理：由旧 301（约 11 个百分点）、强迫劳动 301（12.5%，约 5.8 个百分点）、232 关税（约 5.3 个百分点）三层构成；2027 年 1 月 10 日到期节点包括 178 项旧 301 豁免、中方暂停加征的 24 个百分点关税及航运反制暂停；产能过剩 301 拟议最高 20%（净额），另设最高 40% 的升级选项。</p>
+            <span class="src">来源：<a href="https://www.21jingji.com/article/20261203/herald/c1f8f5efc20797ccc2eabe287e758528.html">21世纪经济报道</a></span>
+          </div>
+          <div class="finding">
+            <h4>中国—东盟自贸区 3.0 版 12 月生效，跨境电商退运免税延至 2027 年底</h4>
+            <p>3.0 版新增数字贸易与绿色供应链内容、关税进一步减免；9610 / 9710 / 9810 模式出口商品滞销退货 6 个月内原状退运可免征进口关税；另有欧盟 CBAM 拟扩品类、沙特新增 SABER 强制管控品类。</p>
+            <span class="src">来源：<a href="https://www.ziniao.com/blog/6644.html">紫鸟浏览器</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>可穿戴 Q3 出货回升，智能手表均价创 434 美元新高</h4>
+            <p>Omdia 12 月 2 日：Q3 全球可穿戴腕带出货 5,620 万台（+2.9%）；华为 970 万台（+19.6%，份额 17.2%）、小米 950 万台、苹果 810 万台（-10.0%）；全年预计 2.04 亿台（-1%）。</p>
+            <span class="src">来源：<a href="https://www.morningstar.com/news/business-wire/20261202264260/omdia-global-wearable-band-shipments-rebound-in-3q26-as-asps-hit-record-highs">Morningstar / Omdia</a></span>
+          </div>
+          <div class="finding">
+            <h4>网一智能家居大降价：Blink 五摄套装 349.99 美元降至 119.99 美元</h4>
+            <p>Ring Battery Doorbell 2K 99.99→38.99 美元、Google Nest Thermostat 129.99→89.99 美元、Wyze Cam v4 44.98→29.98 美元；2K 机型价格带继续下探。</p>
+            <span class="src">来源：<a href="https://www.bobvila.com/reviews/cyber-monday-smart-home-deals-2026/">Bob Vila</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>11 月出口 +30.2% 背后是价格与低基数：集成电路金额翻倍、数量仅 +3.1%</h4>
+            <p>海关总署 12 月 8 日数据：11 月出口 4,297.3 亿美元（+30.2%）、进口 +41.8%、顺差 1,175.4 亿美元；1–11 月顺差 1.16 万亿美元创纪录；对美出口 11 月 +40.2%（低基数）、对欧盟 +24.6%；前 11 个月集成电路出口金额 +102.6%（人民币口径），另一口径 +112.1% 而数量仅 +3.1%。</p>
+            <span class="src">来源：<a href="https://finance.sina.cn/2026-12-08/detail-inkckxvu2876396.d.html">新浪财经</a> · <a href="https://admiralmarkets.com/analytics/traders-blog/china-trade-surplus-record-2026">Admiral Markets</a> · <a href="https://ceo.com.pl/en/china-trade-surplus-ai-semiconductor-exports-november-2026/">CEO.com.pl</a></span>
+          </div>
+          <div class="finding">
+            <h4>家电 1–10 月出口 893.65 亿美元（+10.4%），10 月单月 +20.9%</h4>
+            <p>累计出口 40.09 亿台（+8.0%），10 月出口均价同比 +5.9% 至 22.3 美元/台，量价额齐升；分品类冰箱 +13.1%、洗衣机 +10.4%、洗碗机 +19.4%、干衣机 +33.7%。</p>
+            <span class="src">来源：<a href="https://www.hb12369.net/qyzx/202611/1897.html">海博商机网</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 1 月上旬是三个合规节点叠加期：IOR 新规与 301 书面意见 1 月 5 日、178 项豁免与中美停火 1 月 9–10 日到期；USTR 还留了统一 40% 的方案 B 作为后备，报价与发货节奏要按这个时间表排。<br />2. 出口高增长主要由价格驱动：集成电路金额翻倍但数量仅 +3.1%，11 月对美 +40.2% 是低基数效应，别把同比当成需求爆发。<br />3. 智能家居价格带两端分化：摄像头 2K 机型网一已探到 15.99 美元，可穿戴智能手表均价却创 434 美元新高；低端拼价格、高端拼 AI 与均价。<br />4. Matter 标准继续跑在产品前面：1.5 闭合设备已进平台、认证累计 1.3 万多款，但尚无可用产品；做 Matter 出海先看平台落地进度再定上市节奏。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 9 日（周三）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 8 日简报之后的新动态；外贸与跨境政策本期无新进展（USTR 301 提案 12 月 5 日之后无变化）。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>深圳七企 AI 眼镜澳门联合首发，借 AIE 展试水出海</h4>
+            <p>12 月 3 日澳门 AIE 展期间，雷鸟创新、谷东智能、莫界科技、闪极科技等七家深圳企业联合首发 AI/AR 眼镜新品；大湾区供应链把光波导成本推到百元以下，闪极 loomos L1 一次推出 10 个 SKU，雷鸟 iO 整机 30 余克；含光碳基增强计划 12 月底赴湾区拜访客户、参加 CES，之后赴硅谷、圣地亚哥。</p>
+            <span class="src">来源：<a href="https://stock.10jqka.com.cn/20261208/c682636131.shtml">华夏时报</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Reolink OMVI 3i 中东落地价出炉，沙特 2027 年一季度上市</h4>
+            <p>12 月 8 日 GITEX 首发后，阿联酋即刻开售：PoE 1,199 迪拉姆、WiFi 1,299 迪拉姆，沙特 2027 年一季度上市；ReoNeura 本地 AI 新推 Custom AI Detection，可用 5–30 张快照训练自定义场景识别，本地存储、无强制订阅。</p>
+            <span class="src">来源：<a href="https://www.prnewswire.co.uk/news-releases/reolink-brings-18mp-triple-lens-omvi-3i-series-to-gitex-global-2026-and-the-middle-east-market-302960228.html">PRNewswire</a></span>
+          </div>
+          <div class="finding">
+            <h4>海康上架 8-TOPS 端侧大模型摄像头</h4>
+            <p>11 月 29 日上架的两款新品把视觉大模型搬进摄像头：DS-2CD7A847LM（8MP 细节 + 4MP 全景双通道，1 亿参数视觉大模型跑在 8 TOPS 芯片上），以及 4K 40 倍停车云台；边缘 AI 正在从消费摄像头向商用安防扩散。</p>
+            <span class="src">来源：<a href="https://siyongxin.net/ecosystem-cameras-8-tops-large-models-and-sub-20mk-thermal-3-new-arrivals-winning-the-cyber-monday-2026-e-commerce-shelf/">Siyongxin</a></span>
+          </div>
+          <div class="finding">
+            <h4>LG 室内摄像头用“俯下镜头”做隐私卖点</h4>
+            <p>Apple Home Collection 的 LG 室内摄像头（199.95 美元）：住户回家后镜头自动俯下停止监控，查看时才抬起；门铃、室外摄像头、温控器、泛光灯摄像头与温度传感器均已开订，门锁 2027 年初到货。</p>
+            <span class="src">来源：<a href="https://9to5mac.com/2026/12/08/lgs-new-apple-home-indoor-camera-does-something-clever-to-protect-your-privacy/">9to5Mac</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>中国 11 月数据人民币口径：机电产品占出口六成以上</h4>
+            <p>海关总署 12 月 8 日：1–11 月进出口 49.8 万亿元（+20.8%），出口 28.87 万亿元（+18.1%）；机电产品出口 18.74 万亿元（+25.9%），高技术产品出口增长超四成；集成电路、3D 打印机出口倍增，锂电池 +39.4%、工业机器人 +17.5%；对东盟 +24.8%、欧盟 +8.9%、美国 +8.6%。财新补充：美元计出口 +30.2%，但 AI 相关出货动能有所降温。</p>
+            <span class="src">来源：<a href="http://www.chinaview.cn/20261208/04bf71409b804c52915b10aa13dedef4/c.html">新华社</a> · <a href="https://www.caixinglobal.com/2026-12-08/chinas-exports-extend-30-plus-growth-streak-as-ai-shipments-cool-102513259.html">财新</a></span>
+          </div>
+          <div class="finding">
+            <h4>台湾 11 月出口 640.5 亿美元（+56.0%），AI 硬件拉动</h4>
+            <p>台湾财政部 12 月 9 日公布：11 月出口 640.5 亿美元（+56.0%），1–11 月累计 5,784.9 亿美元（+34.1%）；资通与视听产品 283.6 亿美元（+170.8%）、电子零组件 216.3 亿美元（+29.3%）；对美出口 +182.3%。</p>
+            <span class="src">来源：<a href="https://www.trade.gov.tw/Pages/Detail.aspx?nodeid=4311&pid=809423">台湾经济部国际贸易署</a></span>
+          </div>
+          <div class="finding">
+            <h4>更正：越南 11 月出口应为 653.2 亿美元</h4>
+            <p>12 月 8 日简报误写为 65.32 亿美元，正确是 653.2 亿美元（+66.1%），顺差 42.4 亿美元；+63.1% 是当月进出口总额增速；1–11 月进出口 1.137 万亿美元（+35.2%）。</p>
+            <span class="src">来源：<a href="https://www.reuters.com/jp/economy/RUCWIMLSCVO4DKCHCJV6YJ4SGM-2026-12-03/">路透</a> · <a href="https://tradingeconomics.com/?ref=ieconomics.com%2Fwall%2FByMx6w_dG">Trading Economics</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 摄像头卖点全面转向“端侧 AI + 免订阅 + 隐私”：Reolink 自定义检测、海康 8-TOPS 大模型、LG 回家俯下镜头，三家同一天讲同一个故事，像素已不是主角。<br />2. AI 眼镜进入出海窗口期：深圳供应链把光波导成本打到百元以下，七企借澳门首发、12 月底 CES 是下一个节点；可穿戴是继摄像头之后值得跟的第二条线。<br />3. 区域出口分化但同源：台湾 +56%、越南 +66.1%、中国 +30.2%（放缓），拉动力都是 AI 硬件与高技术产品；中国 1–11 月顺差 1.16 万亿美元创纪录，摩擦风险随之走高。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 8 日（周二）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 7 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>美国 IOR 新规细节：2027 年 1 月 5 日起外国进口商须持 CTPAT 资质或用持牌报关行</h4>
+            <p>11 月 30 日 IOR 改革的后续执行口径：从 2027 年 1 月 5 日起，外国进口商（IOR）只有是 validated CTPAT 参与者、或使用持牌报关行（且该报关行须为 CTPAT 成员）才能报关；USTR 的 178 项对华 301 关税豁免已延至 2027 年 1 月 9 日 23:59。USTR 301 产能过剩提案 12 月 5 日之后无新进展，书面意见截止 2027 年 1 月 5 日、听证 1 月 25 日起。</p>
+            <span class="src">来源：<a href="https://airliftusa.com/tariff-updates/china#source-cbp-2026-22735">Airlift USA</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟财长 11 月 13 日同意把小包裹免税取消提前至 2026 年</h4>
+            <p>欧盟理事会 11 月 13 日同意将 €150 以下包裹 de minimis 豁免的取消时间从原定的 2028 年提前至 2026 年；现行规则是 2026 年 7 月 1 日起每件低值包裹收 €3 临时统一关税（持续至 2028 年 7 月 1 日），11 月 1 日起强制申报产品识别码，另加每申报行 €2 联盟手续费。2025 年低值货件占欧盟进口总量的 97.9%、平均价值仅 €8.82，€3 固定关税相当于货值的近三分之一。</p>
+            <span class="src">来源：<a href="https://supplychain360.io/regulation/eu-to-end-tax-break-on-low-value-imports-by-2026/">SupplyChain360</a> · <a href="https://flexlogistics.eu/zh/oumeng-haiguan-dishui-jiazhi-jinkou/">FLEX Logistics</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>SONOFF 桥接器新品：69.90 美元把存量 Zigbee 设备带进 Matter</h4>
+            <p>12 月 2 日在美国商店开售的 Bridge Max Turbo（Bridge-MT），把自家及其他品牌 Zigbee 设备桥接到 Matter，还能把 Home Assistant 实体输出到 Apple Home、Google Home、Alexa、SmartThings 等平台，本地 Web 控制台、无云端账号绑定。卖点是硬件升级而非新功能：存量改造路线正在成为 Matter 落地的低成本捷径。</p>
+            <span class="src">来源：<a href="http://products-that-matter.com/news/sonoff-bridge-max-turbo-bridges-zigbee-and-home-assistant-to-matter">Products That Matter</a></span>
+          </div>
+          <div class="finding">
+            <h4>Resideo 推商用 AI 摄像头 CX6T 与 Resideo One 门户</h4>
+            <p>12 月 6 日发布：First Alert CX6T Advanced AI Turret Camera，4K、AI 视频智能、自然语言视频搜索，配 Resideo One 门户做多站点安防管理，面向中小企业；走“硬件 + 软件服务”路线，与消费端无订阅路线形成对照。</p>
+            <span class="src">来源：<a href="https://www.sdmmag.com/articles/106058-resideo-expands-ai-powered-security-portfolio-with-new-camera-and-software-portal">SDM Magazine</a></span>
+          </div>
+          <div class="finding">
+            <h4>EZVIZ 在泰国推智能门锁线，补东南亚 Smart Entry 布局</h4>
+            <p>12 月 3 日消息：EZVIZ 在泰国拓展 Smart Entry 产品线，包括 DL50FVX、DL20FVS Plus、DL05、DL06 四款智能锁与 HB90x Dual 4G Kit 摄像头；摄像头之外，智能门锁正成为中国品牌在东南亚的下一个落点。</p>
+            <span class="src">来源：<a href="https://mitchellake.com/intelligence/wire/ezviz-product-launch-2026-12-03">Mitchell Lake / PRN APAC</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>海关总署 11 月数据 12 月 8 日当天公布（本期补录）</h4>
+            <p>上午简报时仍未发布，当天中午公布：11 月出口（美元计）+30.2%（10 月 +35.2%，路透预期 +30.5%），进口 +41.8%（五年半新高）；11 月顺差 1,175.4 亿美元，1–11 月累计顺差 1.16 万亿美元、创历史新高。结构上集成电路、3D 打印机出口倍增，锂电池 +39.4%、工业机器人 +17.5%；对东盟出口 +24.8%、欧盟 +8.9%、美国 +8.6%。分品类 11 月数据（智能家居、摄像头、紧固件）仍未公布。</p>
+            <span class="src">来源：<a href="https://www.reuters.com/world/chinas-november-exports-grow-302-yy-trade-surplus-hits-116-trillion-2026-12-08/">路透</a> · <a href="https://news.cnyes.com/news/id/6683463">鉅亨網</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 2027 年 1 月上旬是合规节点叠加期：美国 IOR 新规 1 月 5 日生效、USTR 301 书面意见同日截止、178 项豁免 1 月 9 日到期，三个节点只差几天，出海报价与发货节奏要按这个时间表排。<br />2. Matter 落地正在走“桥接存量”路线：SONOFF 69.9 美元桥接器把旧 Zigbee 设备带进 Matter，比推新品更快触达存量用户，智能家居出海的产品定义可以往“改造旧设备”再靠一步。<br />3. 摄像头继续分化：商用走 AI + 软件门户（Resideo），东南亚走智能门锁（EZVIZ），消费端仍是无订阅加本地存储；三条路线拼的是场景，不是像素。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 7 日（周一）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 6 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>USTR 301 律所解读：对华拟议税率是“净额”，部分商品综合 301 税率可达 45%</h4>
+            <p>12 月 1–2 日多家律所解读 11 月 25 日提案：中国拟议最高 20% 是扣除已有强迫劳动 301 关税后的净额，Annex A 商品最高 10%、Annex B 豁免；但不抵扣第一轮 301 关税，叠加后部分商品综合 Section 301 税率可达 45%（另加最惠国税率）；若中方不充分回应，税率可上调至最高 40%；书面意见截止 2027 年 1 月 5 日，听证 1 月 25 日起。</p>
+            <span class="src">来源：<a href="https://www.hunton.com/insights/legal/ustrs-new-proposed-section-301-tariffs-effectively-recreate-ieepa-tariffs-for-65-percent-of-foreign-gdp">Hunton</a> · <a href="https://www.jdsupra.com/legalnews/section-301-overcapacity-tariffs-ustr-6032913/">Troutman / JDSupra</a> · <a href="https://www.tuttlelaw.com/newsletters/2026/12-1-26_301_secp.html">Tuttle Law</a></span>
+          </div>
+          <div class="finding">
+            <h4>美国海关合规收紧：11 月 30 日 IOR 改革硬着陆，外国进口商连续 Bond 受限</h4>
+            <p>6 月 3 日总统令《加强海关执行》后，11 月 30 日起 CBP 落实 IOR 结构性改革：所有进口商须提供美国本土资产或提高 Bond 额度，不具备本土实体的中国公司使用连续 Bond 受限；CPSC eFiling 已于 7 月 8 日强制执行，800 美元以下 de minimis 7 月 24 日永久取消；国会还在推 SAFE Act，拟彻底剥夺非居民进口商直接报关权、连续 Bond 最低门槛从 5 万提至 10 万美元。</p>
+            <span class="src">来源：<a href="https://m.amz123.com/t/vmbPPHqx">AMZ123</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Reolink 携 OMVI 3i 与端侧 AI 亮相迪拜 GITEX，中东成摄像头出海新战场</h4>
+            <p>12 月 8–11 日 GITEX Global 2026（迪拜），Reolink 首发 OMVI 3i 全景云台系列与 ReoNeura 端侧 AI 引擎，MagiCam 与 Solar Floodlight Cam 同期在中东上市。</p>
+            <span class="src">来源：<a href="https://arabhardware.net/en/news/reolink-gitex-2026-ai-cameras-omvi-3i">ArabHardware</a></span>
+          </div>
+          <div class="finding">
+            <h4>Apple Home 温度传感器排队到明年 2 月，门锁仍未开订</h4>
+            <p>12 月 6 日跟进：12 月 4 日开订的三款配件中，温度传感器在美加已排到 9–10 周、明年 2 月发货，温控器与泛光灯摄像头仍为 12 月 11–17 日；LG 智能门锁仍显示“稍后推出”，施耐德温控器与房间传感器无日期。</p>
+            <span class="src">来源：<a href="https://matterhome.io/news/apple-home-collection-lg-schneider-matter">MatterHome.io</a></span>
+          </div>
+          <div class="finding">
+            <h4>XTU 发布 139.99 美元无线可视门铃，主打本地存储免订阅</h4>
+            <p>12 月 2 日发布：3K 5MP、双频 Wi-Fi、AI 人形检测，microSD 最高 512GB 本地录制，配 Smart Chime Base；“本地存储、免订阅”正成为门铃摄像头的卖点。</p>
+            <span class="src">来源：<a href="https://wisevoter.com/world/2026/12/03/xtu-j11-wireless-video-doorbell-camera-launch">Wisevoter</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>海关总署 11 月全月数据截至今天仍未发布</h4>
+            <p>最新仍为 11 月 10 日发布的 1–10 月数据（进出口 44.81 万亿元，+20%；机电产品出口 16.81 万亿元，+25.2%；集成电路出口 +101.9%、数字照相机 +41.4%）；按往年惯例预计 12 月 7–10 日发布，明天再查；仍未找到智能家居、摄像头、紧固件的分品类 11 月数据。</p>
+            <span class="src">来源：<a href="https://www.hubei.gov.cn/szyw/202611/t20261111_6083241.shtml">新华社</a></span>
+          </div>
+          <div class="finding">
+            <h4>韩国 11 月出口创月度新高，半导体占一半以上</h4>
+            <p>韩国产业部 12 月 1 日发布初值：11 月出口 1216.4 亿美元（+100.2%），月度历史最高；半导体出口 629.8 亿美元（+264.9%），占出口 51.8%；对中国出口 306.2 亿美元（+154.3%）；1–11 月累计出口 1.0518 万亿美元，首次突破 1 万亿。区域参照：半导体与 AI 硬件需求仍是东亚出口的核心拉动力。</p>
+            <span class="src">来源：<a href="https://www.pageup.kr/item/1957">PageUp</a> · <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148976965">korea.kr</a></span>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 6 日（周日）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 5 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>苹果借 LG 重回智能家居硬件，泛光灯摄像头 399.95 美元开订</h4>
+            <p>Apple Home Collection 12 月 4 日新增三款配件开放订购，预计 12 月 14–18 日发货：LG 智能温控器 199.95 美元、LG 泛光灯摄像头 399.95 美元（支持 HomeKit Secure Video、自适应双泛光灯与低照度彩色夜视）、LG 温度传感器 39.95 美元；LG 智能门锁与施耐德温控器尚未开订。</p>
+            <span class="src">来源：<a href="https://9to5mac.com/2026/12/04/three-new-apple-home-collection-accessories-now-available-to-order/">9to5Mac</a></span>
+          </div>
+          <div class="finding">
+            <h4>Aqara 六款 Matter 灯具全球上市，24–190 美元</h4>
+            <p>12 月 2 日在美上架：Floor Lamp T1（120 美元）、LED Downlight T2（50 美元）、E12 LED Bulb T2（24 美元）等，均支持 Matter over Thread、无需 Aqara 网关。</p>
+            <span class="src">来源：<a href="https://www.gearbrain.com/amp/aaqara-matter-smart-lighting-guide-2678539024">Gearbrain</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>韩国：大型外国电商 2027 年 1 月 21 日起须指定境内代理人</h4>
+            <p>适用门槛为全球年营收超 1 万亿韩元（约 7.52 亿美元）或韩国月均活跃用户达 100 万；代理人须处理消费投诉、配合 KFTC 调查，施行后前 3 个月为指导期、暂缓主动执法。</p>
+            <span class="src">来源：<a href="https://www.mlex.com/mlex/articles/2551472/south-korea-issues-guidelines-on-local-representatives-for-foreign-online-sellers">MLex</a></span>
+          </div>
+          <div class="finding">
+            <h4>马来西亚：外国平台电子发票 2027 年 1 月 1 日起实施，不延期</h4>
+            <p>已排除推迟可能，跨境电商平台需按期接入当地电子发票制度。</p>
+            <span class="src">来源：<a href="https://www.whyitlands.com/briefings/cn-platforms-go-local">Why It Lands</a></span>
+          </div>
+          <div class="finding">
+            <h4>商务部就欧盟 CBAM 扩围征求意见，征求期 12 月 1–31 日</h4>
+            <p>依据 2026 年第 66 号公告，征集 CBAM 向下游产品扩围对中国对欧贸易的影响、是否构成市场准入壁垒或歧视性待遇及企业具体困难。</p>
+            <span class="src">来源：<a href="https://www.ccarbon.info/news/china-seeks-feedback-on-eu-carbon-border-tax-expansion-and-its-impact-on-trade/">CCarbon.info</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Meta 发布口袋 AI 设备 Muse Charm，299 美元</h4>
+            <p>12 月 2 日发布、12 月 3 日在美国上市，深度集成 Muse AI 助手；AI 硬件的落点从音箱/手机向随身设备扩散。</p>
+            <span class="src">来源：<a href="https://wiba.iheart.com/content/2026-12-02-meta-launches-muse-charm-ai-device-for-299/">iHeart</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>海关总署 11 月全月数据截至今天仍未发布</h4>
+            <p>最新仍为 11 月 10 日发布的 1–10 月数据（进出口 44.81 万亿元，+20%；机电产品出口 16.81 万亿元，+25.2%）；按往年惯例预计 12 月 7–10 日发布，明天再查；未找到智能家居、摄像头、紧固件的分品类 11 月数据。</p>
+            <span class="src">来源：<a href="https://www.hubei.gov.cn/szyw/202611/t20261111_6083241.shtml">新华社</a></span>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 5 日（周六）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 4 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>腿式机器人出口管制执行细节出炉，首批许可难赶上 12 月 29 日</h4>
+            <p>商务部许可审查需 45 个工作日，距 12 月 29 日生效仅剩不到 18 个工作日，首批许可赶在生效前获批可能性低；北京市商务局 12 月 2 日发布申报指南，许可“一批一证”、单项有效期一般 6 个月，通用许可最长 3 年，办理不收费。</p>
+            <span class="src">来源：<a href="https://www.turingsearch.cn/articles/tu-shi-ji-qi-ren-chu-kou-guan-zhi-2026/">图灵搜索</a> · <a href="https://www.ctrltechdaily.com/china-2026-no-63-legged-robot-export-controls/">CtrlTechDaily</a></span>
+          </div>
+          <div class="finding">
+            <h4>华为 12 月 10 日伊斯坦布尔发 8 款新品</h4>
+            <p>含业界首款双宽屏折叠手机 Pura X Max、超薄手表 WATCH Air（6.9mm、27g）、FreeBuds 7、FreeClip 2、MatePad Air Z、WiFi Mesh X2 Pro 等；华为无线耳机截至 8 月全球累计出货超 1 亿台，FreeClip 系列超 1000 万台。</p>
+            <span class="src">来源：<a href="https://www.prnewswire.com/news-releases/huawei-global-innovative-product-launch-set-for-december-10-featuring-eight-new-products-across-all-scenarios-302953725.html">PRNewswire</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>USTR 301 提案正式刊登，听证 1 月 25 日起</h4>
+            <p>12 月 3 日刊登《联邦公报》（91 FR 78284，文件号 2026-24549），书面意见截止 2027 年 1 月 5 日（案卷 USTR-2026-0278）；无人机及零部件列入 Annex A（8806 项下 11 个子目），拟议最高 10%，但仅限民用航空用途。</p>
+            <span class="src">来源：<a href="https://ustr.gov/sites/default/files/files/Press/Releases/2026/China%20FRN.pdf?utm_source=chatgpt.com">USTR</a> · <a href="https://droneauthority.org/news/ustr-section-301-china-tariff-proposal-drones-annex-a-comments-january-5">Drone Authority</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟小包裹征税三个月后的量变：Q3 低价值包裹量降超 60%</h4>
+            <p>2024 年 46 亿件 150 欧元以下包裹入境、91% 来自中国；3 欧元关税实施后 Q3 低价值包裹量较征税前趋势下降超 60%，部分卖家转用欧盟仓批量备货；屡次违规的电商平台最高可罚上年度进口额 6%，退货时 2 欧元处理费不退还。</p>
+            <span class="src">来源：<a href="https://www.consilium.europa.eu/en/policies/eu-action-influx-of-small-parcels/">欧盟理事会</a> · <a href="https://fashionlawjournal.com/eu-small-parcel-tax/">Fashion Law Journal</a></span>
+          </div>
+          <div class="finding">
+            <h4>美国 de minimis 暂停后邮政货量降约三分之二</h4>
+            <p>800 美元豁免 2025 年 8 月 29 日起暂停、2027 年 7 月 1 日法定废除；退货退税上限为已缴关税的 99%，非自动退还。</p>
+            <span class="src">来源：<a href="https://locus.sh/blogs/after-de-minimis-us-last-mile-delivery-returns-2026/">Locus</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Home Assistant 2026.12：Matter 1.5 闭合设备与摄像头夜视开关落地</h4>
+            <p>12 月 2 日发布：Matter 1.5 新增的闭合设备类型（车库门、大门、屋顶窗）映射为 cover 实体，支持 Matter 摄像头夜视开关（如 Aqara Camera Hub G350）；多插口设备每个插口拆为独立子设备，Cloud 更名为 Link，新增 15 个集成。</p>
+            <span class="src">来源：<a href="https://www.home-assistant.io/blog/2026/12/02/release-202612">Home Assistant 官方博客</a></span>
+          </div>
+          <div class="finding">
+            <h4>摄像头价格带继续下探：2K 机型 25–100 美元成主流</h4>
+            <p>Ring Floodlight Cam 2K 新款 99.99 美元（原价 199.99），Tapo C113 24.99 美元、eufy C220 34.99 美元；本次窗口内未见 Ring 全新机型发布，只有 2K 系列在售型号与黑五季折扣价。</p>
+            <span class="src">来源：<a href="https://us.findthedeal.org/security-camera/">FindTheDeal</a> · <a href="https://www.TARGET.com/s/reolink+ptz+cameras">Target</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>家电 10 月出口 89.56 亿美元（+20.9%），紧固件 1–10 月 91.49 亿美元</h4>
+            <p>家电 1–10 月累计出口 893.65 亿美元（+10.4%）；钢铁紧固件 1–10 月出口 435.61 万吨，美国 11.94 亿美元为最大市场，其次越南 6.6 亿美元、俄罗斯 4.58 亿美元；11 月全月进出口数据尚未发布。</p>
+            <span class="src">来源：<a href="https://finance.biggo.com/news/cb772790-8610-4af9-a57b-7ee09036781e">BigGo Finance</a> · <a href="https://wtbolts.com/en/news/global-fastener-market-trends.html">金蜘蛛紧固件网</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 合规窗口在收紧而非放松：63 号公告许可审查 45 个工作日赶不上 12 月 29 日生效，USTR 301 书面意见 1 月 5 日截止、听证 1 月 25 日起，机器人与无人机出海都要先算合规账。<br />2. 低货值直邮的成本结构已变：欧盟 2+3 欧元叠加且 Q3 包裹量降超 60%，美国 de minimis 暂停后邮政货量降约三分之二，欧盟仓备货正在成为替代路径。<br />3. Matter 生态继续补齐：Home Assistant 2026.12 把 Matter 1.5 闭合设备与摄像头夜视开关做进本地控制，智能家居出海的产品定义可以往“本地可控”再靠一步。<br />4. 摄像头价格战进入 2K 平价段：25–100 美元区间已成主流价位，差异化要靠 AI 功能与本地存储，而非单纯堆像素。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 4 日（周五）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 2 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>腿式机器人出口管制 12 月 29 日起实施</h4>
+            <p>商务部、海关总署 11 月 30 日第 63 号公告：部分达到技术指标的足式、轮足机器人、一体化关节（最大扭矩 &gt;200 N·m 且扭矩密度 &gt;100 N·m/kg）及专用软件、技术，出口须申请许可，不是全面禁售；高性能腿式机器人出海的合规成本与交付节奏直接受影响。</p>
+            <span class="src">来源：<a href="https://news.china.com/socialgd/10000169/20261202/49926648.html">中华网</a> · <a href="https://gulfcn.com/news/">GulfCN</a></span>
+          </div>
+          <div class="finding">
+            <h4>菜鸟推出 AI 硬件出海专线物流</h4>
+            <p>11 月 5 日在香港启动 AI 与具身智能合作，开放全球仓网作机器人实景训练场；“Global Tech in Three Days”服务覆盖 AI 算力设备与机器人从原型测试到规模化海外交付，含报关、逆向物流、高价值货险与备件管理。</p>
+            <span class="src">来源：<a href="https://www.navilinkglobal.com/news/cainiao-launches-ai-and-tech-airfreight-service">NavilinkGlobal</a></span>
+          </div>
+          <div class="finding">
+            <h4>华为 12 月 10 日伊斯坦布尔发 8 款新品</h4>
+            <p>含 Pura X Max（业界首款双宽屏折叠手机）、最薄智能手表 WATCH Air、FreeClip 2 / FreeBuds 7 等可穿戴与音频新品，是中国智能硬件品牌年底海外发布的重要节点。</p>
+            <span class="src">来源：<a href="https://www.gezginfoto.com.tr/en/review/mobile-devices/huawei-to-unveil-eight-new-products-to-the-world-in-istanbul.html">GezginFoto</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>USTR 提议对 14 个经济体加征 301 关税，中国最高 20%、后备 40%</h4>
+            <p>11 月 25 日提议（产能过剩调查），中国多数商品最高 20%、Annex A 商品 10%，谈判无果可升至 40%；12 月 3 日刊登《联邦公报》，书面意见截止 2027 年 1 月 5 日，听证会 1 月 25 日起，预计 2027 年一季度落地。</p>
+            <span class="src">来源：<a href="https://www.matrixfulfillment.com/blog/proposed-section-301-overcapacity-tariffs-dtc-importers">Matrix Fulfillment</a> · <a href="https://www.financeunc.com/trade-tariffs/proposed-tariff-rates-on-14-trading-partners-published-comments-due-jan/">Finance Unc</a></span>
+          </div>
+          <div class="finding">
+            <h4>178 项对华 301 关税豁免延至 2027 年 1 月 9 日，欧盟直邮加费</h4>
+            <p>USTR 延长豁免；11 月 1 日起欧盟对非欧盟直邮包裹加收 2 欧元处理费、叠加 3 欧元临时关税，低货值直邮成本上升约 5 欧元。</p>
+            <span class="src">来源：<a href="https://www.superbrowser.com/blog/6528.html">SuperBrowser</a></span>
+          </div>
+          <div class="finding">
+            <h4>跨境电商退货免税延至 2027 年底，9610 可跨关区退货</h4>
+            <p>2026–2027 年出口的跨境电商商品 6 个月内原状退运免进口关税及进口环节增值税、消费税；4 月 1 日起 9610 退货不必回原出口海关。深圳拟试点 9610 零售出口税收新模式，征求意见截止 12 月 20 日。</p>
+            <span class="src">来源：<a href="https://www.whyitlands.com/radar/cn-ecommerce-returns-relief-2027">Why It Lands</a> · <a href="https://www.ziniao.com/blog/6586.html">紫鸟浏览器</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Google Home 开放 MCP，第三方 AI 智能体可控智能家居</h4>
+            <p>Claude、OpenClaw、Hermes 等第三方 AI 智能体可通过 MCP 接入控制智能家居设备，智能家居的入口从 App / 语音向 AI 智能体扩了一步。</p>
+            <span class="src">来源：<a href="https://theoutpost.ai/tags/iot/">The Outpost</a></span>
+          </div>
+          <div class="finding">
+            <h4>Aqara 预告 G510 摄像头，发 6 款 Matter 灯具</h4>
+            <p>6 款新灯具支持 Thread / Zigbee / Matter，G510 摄像头在预告中；Signify 与 Silicon Labs 合作推出新一代 Philips Hue 智能灯泡（并发多协议射频）。</p>
+            <span class="src">来源：<a href="https://www.homeautomationsimplified.com/news">Home Automation Simplified</a></span>
+          </div>
+          <div class="finding">
+            <h4>室内摄像头价格带：2K 已成主流甜点</h4>
+            <p>Wyze Cam v4 约 25–40 美元、Tapo C210 约 20–30 美元、Eufy C220 无订阅约 25–40 美元；4K 成为中高端新品标配，Ring Spotlight Cam 4K Plus 199.99 美元、Reolink OMVI X16 680 美元。</p>
+            <span class="src">来源：<a href="https://www.shopperwizz.com/blog/best-indoor-security-cameras-2026-5-picks-to-keep-an-eye-on-pets-packages-and-your-home-this-holiday-season">ShopperWizz</a> · <a href="https://www.smartcamreviews.com/best-wireless-security-camera">SmartCamReviews</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>已更正：11 月全月数据尚未发布，昨日引用的 +5.9% 是 2025 年旧闻</h4>
+            <p>12 月 5 日核实：Hellenic Shipping News（ING）那篇“11 月出口 +5.9%、顺差 1.08 万亿美元”发表于 2025 年 12 月 9 日，讲的是 2025 年 11 月数据，不在本次 30 天窗口内；海关总署 2026 年 11 月全月数据截至 12 月 5 日尚未发布，最新仍为 11 月 10 日公布的前 10 月数据。</p>
+            <span class="src">核实：<a href="https://www.hellenicshippingnews.com/chinas-trade-surplus-tops-1tn-mark-as-exports-rebound-despite-tariffs/">Hellenic Shipping News（2025-12-09）</a></span>
+          </div>
+          <div class="finding">
+            <h4>前 10 个月机电产品出口 +25.2%，占出口 64.7%</h4>
+            <p>进出口 44.81 万亿元（+20%），出口 25.99 万亿元（+17.6%）；3D 打印机 +104.8%、数字照相机 +41.4%、工业机器人 +17.8%。但高增长中价格因素贡献突出，集成电路、存储部件出口成倍攀升部分来自 AI 算力推高的价格。</p>
+            <span class="src">来源：<a href="http://gxt.fujian.gov.cn/zwgk/xw/hydt/xydt/202611/t20261112_7248606.htm">福建省工信厅（新华社）</a> · <a href="https://finance.sina.cn/2026-11-30/detail-inkanhct3286058.d.html">新浪财经</a></span>
+          </div>
+          <div class="finding">
+            <h4>视频摄像机 8 月出口同比 -35.5%</h4>
+            <p>OEC 数据：8 月中国出口视频摄像机 1050 万美元，环比 -21.1%；主要市场美国 263 万美元、中国香港 165 万美元、日本 91.4 万美元。注意这是窄口径、8 月数据，未找到 11 月单月的智能家居 / 摄像头 / 紧固件分项数据。</p>
+            <span class="src">来源：<a href="https://oec.world/en/profile/bilateral-product/video-cameras/reporter/chn">OEC</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <div class="finding">
+            <p>1. 合规门槛在收紧：机器人出口管制 12 月 29 日生效、301 新关税提议、欧盟直邮加费同月出现，出海报价要把合规成本算进去。<br />2. 出海模式从卖产品转向卖技术 + 本地合作：宇树 / 智元技术出海、讯飞本地联合开发、菜鸟专线物流配套，硬件出海的后端服务正在成型。<br />3. 摄像头两端分化：入门 2K 无订阅机型下探到 20–40 美元，另一端是 999 美元巡逻机器人与 680 美元多镜头旗舰，“无订阅 + 本地存储”仍是核心卖点。<br />4. 海关数据冷热不均：机电高增长（前 10 月 +25.2%），但视频摄像机 8 月同比 -35.5%，品类与市场分化明显；11 月全月数据尚未发布。</p>
+          </div>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 3 日（周四）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 12 月 2 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>Matter 摄像头只剩苹果、谷歌、亚马逊三家没接</h4>
+            <p>截至 10 月 23 日，SmartThings 是唯一已落地 Matter 摄像头支持的主流平台；Home Assistant 2026.11 已在稳定版支持 Matter 摄像头双向语音，12 月 2 日发布的 2026.12 又加上夜视控制；Apple Home、Google Home、Alexa 仍未把摄像头列入支持的 Matter 设备类型。</p>
+            <span class="src">来源：<a href="https://upfynd.com/blog/matter-camera-support-by-controller">Upfynd</a> · <a href="https://www.getsmartscene.com/">SmartScene</a></span>
+          </div>
+          <div class="finding">
+            <h4>苹果 Home Collection 12 月发货，HomeView 显示屏已排到明年 2 月</h4>
+            <p>苹果与 LG 合作的三款 Home Collection 配件（室内摄像头、室外摄像头、视频门铃）11 月 13 日开启预订、12 月发货；299 美元的 HomeView 智能显示屏上市不到一个月已延期 8–10 周，门店自提排到 2027 年 2 月。</p>
+            <span class="src">来源：<a href="https://happeningnow.news/s/pre-orders-for-some-apple-home-collection-devices--db964e39">HappeningNow</a> · <a href="https://www.getsmartscene.com/">SmartScene</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>越南电商进口新规：2027 年 3 月 1 日起设年度免税上限</h4>
+            <p>越南 417 号法令：电商渠道进口单票 100 万越南盾以下免关税，但每人每年累计上限 4800 万越南盾；平台须在报关前向海关系统传订单数据，拆单避税的口子被堵上。做越南市场的直邮要提前算好免税额度。</p>
+            <span class="src">来源：<a href="https://stockbiz.vn/en/news/customs-department-ending-e-commerce-tax-evasion-schemes/42996330">Stockbiz</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟零毁林法规 12 月 30 日实施</h4>
+            <p>咖啡、可可、木材等产品须完成溯源，否则面临处罚；智能硬件直接受影响小，但含木质部件或木质包装的产品要注意合规。</p>
+            <span class="src">来源：<a href="https://www.superbrowser.com/blog/6528.html">SuperBrowser 11 月 9 日跨境圈汇总</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>XTU J11 门铃 12 月 2 日上市，主打本地存储</h4>
+            <p>139.99 美元，3K 500 万像素、双频 Wi-Fi、AI 人形检测，录像存本地 microSD（最高 512GB），配 Smart Chime Base；与 Tapo C825、Eufy S1 同一条“无订阅”路线。</p>
+            <span class="src">来源：<a href="https://wisevoter.com/world/2026/12/03/xtu-j11-wireless-video-doorbell-camera-launch">WiseVoter</a></span>
+          </div>
+          <div class="finding">
+            <h4>Ring Rover 巡逻机器人 12 月 16 日发货</h4>
+            <p>999.99 美元，面向商铺与仓库自主巡逻、最高 4K；同系列 Drone Cam 249.99 美元、2027 年 1 月 27 日发货，均用 AI Pilot 系统自主规划路线。</p>
+            <span class="src">来源：<a href="https://republicanjournal.org/amazons-patrol-bots-are-here/">RepublicanJournal</a></span>
+          </div>
+          <div class="finding">
+            <h4>SwitchBot 安防套装进北美</h4>
+            <p>太阳能 Pan/Tilt Cam 2K 套装 199.99 美元、Lock Vision Pro 智能锁 229 美元，4.3 英寸室内屏可看 8 路摄像头、本地 microSD 存储。</p>
+            <span class="src">来源：<a href="https://www.getsmartscene.com/">SmartScene</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>中国 11 月数据尚未发布</h4>
+            <p>海关总署 11 月进出口数据预计 12 月 7 日前后发布，最新仍是 11 月 10 日公布的前 10 月数据（已在 12 月 2 日简报）；OEC 显示 8 月中国视频摄像机出口 1050 万美元、同比 -35.5%，但口径窄、数据滞后，仅供参考。</p>
+            <span class="src">来源：<a href="https://www.hubei.gov.cn/szyw/202611/t20261111_6083241.shtml">湖北省政府 / 新华社</a> · <a href="https://oec.world/en/profile/bilateral-product/video-cameras/reporter/chn">OEC</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <ol class="patterns">
+            <li><span class="n"></span><div>Matter 摄像头落地节奏看平台不看标准：规范 2025 年 11 月就有了，一年后只有 SmartThings 和 Home Assistant 真正接上，苹果、谷歌、亚马逊仍在等；做 Matter 摄像头出海，先看目标平台的控制器进度再定上市节奏。</div></li>
+            <li><span class="n"></span><div>无订阅加本地存储已成摄像头新品标配：XTU、Tapo、Eufy、SwitchBot 近两周的新品都在打这张牌，订阅路线只剩平台级玩家在推；产品定义上“本地存储”正在从卖点变成门槛。</div></li>
+            <li><span class="n"></span><div>政策窗口在收紧不在放松：301 豁免与中美休战 2027 年 1 月上旬到期，越南 2027 年 3 月起给电商进口设年度免税上限；低货值直邮的合规成本只会往上走，海外仓与合规申报要提前排进 1 月计划。</div></li>
+          </ol>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 2 日（周三）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。重点是 11 月 30 日–12 月 1 日简报之后的新动态。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>GTC2026 圆桌：AI 硬件出海进入“场景 + 产品力 + 品牌”下半场</h4>
+            <p>11 月 4 日 GTC2026 全球流量大会圆桌，41财经判断：出海第一刀应切海外已验证、未被充分满足的细分刚需；硬件越来越难卖，软件收费须合理、不能对本地化基础功能动刀；供应链是产业级优势但对手可一周拆解复刻，真正壁垒在本地化服务、场景化产品定义与品牌叙事；传统搜索点击率下降约 60%，流量正转向 AI 搜索推荐，品牌要争“AI 推荐概率（AIO）”。</p>
+            <span class="src">来源：<a href="http://news.zol.com.cn/1269/12696709.html">中关村在线</a></span>
+          </div>
+          <div class="finding">
+            <h4>深圳机器人出口前三季度破 134 亿元，同比近 13 倍</h4>
+            <p>海关统计：2026 年前三季度深圳机器人出口总额突破 134 亿元，同比增长近 13 倍；广东工业机器人产量占全国 43.5%，服务机器人产量占全国八成以上。深圳智平方、广州酷库等企业的 AI 设备已销往新加坡、日本、澳大利亚。</p>
+            <span class="src">来源：<a href="https://www.cnsonews.com.cn/ipo/20261116/c2efb86b36cf357161cc9912e288a45e.html">中讯社</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>中美休战延至 2027 年 1 月 10 日，301 豁免延至 1 月 9 日</h4>
+            <p>9 月 24 日双方同意把贸易休战延长两个月至 2027 年 1 月 10 日；USTR 11 月 8 日把 178 项对华 301 豁免延至 2027 年 1 月 9 日，中方 11 月 9 日宣布暂停对美加征 24% 关税两个月、保留 10%。两个节点只差一天，都是战术暂停、不是解决。</p>
+            <span class="src">来源：<a href="https://halwexler.avalw.com/us/business/are-us-tariffs-still-in-effect-2026-status-report">AVALW</a> · <a href="https://www.whyitlands.com/archive/briefings/cn-platforms-go-local-2026-11-06">Why It Lands</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟小包收费后，平台转向海外仓与合并订单</h4>
+            <p>欧盟 11 月 1 日起每申报行收 2 欧元处理费，叠加 7 月起每品类 3 欧元关税，一个三件混装篮子要多付约 15 欧元；7–9 月包裹进口量平均下降超 60%。Shopee、Mercado Libre 正在巴西、阿根廷加仓，平台把畅销品推向海外仓。</p>
+            <span class="src">来源：<a href="https://www.whyitlands.com/archive/briefings/cn-platforms-go-local-2026-11-06">Why It Lands</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Ring 发布飞行摄像头与巡逻机器人，摄像头进入“移动巡逻”形态</h4>
+            <p>11 月 10 日 Ring 成立 Ring Robotics，发布 Drone Cam 飞行室内摄像头（249.99 美元，2027 年 1 月 27 日发货，待 FCC 批准）与 Rover Cam 轮式巡逻机器人（999.99 美元，12 月 16 日发货）；两者用 AI Pilot 系统自主规划巡逻路线。短板：Drone Cam 只能单层飞行。</p>
+            <span class="src">来源：<a href="https://counterpointresearch.com/en/insights/ring-drone-cam-targets-whole-home-coverage">Counterpoint Research</a></span>
+          </div>
+          <div class="finding">
+            <h4>无订阅继续成为摄像头卖点，订阅路线也在加码</h4>
+            <p>安克 Eufy TrackLight Cam S1（11 月 9 日，300 美元）：全球首款带自动追踪灯的户外摄像头，本地存储、无订阅，支持 Apple Home；Tapo C825（11 月 25 日，149.99 美元）：4 英寸触屏视频通话、512GB 本地存储；深圳 PixSmart VisionMore S11 4K AI PTZ 摄像头（本地会议转录）赶黑五上市。另一边，AT&T Connected Life 以 29.99 美元/月把 Gemini 摘要与自然语言视频搜索塞进专业监控订阅。</p>
+            <span class="src">来源：<a href="https://www.macrumors.com/2026/11/09/anker-auto-tracking-security-camera/">MacRumors</a> · <a href="http://spidits.com/timeline/tapo-s-new-indoor-security-camera-includes-a-touchscreen-for-video-calls">The Verge</a> · <a href="https://www.wcia.com/business/press-releases/globenewswire/9883986/pixsmart-launches-black-friday-cyber-monday-christmas-new-arrivals-visionmore-s11-4k-ai-ptz-camera-and-petyoyo-c8-smart-pet-guardian-series/">GlobeNewswire</a> · <a href="https://insteonsmartgrid.com/news/smart-home-new-releases/">Insteon Smart Grid</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>前 10 月顺差 1.04 万亿美元，芯片出口是涨价不是增量</h4>
+            <p>海关总署 11 月 10 日数据：前 10 月进出口 44.81 万亿元（+20%），出口 25.99 万亿元（+17.6%）；10 月单月出口 4123 亿美元（+35.2%）。1–10 月集成电路出口金额 +111.1%（1616 亿→3411 亿美元），但出口数量仅 +3.2%；计算机及部件 +60.6%。高增长主因是价格与结构，不是出货量。</p>
+            <span class="src">来源：<a href="https://finance.sina.cn/2026-11-11/detail-iniyiiae5345119.d.html">新浪财经 / 新华社</a> · <a href="https://thorstenmeyerai.com/reality-check/china-trade-surplus-1-trillion-ai-boom-exports/">Thorsten Meyer AI</a></span>
+          </div>
+          <div class="finding">
+            <h4>紧固件 HS 7318 仍无单列公开数据</h4>
+            <p>本次检索未见海关总署单列紧固件出口额的公开报道，只有机电与高新技术大类数；如需 7318 明细，需直接查海关总署统计月报表。</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <ol class="patterns">
+            <li><span class="n"></span><div>摄像头正在分叉：Ring 的飞行/轮式巡逻把“移动”变成新形态，安克、Tapo、PixSmart 则在打无订阅加本地存储；两条路线都在 11 月集中上新，产品定义要先选边。</div></li>
+            <li><span class="n"></span><div>关税窗口只剩 30 多天：301 豁免与中美休战分别在 2027 年 1 月 9 日、10 日到期，1 月出货与报价要按“到期后可能加税”留预案。</div></li>
+            <li><span class="n"></span><div>海关数据很亮但含价格水分：芯片金额翻倍、数量几乎没涨；判断品类真实出货量要看数量口径，别只看金额增速。</div></li>
+          </ol>
+        </div>
+      </article>
+      <article class="day">
+        <div class="day-head">
+          <h2>2026 年 12 月 1 日（周二）</h2>
+          <span class="tag">日报</span>
+        </div>
+        <p class="sub">引擎社区证据没过线（Nothing solid），本期主要来自中英文网页补充，权重低一档；证据薄，写短。</p>
+
+        <div class="sec">
+          <h3>智能硬件出海</h3>
+          <div class="finding">
+            <h4>义乌办起 AI 出海大会，标准先行</h4>
+            <p>11 月 20–21 日 2026 义乌人工智能出海发展大会举行，聚焦无人机、机器人、智能穿戴出海，700 余展位；国标《具身智能训练基地数据采集与模型训练规范》阶段性成果首发；嘉宾共识：全链路合规能力是稳定拿海外订单的根基。</p>
+            <span class="src">来源：<a href="https://news.zgyww.cn/system/2026/11/20/010310169.shtml">中国义乌网</a></span>
+          </div>
+          <div class="finding">
+            <h4>深圳路演：AI 硬件出海看细分场景</h4>
+            <p>11 月 5 日西丽湖路演，六家 AI 硬件团队登台：家庭备电（希亚罗，Kickstarter 众筹超 95 万美元）、消防值守机器人、桌面摄影机器人等；投资人提醒：先在一个细分场景扎深、形成品牌认知再延伸。</p>
+            <span class="src">来源：<a href="https://www.21jingji.com/article/20261110/herald/6b98964f619532c1905d17e9980f7bba.html">21经济网</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>外贸与跨境政策</h3>
+          <div class="finding">
+            <h4>301 豁免延到明年 1 月 9 日，但 USTR 11 月 25 日又出新提案</h4>
+            <p>178 项 301 关税豁免原定 11 月 9 日到期，USTR 公告延至 2027 年 1 月 9 日；但 11 月 25 日 USTR 又以“产能过剩”为由对 14 个经济体发起 301 调查，拟对华加征最高 20%（谈判失败备选 40%），覆盖电信、半导体、消费电子，叠加后 headline 关税约 45%；书面意见截止 2027 年 1 月 5 日，听证会 1 月 25 日起。</p>
+            <span class="src">来源：<a href="https://www.superbrowser.com/blog/6528.html">SuperBrowser</a> · <a href="https://www.mobileworldlive.com/regulation/us-agency-mulls-tariffs-on-china-eu/">Mobile World Live</a> · <a href="https://eastasiabrief.com/trade-policy/ustr-plans-20-china-tariff-hike-pushing-headline-duty-1775">East Asia Brief</a></span>
+          </div>
+          <div class="finding">
+            <h4>欧盟小包成本模型改写，低货值直邮承压</h4>
+            <p>11 月 1 日起欧盟对非欧盟直邮包裹加收 2 欧元处理费，叠加 7 月起的 3 欧元/品类临时关税，单件综合成本约 5 欧元；150 欧元以下 B2C 包裹强制申报产品标识符，数据不全直接退回；自 7 月开征以来相关进口量已降约 64%。</p>
+            <span class="src">来源：<a href="https://www.chwang.com/article/211825327276">出海网</a></span>
+          </div>
+          <div class="finding">
+            <h4>中国三份出口管制公告 11 月 18 日同日实施</h4>
+            <p>涉及无人机（整机放宽、部件收紧）、盾构机（新纳入管制）、挖泥船（参数调整）；镓锗锑石墨对美出口管制暂停期 11 月 27 日到期，是否续延待官方确认。</p>
+            <span class="src">来源：<a href="https://www.chwang.com/article/211825327276">出海网</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>品类趋势</h3>
+          <div class="finding">
+            <h4>Matter 摄像头从规范变成能买到的产品</h4>
+            <p>SmartThings 11 月 20 日宣布全面支持 Matter 摄像头，首批 Aqara、Eve、Xthings；Home Assistant 2026.11（11 月 4 日）也加上 Matter 摄像头支持；苹果 Home Collection 11 月 13 日开启预订，LG 三款摄像头/门铃 12 月发货，199.95–299.95 美元。</p>
+            <span class="src">来源：<a href="https://www.readerspice.com/2026/11/22/smartthings-matter-cameras-hubs-setup-storage-privacy/">ReaderSpice</a> · <a href="https://www.snowballtech.com/blog-posts/industry-weekly-2026-11-06">Snowball Tech</a> · <a href="https://www.itechpost.com/articles/237798/20261113/apple-home-collection-pre-orders-open-november-13-new-lg-smart-home-accessories.htm">iTechPost</a></span>
+          </div>
+          <div class="finding">
+            <h4>免订阅加本地存储，正在变成摄像头的主卖点</h4>
+            <p>TP-Link Tapo C825（11 月 26 日发布）：4 英寸触屏、视频通话、端侧 AI 识别、512GB 本地存储，149.99 美元；Reolink OMVI X16：24MP 全景、16 倍光变、本地 AI 检索、免订阅；Anker MindBase：本地 AI 中枢、Matter 1.5 控制器、最高 48TB 存储。</p>
+            <span class="src">来源：<a href="https://news.17173.com/content/11262026/183230011.shtml">17173 / 快科技</a> · <a href="https://yoursmarthomecentre.com/category/smart-cameras/">Your Smart Home Centre</a></span>
+          </div>
+          <div class="finding">
+            <h4>Matter 1.6 发布半年，实际落地仍靠 1.5</h4>
+            <p>11 月认证 ledger 显示 Matter 1.6 仅 2 款产品、都不是消费级设备；摄像头的里程碑仍在 Matter 1.5。亚马逊 11 月发布一批 Alexa AI 智能家居新品，Echo Dot 首次内置中枢，Echo Studio 带摄像头。</p>
+            <span class="src">来源：<a href="https://smarthomefieldguide.com/blog/2026-11-21-matter-16-six-months-on-what-actually-shipped/">Smart Home Field Guide</a> · <a href="https://pc.yanbaoke.cn/info/JqQyr8WWYaiWgyDVRSM2Va">研报客 / 上海证券</a></span>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>海关数据</h3>
+          <div class="finding">
+            <h4>前 10 月外贸增 20%，数字照相机出口增 41.4%</h4>
+            <p>海关总署 11 月 10 日发布：前 10 月进出口 44.81 万亿元（+20%），出口 25.99 万亿元（+17.6%）；机电产品出口 16.81 万亿元（+25.2%），占出口总值 64.7%；数字照相机出口 +41.4%，3D 打印机 +104.8%，工业机器人 +17.8%。</p>
+            <span class="src">来源：<a href="https://finance.sina.cn/2026-11-11/detail-iniyiiae5345119.d.html">新浪财经 / 新华社</a></span>
+          </div>
+          <div class="finding">
+            <h4>10 月出口单月增 35.2%，但芯片是涨价驱动</h4>
+            <p>10 月出口 4123 亿美元（+35.2%），集成电路出口额 +137.1% 但出口量降 2.5%、均价涨 143%；高新技术产品出口 +66.6%；前 10 月贸易顺差 1.04 万亿美元。</p>
+            <span class="src">来源：<a href="https://finance.sina.cn/2026-11-10/detail-iniyfkmh9422417.d.html">财联社</a> · <a href="https://yufeng-logistics.com/en/news/20261115-china-october-exports-ai-chip-surge-japan-lane-nov-2026.html">Yufeng Logistics</a></span>
+          </div>
+          <div class="finding">
+            <h4>紧固件细分数据缺口</h4>
+            <p>紧固件 HS 7318 的细分月度出口额本次未检索到公开数据，未列入；如需实数可走海关统计平台实拉。</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3>关键模式</h3>
+          <ol class="patterns">
+            <li><span class="n"></span><div>关税休战窗口只到明年 1 月 9/10 日，USTR 11 月 25 日的新提案把不确定性提前了——出货节奏和报价要按“1 月 9 日后可能加税”留预案，豁免清单里的电子元件尤其要核对。</div></li>
+            <li><span class="n"></span><div>Matter 摄像头从“规范”变成“能买到的产品”，三家平台 11 月集中落地——摄像头出海的竞争点从硬件参数转向“进哪个生态、支不支持本地存储”。</div></li>
+            <li><span class="n"></span><div>免订阅加本地存储正在变成显性卖点，Tapo、Reolink、Anker 三家 11 月新品都在打这张牌——订阅模式在厂商和用户两端同时被质疑。</div></li>
+            <li><span class="n"></span><div>海关数据的高增长主要由芯片涨价驱动（量没涨、价涨了），数字照相机 +41.4% 是少数消费类亮点；紧固件等传统品类未见单独数据。</div></li>
+          </ol>
+        </div>
+      </article>
+
+      <section class="method">
+        <div class="sec-head">
+          <h2>这份简报怎么做出来的</h2>
+          <p>方法写清楚，数字才可信；做不到的也写清楚。</p>
+        </div>
+        <p><strong>引擎：</strong>last30days v4.8.1，本地引擎，免 Key 来源（Reddit、Hacker News、GitHub、Polymarket），近 30 天窗口。X、YouTube、TikTok、Instagram 未启用；不读浏览器 Cookie。</p>
+        <p><strong>补充：</strong>每期再用中英文网页检索补一轮，中文源优先 36氪、虎嗅、雨果网、极客公园、海关总署官网等权威媒体，英文源补国际视角；外贸与跨境政策、品类趋势、海关数据三块主要靠这轮补充。</p>
+        <p><strong>口径：</strong>只留跟智能硬件出海、制造业出海、外贸政策、品类趋势、海关数据相关的内容；社区证据没过线的日子明说，不从被拒证据推断结论；数字要么附来源，要么明确标约数或快照。</p>
+      </section>
+
+      <footer>
+        <span>每日出海简报 · last30days · 每天早上更新</span>
+        <a href="https://hub.hevoy.cn/">← 返回看板中心</a>
+      </footer>
+    </div>
+  </body>
+</html>
