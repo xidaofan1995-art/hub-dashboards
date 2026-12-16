@@ -9,35 +9,39 @@ try {
   document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
 } catch (e) {}
 </script>
-<title>深圳智能家居与 AIoT 硬件 PM 全景看板（40 家全样本）</title>
+<title>Simon AI OS · 深圳智能家居与 AIoT 硬件 PM 全景看板</title>
 <style>
 :root {
-  --bg-light: #f2f2eb;
-  --bg-dark: #161b18;
-  --panel-light: #fbfaf6;
-  --panel-dark: #1f2621;
-  --panel2-light: #f4f3ec;
-  --panel2-dark: #27302a;
-  --line-light: #d6d7ce;
-  --line-dark: #3b463d;
-  --ink-light: #202621;
-  --ink-dark: #f2f0e6;
-  --ink2-light: #4e5850;
-  --ink2-dark: #c4ccc2;
-  --ink3-light: #69746b;
-  --ink3-dark: #97a398;
-  --accent-light: #2d5a4c;
-  --accent-dark: #8cd1b8;
-  --accent-soft-light: #e2ece7;
-  --accent-soft-dark: #253b33;
-  --warn-light: #9a5b13;
-  --warn-dark: #f3b562;
-  --warn-soft-light: #f9eedc;
-  --warn-soft-dark: #3e2e19;
-  --blue-light: #1e5b8a;
-  --blue-dark: #7ec2f4;
-  --blue-soft-light: #e4f0f8;
-  --blue-soft-dark: #1c3142;
+  --in-oklab: ;
+  --in-oklch: ;
+
+  --bg-light: #f5f9ff;
+  --bg-dark: #09111e;
+  --panel-light: rgba(255, 255, 255, 0.90);
+  --panel-dark: rgba(16, 26, 46, 0.88);
+  --panel2-light: #eef5fe;
+  --panel2-dark: #16223a;
+  --line-light: rgba(37, 99, 235, 0.14);
+  --line-dark: rgba(56, 189, 248, 0.18);
+  --ink-light: #0d1b36;
+  --ink-dark: #f1f6ff;
+  --ink2-light: #435472;
+  --ink2-dark: #bfd0ea;
+  --ink3-light: #647594;
+  --ink3-dark: #8ca2c4;
+
+  --accent-light: #1d4ed8;
+  --accent-dark: #38bdf8;
+  --cyan-light: #0284c7;
+  --cyan-dark: #22d3ee;
+  --accent-soft-light: #e0f2fe;
+  --accent-soft-dark: rgba(56, 189, 248, 0.16);
+  --blue-soft-light: #dbeafe;
+  --blue-soft-dark: rgba(37, 99, 235, 0.22);
+  --warn-light: #b45309;
+  --warn-dark: #fbbf24;
+  --warn-soft-light: #fef3c7;
+  --warn-soft-dark: rgba(251, 191, 36, 0.16);
 
   --bg: var(--bg-light);
   --panel: var(--panel-light);
@@ -47,18 +51,28 @@ try {
   --ink2: var(--ink2-light);
   --ink3: var(--ink3-light);
   --accent: var(--accent-light);
+  --cyan: var(--cyan-light);
   --accent-soft: var(--accent-soft-light);
+  --blue-soft: var(--blue-soft-light);
   --warn: var(--warn-light);
   --warn-soft: var(--warn-soft-light);
-  --blue: var(--blue-light);
-  --blue-soft: var(--blue-soft-light);
-  --shadow: 0 8px 24px rgba(25, 34, 28, 0.06);
-  --scrollbar-track: #e6e7df;
-  --scrollbar-thumb: #8c968d;
+  --hero-grad: linear-gradient(125deg, #06b6d4 0%, #2563eb 55%, #1d4ed8 100%);
+  --shadow: 0 10px 30px rgba(37, 99, 235, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 46px rgba(37, 99, 235, 0.14), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --scrollbar-track: #e8f0fc;
+  --scrollbar-thumb: #94add0;
 
   color-scheme: light dark;
   accent-color: var(--accent);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+    --hero-grad: linear-gradient(125deg in oklch, #0284c7 0%, #2563eb 55%, #1d4ed8 100%);
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,14 +85,16 @@ try {
     --ink2: var(--ink2-dark);
     --ink3: var(--ink3-dark);
     --accent: var(--accent-dark);
+    --cyan: var(--cyan-dark);
     --accent-soft: var(--accent-soft-dark);
+    --blue-soft: var(--blue-soft-dark);
     --warn: var(--warn-dark);
     --warn-soft: var(--warn-soft-dark);
-    --blue: var(--blue-dark);
-    --blue-soft: var(--blue-soft-dark);
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-    --scrollbar-track: #1b221d;
-    --scrollbar-thumb: #59675b;
+    --hero-grad: linear-gradient(125deg, #22d3ee 0%, #38bdf8 50%, #60a5fa 100%);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+    --scrollbar-track: #0e172a;
+    --scrollbar-thumb: #3b5378;
   }
 }
 
@@ -92,22 +108,22 @@ try {
     --ink2: light-dark(var(--ink2-light), var(--ink2-dark));
     --ink3: light-dark(var(--ink3-light), var(--ink3-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --cyan: light-dark(var(--cyan-light), var(--cyan-dark));
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --blue-soft: light-dark(var(--blue-soft-light), var(--blue-soft-dark));
     --warn: light-dark(var(--warn-light), var(--warn-dark));
     --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
-    --blue: light-dark(var(--blue-light), var(--blue-dark));
-    --blue-soft: light-dark(var(--blue-soft-light), var(--blue-soft-dark));
-    --scrollbar-track: light-dark(#e6e7df, #1b221d);
-    --scrollbar-thumb: light-dark(#8c968d, #59675b);
+    --hero-grad: light-dark(
+      linear-gradient(125deg, #0284c7 0%, #2563eb 55%, #1d4ed8 100%),
+      linear-gradient(125deg, #22d3ee 0%, #38bdf8 50%, #60a5fa 100%)
+    );
+    --scrollbar-track: light-dark(#e8f0fc, #0e172a);
+    --scrollbar-thumb: light-dark(#94add0, #3b5378);
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
-}
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
-  color-scheme: light;
-}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
 
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -120,10 +136,15 @@ html { font-size: 15px; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
   color: var(--ink);
   font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   line-height: 1.6;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 460px at 84% 4%, rgba(34, 211, 238, 0.16), transparent 64%),
+    radial-gradient(760px 420px at 10% 8%, rgba(37, 99, 235, 0.11), transparent 65%),
+    radial-gradient(700px 400px at 50% 100%, rgba(14, 165, 233, 0.08), transparent 70%);
+  background-attachment: fixed;
 }
 
 a { color: var(--accent); text-decoration: none; }
@@ -145,42 +166,92 @@ a:hover { text-decoration: underline; }
 .wrap {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 20px 20px 48px;
+  padding: 20px 22px 52px;
 }
 
-/* Header */
-.topbar {
+/* Simon AI OS Hero Banner */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg var(--in-oklab), var(--panel) 45%, color-mix(in oklab, var(--panel2) 85%, transparent) 100%);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; padding: 22px 20px; }
+}
+
+.brand-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  margin-bottom: 14px;
 }
-.brand-kicker {
+.brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-h1 {
-  margin: 0;
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  gap: 10px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  font-size: 0.96rem;
+  color: var(--ink);
 }
-.subtitle {
-  margin: 6px 0 0;
+.crystal-mini {
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.35));
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.hero-gradient {
+  display: block;
+  background: var(--hero-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-sub {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--ink2);
-  font-size: 0.92rem;
+}
+.hero-sig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.sig-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.sig-line::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--hero-grad);
 }
 .top-actions {
   display: flex;
@@ -193,26 +264,81 @@ h1 {
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
+  transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
 }
-.btn:hover { border-color: var(--accent); text-decoration: none; }
-.btn-primary {
-  background: var(--accent);
+.btn:hover {
   border-color: var(--accent);
-  color: light-dark(#ffffff, #0f1b16);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+  text-decoration: none;
 }
-.btn-primary:hover { opacity: 0.92; }
+.btn-primary {
+  background: linear-gradient(135deg var(--in-oklch), #0ea5e9 0%, #2563eb 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+.btn-primary:hover { opacity: 0.94; }
 
-/* Theme toggle icon branching without JS classes */
+/* Orbital Hub Visualization (Right side of Hero) */
+.orbit-box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 3.1;
+  margin: 0 auto;
+}
+.orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.crystal-main {
+  filter: drop-shadow(0 12px 24px rgba(37, 99, 235, 0.34));
+}
+.orbit-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  white-space: nowrap;
+}
+.orbit-node:hover {
+  transform: translate(-50%, -54%);
+  border-color: var(--cyan);
+  color: var(--accent);
+}
+.orbit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hero-grad);
+}
+
+/* Theme toggle text branching */
 .theme-label-dark { display: inline; }
 .theme-label-light { display: none; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark { display: none; }
@@ -233,24 +359,42 @@ h1 {
 @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
 
 .kpi-card {
+  position: relative;
   background: var(--panel);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 16px 18px;
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
-.kpi-label { font-size: 0.8rem; color: var(--ink3); font-weight: 600; }
-.kpi-value { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: var(--ink); letter-spacing: -0.02em; }
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--hero-grad);
+}
+.kpi-label { font-size: 0.78rem; color: var(--ink3); font-weight: 600; }
+.kpi-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 4px 0 3px;
+  letter-spacing: -0.025em;
+  background: var(--hero-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 .kpi-sub { font-size: 0.8rem; color: var(--ink2); }
 
-/* Tabs (per modern-web-guidance: single row, no padding/bg directly on [role="tabpanel"]) */
+/* Tabs */
 .tablist {
   display: flex;
   gap: 6px;
   overflow-x: auto;
   border-bottom: 1px solid var(--line);
   margin-bottom: 18px;
-  padding-bottom: 0;
 }
 .tablist button[role="tab"] {
   position: relative;
@@ -267,9 +411,7 @@ h1 {
   white-space: nowrap;
 }
 .tablist button[role="tab"]:hover { color: var(--ink); }
-.tablist button[role="tab"][aria-selected="true"] {
-  color: var(--accent);
-}
+.tablist button[role="tab"][aria-selected="true"] { color: var(--accent); }
 .tablist button[role="tab"][aria-selected="true"]::after {
   content: "";
   position: absolute;
@@ -278,7 +420,7 @@ h1 {
 }
 .panel-inner { padding-top: 4px; }
 
-/* Charts grid */
+/* Charts & Cards */
 .charts-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -289,9 +431,10 @@ h1 {
 
 .card {
   background: var(--panel);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 16px;
+  padding: 18px 20px;
   box-shadow: var(--shadow);
 }
 .card-head {
@@ -308,7 +451,7 @@ h1 {
 .bar-list { display: flex; flex-direction: column; gap: 10px; }
 .bar-row {
   display: grid;
-  grid-template-columns: 152px 1fr 94px;
+  grid-template-columns: 154px 1fr 98px;
   align-items: center;
   gap: 10px;
   font-size: 0.83rem;
@@ -320,7 +463,7 @@ h1 {
   text-align: left;
   background: transparent;
   border: none;
-  padding: 2px 4px;
+  padding: 3px 6px;
   border-radius: 6px;
   color: var(--ink);
   font: inherit;
@@ -330,9 +473,9 @@ h1 {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.bar-btn:hover, .bar-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.bar-btn:hover, .bar-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .bar-track {
-  height: 12px;
+  height: 11px;
   background: var(--panel2);
   border-radius: 999px;
   overflow: hidden;
@@ -340,12 +483,13 @@ h1 {
 }
 .bar-fill {
   height: 100%;
-  background: var(--accent);
+  background: var(--hero-grad);
   border-radius: 999px;
   transition: width 0.25s ease;
 }
-.bar-fill.alt { background: var(--blue); }
-.bar-fill.warn { background: var(--warn); }
+.bar-fill.alt {
+  background: linear-gradient(90deg var(--in-oklch), #06b6d4, #3b82f6);
+}
 .bar-metric { text-align: right; color: var(--ink2); font-variant-numeric: tabular-nums; font-size: 0.8rem; }
 
 /* Filter Bar */
@@ -354,24 +498,22 @@ h1 {
   grid-template-columns: 1.6fr repeat(4, minmax(120px, 1fr)) auto;
   gap: 10px;
   background: var(--panel);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 14px;
   margin-bottom: 14px;
   box-shadow: var(--shadow);
 }
-@media (max-width: 1080px) {
-  .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .filter-bar { grid-template-columns: 1fr; }
-}
+@media (max-width: 1080px) { .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .filter-bar { grid-template-columns: 1fr; } }
+
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-size: 0.75rem; font-weight: 600; color: var(--ink3); }
 .field input, .field select {
   min-height: 36px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid var(--line);
   background: var(--panel2);
   color: var(--ink);
@@ -397,7 +539,7 @@ h1 {
   container-type: inline-size;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: var(--shadow);
 }
 table {
@@ -473,14 +615,14 @@ tbody tr.row-hidden { display: none; }
 
 .pill {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
 }
-.pill-accent { background: var(--accent-soft); color: var(--accent); }
-.pill-blue { background: var(--blue-soft); color: var(--blue); }
+.pill-accent { background: var(--accent-soft); color: var(--cyan); }
+.pill-blue { background: var(--blue-soft); color: var(--accent); }
 .pill-warn { background: var(--warn-soft); color: var(--warn); }
 
 .salary-text { font-weight: 700; color: var(--accent); white-space: nowrap; }
@@ -513,11 +655,7 @@ tbody tr.row-hidden { display: none; }
   }
   tbody td { padding: 8px 12px; border-bottom: 1px dashed var(--line); }
   tbody td:last-child { border-bottom: none; }
-  tbody td::before {
-    font-weight: 600;
-    color: var(--ink3);
-    margin-right: 6px;
-  }
+  tbody td::before { font-weight: 600; color: var(--ink3); margin-right: 6px; }
   tbody td:nth-child(2)::before { content: "岗位名称: "; }
   tbody td:nth-child(3)::before { content: "薪酬: "; }
   tbody td:nth-child(4)::before { content: "经验/学历: "; }
@@ -539,20 +677,21 @@ tbody tr.row-hidden { display: none; }
 .chip-item {
   background: var(--panel2);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 12px;
+  border-radius: 11px;
+  padding: 10px 12px;
   font-size: 0.83rem;
 }
 .chip-name { font-weight: 700; color: var(--accent); }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tag-btn {
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--panel2);
   color: var(--ink2);
   font: inherit;
   font-size: 0.76rem;
+  font-weight: 500;
   cursor: pointer;
 }
 .tag-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -574,26 +713,26 @@ tbody tr.row-hidden { display: none; }
   cursor: pointer;
   flex: none;
 }
-.prep-item.done { opacity: 0.72; }
+.prep-item.done { opacity: 0.7; }
 .prep-item.done .prep-title { text-decoration: line-through; }
 
-/* Dialog Modal (per light-dismiss-a-dialog & prevent-page-scroll-under-modal-dialog) */
+/* Dialog Modal */
 dialog {
   width: min(880px, calc(100vw - 24px));
   max-height: min(88vh, 860px);
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.32);
 }
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(15, 22, 18, 0.56);
-  backdrop-filter: blur(3px);
+  background: rgba(11, 17, 32, 0.56);
+  backdrop-filter: blur(4px);
 }
 .dlg-head {
   position: sticky;
@@ -618,17 +757,17 @@ dialog::backdrop {
 .dlg-box {
   background: var(--panel2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 11px 13px;
   font-size: 0.84rem;
 }
-.dlg-box h4 { margin: 0 0 6px; font-size: 0.8rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.03em; }
+.dlg-box h4 { margin: 0 0 6px; font-size: 0.78rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.04em; }
 .jd-pre {
   white-space: pre-wrap;
   word-break: break-word;
   background: var(--panel2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 11px;
   padding: 14px;
   font-family: inherit;
   font-size: 0.83rem;
@@ -646,22 +785,101 @@ footer {
   justify-content: space-between;
   gap: 10px;
 }
+
+@media (forced-colors: active) {
+  .hero-gradient, .kpi-value {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+  .btn-primary {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .card, .kpi-card, .filter-bar, .table-wrapper, .hero {
+    border: 1px solid CanvasText;
+  }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
+  <header class="hero">
     <div>
-      <div class="brand-kicker">BOSS直聘（深圳）· 2026-12-16 实采 · 40 家全样本</div>
-      <h1>深圳智能家居与 AIoT 硬件产品经理全景看板</h1>
-      <p class="subtitle">涵盖岗位薪酬结构、JD 核心能力门槛、代表产品设计理念、FCC/拆解芯片选型与供应链模式</p>
+      <div class="brand-row">
+        <div class="brand-mark">
+          <svg class="crystal-mini" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="cMini" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#1e40af"/>
+              </linearGradient>
+            </defs>
+            <polygon points="16,2 28,12 16,30 4,12" fill="url(#cMini)"/>
+            <polygon points="16,2 28,12 16,15" fill="#67e8f9" opacity="0.65"/>
+            <polygon points="16,2 4,12 16,15" fill="#bae6fd" opacity="0.45"/>
+          </svg>
+          <span>Simon AI OS · 硬件智库雷达</span>
+        </div>
+        <div class="top-actions">
+          <a class="btn" href="https://github.com/xidaofan1995-art/sz-smart-home-pm-research" target="_blank" rel="noopener noreferrer">GitHub 源码仓</a>
+          <button type="button" class="btn" id="themeToggle" aria-label="切换明暗主题">
+            <span class="theme-label-dark">深色模式</span>
+            <span class="theme-label-light">浅色模式</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        让 40 家标杆企业
+        <span class="hero-gradient">穿透硬件 PM 认知边界</span>
+      </h1>
+      <p class="hero-sub">深圳智能家居与 AIoT 硬件产品经理全景雷达（BOSS直聘实采 · 芯片选型 · 供应链拆解）</p>
+      <div class="hero-sig">
+        <span class="sig-line">桔子哥的 AI 探索 · 2026-12-16 归档</span>
+        <span class="pill pill-blue">覆盖 10K – 90K 全薪资段</span>
+      </div>
     </div>
-    <div class="top-actions">
-      <a class="btn" href="https://github.com/xidaofan1995-art/sz-smart-home-pm-research" target="_blank" rel="noopener noreferrer">GitHub 源码仓</a>
-      <button type="button" class="btn" id="themeToggle" aria-label="切换明暗主题">
-        <span class="theme-label-dark">切换深色模式</span>
-        <span class="theme-label-light">切换浅色模式</span>
-      </button>
+
+    <div class="orbit-box" aria-label="六大核心硬件赛道轨道图">
+      <svg class="orbit-svg" viewBox="0 0 360 270" aria-hidden="true">
+        <defs>
+          <linearGradient id="crystalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="45%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+            <stop offset="50%" stop-color="#2563eb" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="180" cy="135" rx="144" ry="86" fill="none" stroke="url(#ringGrad)" stroke-width="1.4"/>
+        <ellipse cx="180" cy="135" rx="116" ry="102" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" transform="rotate(-18 180 135)"/>
+        <ellipse cx="180" cy="135" rx="116" ry="102" fill="none" stroke="url(#ringGrad)" stroke-width="1.2" transform="rotate(18 180 135)"/>
+        <!-- Pedestal rings -->
+        <ellipse cx="180" cy="196" rx="68" ry="16" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+        <ellipse cx="180" cy="196" rx="46" ry="10" fill="none" stroke="#2563eb" stroke-opacity="0.45" stroke-width="1.5"/>
+        <circle cx="235" cy="190" r="3" fill="#06b6d4"/>
+        <circle cx="122" cy="188" r="2.5" fill="#2563eb"/>
+        <!-- Central Faceted Crystal -->
+        <g class="crystal-main">
+          <polygon points="180,58 224,116 180,192 136,116" fill="url(#crystalGrad)"/>
+          <polygon points="180,58 224,116 180,126" fill="#bae6fd" opacity="0.72"/>
+          <polygon points="180,58 136,116 180,126" fill="#e0f2fe" opacity="0.82"/>
+          <polygon points="180,126 224,116 180,192" fill="#1d4ed8" opacity="0.42"/>
+          <polygon points="180,126 136,116 180,192" fill="#0284c7" opacity="0.25"/>
+        </g>
+      </svg>
+      <button type="button" class="orbit-node" style="left:16%;top:18%;" data-orbit-track="全屋智能与电工照明"><span class="orbit-dot"></span>全屋智能 (8)</button>
+      <button type="button" class="orbit-node" style="left:84%;top:18%;" data-orbit-track="门锁安防与IPC"><span class="orbit-dot"></span>安防与门锁 (8)</button>
+      <button type="button" class="orbit-node" style="left:90%;top:53%;" data-orbit-track="扫地机与家庭机器人"><span class="orbit-dot"></span>机器人 (7)</button>
+      <button type="button" class="orbit-node" style="left:80%;top:86%;" data-orbit-track="家庭储能与充电能源"><span class="orbit-dot"></span>储能与充电 (3)</button>
+      <button type="button" class="orbit-node" style="left:19%;top:85%;" data-orbit-tab="tab-chips"><span class="orbit-dot"></span>芯片与拆解</button>
+      <button type="button" class="orbit-node" style="left:10%;top:53%;" data-orbit-track="端侧AI与工具穿戴"><span class="orbit-dot"></span>端侧AI穿戴 (5)</button>
     </div>
   </header>
 
@@ -674,7 +892,7 @@ footer {
     <div class="kpi-card">
       <div class="kpi-label">月薪分布跨度</div>
       <div class="kpi-value">10K – 90K</div>
-      <div class="kpi-sub">3-5年主力 20-35K；高阶天花板 SKG 60-90K·16薪 / Anker 35-65K·16薪</div>
+      <div class="kpi-sub">3-5年主力 20-35K；天花板 SKG 60-90K·16薪 / Anker 35-65K·16薪</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">第一硬门槛 (92.5%)</div>
@@ -758,7 +976,7 @@ footer {
 
       <div class="filter-meta">
         <span id="matchCount">当前显示 40 / 40 个岗位</span>
-        <span>提示：点击表格表头可排序；点击任意行「查看详情」可展开公司理念、芯片拆解与完整 JD 原文</span>
+        <span>提示：点击表头可排序；点击「详情 & JD」展开公司理念、芯片拆解与完整 JD 原文</span>
       </div>
 
       <div id="sortStatus" class="sr-only" role="status" aria-live="polite"></div>
@@ -819,7 +1037,7 @@ footer {
   </div>
 
   <footer>
-    <span>数据来源：BOSS直聘（深圳）2026-12-16 实时采集 + 公开 FCC ID / 行业拆解研究（未公开型号已标注推断）</span>
+    <span>Simon AI OS · 数据来源：BOSS直聘（深圳）2026-12-16 实时采集 + 公开 FCC ID / 行业拆解研究</span>
     <span><a href="https://github.com/xidaofan1995-art/sz-smart-home-pm-research" target="_blank" rel="noopener noreferrer">仓库：sz-smart-home-pm-research</a></span>
   </footer>
 </div>
@@ -929,6 +1147,25 @@ footer {
     });
   });
 
+  // Orbital Hero nodes
+  document.querySelectorAll('.orbit-node').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.orbitTab) {
+        const t = document.getElementById(btn.dataset.orbitTab);
+        if (t) activateTab(t);
+        t?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (btn.dataset.orbitTrack) {
+        activateTab(document.getElementById('tab-overview'));
+        fTrackSelect.value = btn.dataset.orbitTrack;
+        applyFilters();
+        document.querySelectorAll('#trackChart .bar-btn').forEach(b => b.classList.toggle('active', b.textContent === fTrackSelect.value));
+        document.getElementById('jobsTable').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
   // 3. Charts: Track distribution & Skill frequency
   const trackCounts = new Map();
   records.forEach(r => {
@@ -1017,23 +1254,15 @@ footer {
     skillChartEl.appendChild(row);
   });
 
-  // 4. Populate Table cleanly (keep existing <tr> nodes in tbody for sorting!)
+  // 4. Populate Table cleanly
   const tbody = document.getElementById('jobsTbody');
   const table = document.getElementById('jobsTable');
   const sortStatus = document.getElementById('sortStatus');
-
-  function makeCell(text, dataVal) {
-    const td = document.createElement('td');
-    if (dataVal !== undefined) td.dataset.value = String(dataVal);
-    td.textContent = text;
-    return td;
-  }
 
   records.forEach(r => {
     const tr = document.createElement('tr');
     tr.dataset.id = r.id;
 
-    // Col 0: row header <th>
     const th = document.createElement('th');
     th.scope = 'row';
     th.dataset.value = r.company;
@@ -1044,7 +1273,6 @@ footer {
     brandDiv.textContent = `${r.funding} · ${r.size}`;
     th.append(compDiv, brandDiv);
 
-    // Col 1: Title + Role type
     const tdTitle = document.createElement('td');
     tdTitle.dataset.value = r.title;
     const tDiv = document.createElement('div');
@@ -1055,7 +1283,6 @@ footer {
     rtDiv.textContent = r.role_type;
     tdTitle.append(tDiv, rtDiv);
 
-    // Col 2: Salary (numeric sort by salary_max_k)
     const tdSalary = document.createElement('td');
     tdSalary.dataset.value = String(r.salary_max_k);
     const sSpan = document.createElement('span');
@@ -1066,7 +1293,6 @@ footer {
     locDiv.textContent = r.location.split('（')[0];
     tdSalary.append(sSpan, locDiv);
 
-    // Col 3: Exp / Edu
     const tdExp = document.createElement('td');
     tdExp.dataset.value = r.exp_bucket;
     tdExp.textContent = r.experience.split('（')[0];
@@ -1075,18 +1301,16 @@ footer {
     eduDiv.textContent = r.education.split('（')[0];
     tdExp.appendChild(eduDiv);
 
-    // Col 4: Track + relevance badge
     const tdTrack = document.createElement('td');
     tdTrack.dataset.value = r.track;
     const p1 = document.createElement('span');
-    p1.className = 'pill pill-accent';
+    p1.className = 'pill pill-blue';
     p1.textContent = r.track;
     const relDiv = document.createElement('div');
     relDiv.className = 'sub-line';
     relDiv.textContent = r.smart_home_relevance.split('（')[0];
     tdTrack.append(p1, relDiv);
 
-    // Col 5: Products & Chip clues
     const tdClues = document.createElement('td');
     const prod = document.createElement('div');
     prod.className = 'clamp-2';
@@ -1097,7 +1321,6 @@ footer {
     chip.textContent = r.chip_architecture_clues || r.protocols_tech;
     tdClues.append(prod, chip);
 
-    // Col 6: Action button
     const tdAct = document.createElement('td');
     const openBtn = document.createElement('button');
     openBtn.type = 'button';
@@ -1162,7 +1385,7 @@ footer {
     applyFilters();
   });
 
-  // 6. Sortable table (per sortable-table guide: command/--sort + fallback, Intl.Collator, moveBefore fallback)
+  // 6. Sortable table
   const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
   function sortRows(rows, index, type, direction) {
     const factor = direction === 'ascending' ? 1 : -1;
@@ -1273,7 +1496,7 @@ footer {
     const nm = document.createElement('strong');
     nm.textContent = c.dimension;
     const badge = document.createElement('span');
-    badge.className = c.priority.startsWith('P0') ? 'pill pill-accent' : 'pill pill-warn';
+    badge.className = c.priority.startsWith('P0') ? 'pill pill-blue' : 'pill pill-warn';
     badge.textContent = `${c.frequency} · ${c.priority}`;
     top.append(nm, badge);
 
@@ -1285,7 +1508,7 @@ footer {
     const act = document.createElement('div');
     act.style.marginTop = '6px';
     act.style.color = 'var(--accent)';
-    act.style.fontWeight = '500';
+    act.style.fontWeight = '600';
     act.textContent = '备战产出：' + c.prep_action;
 
     item.append(top, req, act);
@@ -1337,7 +1560,7 @@ footer {
   });
   updatePrepCount();
 
-  // 9. Detail Modal (<dialog closedby="any"> + Safari light-dismiss fallback)
+  // 9. Detail Modal (<dialog closedby="any"> + Safari fallback)
   const dialog = document.getElementById('detailDialog');
   const dlgBadges = document.getElementById('dlgBadges');
   const dlgTitle = document.getElementById('dlgTitle');
@@ -1379,8 +1602,8 @@ footer {
     if (!r) return;
     dlgBadges.innerHTML = '';
     [
-      { text: r.salary_raw, cls: 'pill-accent' },
-      { text: r.track, cls: 'pill-blue' },
+      { text: r.salary_raw, cls: 'pill-blue' },
+      { text: r.track, cls: 'pill-accent' },
       { text: r.smart_home_relevance, cls: 'pill-warn' },
     ].forEach(b => {
       const span = document.createElement('span');
@@ -1393,13 +1616,11 @@ footer {
     dlgBossUrl.href = r.url;
 
     dlgGrid.innerHTML = '';
-    addDlgBox('代表产品与赛道定位', `${r.company_track}
-代表产品：${r.flagship_products || r.product_lines}`);
+    addDlgBox('代表产品与赛道定位', `${r.company_track}\n代表产品：${r.flagship_products || r.product_lines}`);
     addDlgBox('产品设计理念与差异化', r.design_philosophy);
     addDlgBox('芯片与硬件架构线索（含公开/推断标注）', r.chip_architecture_clues);
     addDlgBox('通信协议与生态接入', r.protocols_ecosystem || r.protocols_tech);
-    addDlgBox('供应链与制造模式', `${r.supply_chain_model}
-渠道模式：${r.channel_model}`);
+    addDlgBox('供应链与制造模式', `${r.supply_chain_model}\n渠道模式：${r.channel_model}`);
     addDlgBox('PM 备战关注点', r.pm_prep_focus);
 
     dlgJd.textContent = r.full_jd;
