@@ -4,117 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F2EB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181E1B" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f9ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09111e" media="(prefers-color-scheme: dark)">
 <title>看板中心 · Hub Dashboards</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  color-scheme: light;
-  --bg: #f2f2eb;
-  --panel: #fbfaf6;
-  --line: #d5d6ce;
-  --ink: #252a25;
-  --ink2: #50584f;
-  --ink3: #60695f;
-  --accent: #35584d;
-  --control: #273e36;
-  --control-text: #fffef7;
-  --tint: #e7ebe0;
-  --thumb: #dbe5dc;
-  --thumb-text: #425c52;
-  --hero: #dae7e8;
-  --haze: #f4e9cd;
-  --ridge: #99b7b2;
-  --field: #bfceac;
-  --shadow: 0 8px 24px rgba(38, 48, 37, .06);
-  --shadow-hover: 0 13px 30px rgba(38, 48, 37, .12);
+  color-scheme: light dark;
+  --in-oklab: ;
+  --in-oklch: ;
+  --bg: #f5f9ff;
+  --panel: rgba(255, 255, 255, 0.90);
+  --line: rgba(37, 99, 235, 0.14);
+  --ink: #0d1b36;
+  --ink2: #435472;
+  --ink3: #647594;
+  --accent: #1d4ed8;
+  --cyan: #0284c7;
+  --control: #1d4ed8;
+  --control-text: #ffffff;
+  --tint: #e0f2fe;
+  --thumb: #dbeafe;
+  --thumb-text: #1e40af;
+  --hero: rgba(255, 255, 255, 0.86);
+  --hero-grad: linear-gradient(125deg, #0284c7 0%, #2563eb 55%, #1d4ed8 100%);
+  --shadow: 0 10px 28px rgba(37, 99, 235, .07), 0 2px 6px rgba(15, 23, 42, .04);
+  --shadow-hover: 0 16px 36px rgba(37, 99, 235, .15), 0 4px 10px rgba(15, 23, 42, .06);
   --f-ui: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --f-title: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  --f-title: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  accent-color: var(--accent);
+}
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+    --hero-grad: linear-gradient(125deg in oklch, #0284c7 0%, #2563eb 55%, #1d4ed8 100%);
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    color-scheme: dark;
-    --bg: #181e1b;
-    --panel: #222923;
-    --line: #414b41;
-    --ink: #f5f3e8;
-    --ink2: #ccd3c8;
-    --ink3: #afbbae;
-    --accent: #b4d5c6;
-    --control: #d1e3d4;
-    --control-text: #1e3028;
-    --tint: #29362d;
-    --thumb: #34453a;
-    --thumb-text: #d6e3d8;
-    --hero: #222f30;
-    --haze: #484334;
-    --ridge: #344e4b;
-    --field: #344535;
-    --shadow: 0 8px 24px rgba(0, 0, 0, .17);
-    --shadow-hover: 0 13px 30px rgba(0, 0, 0, .30);
+    --bg: #09111e;
+    --panel: rgba(16, 26, 46, 0.88);
+    --line: rgba(56, 189, 248, 0.18);
+    --ink: #f1f6ff;
+    --ink2: #bfd0ea;
+    --ink3: #8ca2c4;
+    --accent: #38bdf8;
+    --cyan: #22d3ee;
+    --control: #38bdf8;
+    --control-text: #081221;
+    --tint: rgba(56, 189, 248, 0.16);
+    --thumb: rgba(37, 99, 235, 0.25);
+    --thumb-text: #bae6fd;
+    --hero: rgba(16, 26, 46, 0.84);
+    --hero-grad: linear-gradient(125deg, #22d3ee 0%, #38bdf8 50%, #60a5fa 100%);
+    --shadow: 0 10px 28px rgba(0, 0, 0, .28);
+    --shadow-hover: 0 16px 36px rgba(0, 0, 0, .44);
   }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 460px at 85% 4%, rgba(34, 211, 238, 0.16), transparent 64%),
+    radial-gradient(760px 420px at 10% 8%, rgba(37, 99, 235, 0.11), transparent 65%),
+    radial-gradient(700px 400px at 50% 100%, rgba(14, 165, 233, 0.08), transparent 70%);
+  background-attachment: fixed;
   color: var(--ink);
   font: 14px/1.65 var(--f-ui);
 }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 :where(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 42px 32px 52px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 34px 32px 52px; }
 
-/* Keep the abstract landscape outside the card grid. */
+/* Simon AI OS luminous crystal orbital hero */
 header {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(32px, 6vw, 78px) clamp(24px, 6vw, 76px) clamp(30px, 5vw, 62px);
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(28px, 5vw, 52px) clamp(24px, 5vw, 54px);
   border: 1px solid var(--line);
   border-radius: 26px;
-  background: var(--hero);
+  background: linear-gradient(135deg var(--in-oklab), var(--hero) 48%, color-mix(in oklab, var(--tint) 55%, transparent) 100%);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
 }
-/* Knowledge garden: local vector art; no external image request. */
-header::before {
+.hero-art {
+  width: 100%;
+  max-width: 310px;
+  justify-self: center;
+  filter: drop-shadow(0 14px 28px rgba(37, 99, 235, 0.25));
+}
+@media (max-width: 820px) {
+  header { grid-template-columns: 1fr; }
+  .hero-art { max-width: 220px; }
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.eyebrow svg { width: 20px; height: 20px; filter: drop-shadow(0 3px 8px rgba(37, 99, 235, 0.32)); }
+h1, .sec-h h2 { font-family: var(--f-title); font-weight: 800; }
+h1 { margin: 10px 0 8px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.15; letter-spacing: -.02em; }
+.h1-grad {
+  display: block;
+  font-size: clamp(20px, 2.7vw, 32px);
+  background: var(--hero-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink2);
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+.sub::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #f3f5e8 0%, #eaf0e4f2 26%, #e7eee2a6 47%, #e7eee226 68%, transparent 100%),
-    url("./assets/hub-knowledge-garden.svg") center right / cover no-repeat;
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--hero-grad);
 }
-@media (max-width: 720px) {
-  header::before {
-    background:
-      linear-gradient(90deg, #eef2e6ed 0%, #e7eee2c9 42%, #e7eee257 75%, #e7eee226 100%),
-      url("./assets/hub-knowledge-garden.svg") 70% center / cover no-repeat;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  header::before {
-    background:
-      linear-gradient(90deg, #1d2a25f5 0%, #1d2a25e0 35%, #1d2a258c 70%, #1d2a256b 100%),
-      url("./assets/hub-knowledge-garden.svg") center right / cover no-repeat;
-  }
-  @media (max-width: 720px) {
-    header::before { background-position: center, 70% center; }
-  }
-}
-.eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .15em; }
-h1, .sec-h h2 { font-family: var(--f-title); font-weight: 500; }
-h1 { margin: 7px 0 10px; font-size: clamp(38px, 5.7vw, 72px); line-height: 1.13; letter-spacing: .035em; }
-.sub { color: var(--ink2); font-size: 15px; margin: 0; }
-.stats { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.stats { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .stat {
-  padding: 4px 11px;
-  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  padding: 4px 12px;
+  background: color-mix(in oklab, var(--panel) 88%, transparent);
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 12px;
@@ -124,16 +157,17 @@ h1 { margin: 7px 0 10px; font-size: clamp(38px, 5.7vw, 72px); line-height: 1.13;
 .stat .new { color: var(--accent); font-weight: 700; }
 .manage-btn {
   margin-left: auto;
-  padding: 7px 14px;
-  border: 1px solid var(--control);
-  border-radius: 8px;
-  background: var(--control);
-  color: var(--control-text);
+  padding: 7px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(135deg var(--in-oklch), #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
   font: 600 12.5px var(--f-ui);
   cursor: pointer;
   white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
 }
-.manage-btn.on { background: var(--panel); color: var(--ink); }
+.manage-btn.on { background: var(--panel); color: var(--ink); border-color: var(--line); box-shadow: none; }
 .hide-hint {
   display: none;
   margin-top: 12px;
@@ -148,7 +182,7 @@ body.manage .hide-hint { display: block; }
 
 section { margin-top: 44px; }
 .sec-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 17px; }
-.sec-h h2 { margin: 0; font-size: clamp(21px, 3vw, 29px); line-height: 1.28; }
+.sec-h h2 { margin: 0; font-size: clamp(21px, 2.8vw, 27px); line-height: 1.28; }
 .sec-h span { color: var(--ink3); font-size: 12px; }
 .sec-h::after { content: ""; flex: 1; height: 1px; align-self: center; background: var(--line); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
@@ -161,10 +195,11 @@ section { margin-top: 44px; }
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--panel);
+  backdrop-filter: blur(10px);
   box-shadow: var(--shadow);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.card:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: var(--shadow-hover); }
 .thumb {
   position: relative;
   overflow: hidden;
@@ -235,23 +270,74 @@ body.manage .hide-x { display: grid; place-items: center; }
   .card, .go i { transition: none; }
   .card:hover, .card:hover .go i { transform: none; }
 }
+@media (forced-colors: active) {
+  .h1-grad { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
+  .manage-btn { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+  header, .card { border: 1px solid CanvasText; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">HUB DASHBOARDS</div>
-    <h1>看板中心</h1>
-    <p class="sub">个人工作看板合集 · 点击卡片打开</p>
-    <div class="stats">
-      <span class="stat"><b>19</b> 个看板</span>
-      <span class="stat"><b>2</b> 个分组</span>
-      <span class="stat"><span class="new">3 个新增</span></span>
-      <span class="stat">更新于 2026-12-16</span>
-      <span class="stat" id="hiddenStat" hidden>已隐藏 <b>0</b> 个</span>
-      <button class="manage-btn" id="manageBtn" type="button">管理看板</button>
+    <div>
+      <div class="eyebrow">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="hubMini" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#1e40af"/>
+            </linearGradient>
+          </defs>
+          <polygon points="16,2 28,12 16,30 4,12" fill="url(#hubMini)"/>
+          <polygon points="16,2 28,12 16,15" fill="#67e8f9" opacity="0.65"/>
+          <polygon points="16,2 4,12 16,15" fill="#bae6fd" opacity="0.45"/>
+        </svg>
+        <span>Simon AI OS · HUB DASHBOARDS</span>
+      </div>
+      <h1>看板中心<span class="h1-grad">个人多领域智能决策工作台</span></h1>
+      <p class="sub">桔子哥的 AI 探索 · 点击任意卡片打开对应看板</p>
+      <div class="stats">
+        <span class="stat"><b>19</b> 个看板</span>
+        <span class="stat"><b>2</b> 个分组</span>
+        <span class="stat"><span class="new">3 个新增</span></span>
+        <span class="stat">更新于 2026-12-16</span>
+        <span class="stat" id="hiddenStat" hidden>已隐藏 <b>0</b> 个</span>
+        <button class="manage-btn" id="manageBtn" type="button">管理看板</button>
+      </div>
+      <div class="hide-hint" id="hideHint">管理模式：点卡片右上角 × 可隐藏该看板，隐藏后随时能恢复。隐藏状态只保存在这台设备的浏览器里。</div>
     </div>
-    <div class="hide-hint" id="hideHint">管理模式：点卡片右上角 × 可隐藏该看板，隐藏后随时能恢复。隐藏状态只保存在这台设备的浏览器里。</div>
+    <svg class="hero-art" viewBox="0 0 320 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="hubCrystal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#67e8f9"/>
+          <stop offset="45%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#1d4ed8"/>
+        </linearGradient>
+        <linearGradient id="hubRing" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15"/>
+          <stop offset="50%" stop-color="#2563eb" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="160" cy="115" rx="134" ry="72" fill="none" stroke="url(#hubRing)" stroke-width="1.4"/>
+      <ellipse cx="160" cy="115" rx="108" ry="86" fill="none" stroke="url(#hubRing)" stroke-width="1.2" transform="rotate(-18 160 115)"/>
+      <ellipse cx="160" cy="115" rx="108" ry="86" fill="none" stroke="url(#hubRing)" stroke-width="1.2" transform="rotate(18 160 115)"/>
+      <ellipse cx="160" cy="172" rx="64" ry="15" fill="none" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.4"/>
+      <ellipse cx="160" cy="172" rx="42" ry="9" fill="none" stroke="#2563eb" stroke-opacity="0.48" stroke-width="1.4"/>
+      <polygon points="160,38 202,94 160,168 118,94" fill="url(#hubCrystal)"/>
+      <polygon points="160,38 202,94 160,104" fill="#bae6fd" opacity="0.72"/>
+      <polygon points="160,38 118,94 160,104" fill="#e0f2fe" opacity="0.82"/>
+      <polygon points="160,104 202,94 160,168" fill="#1d4ed8" opacity="0.42"/>
+      <polygon points="160,104 118,94 160,168" fill="#0284c7" opacity="0.25"/>
+      <circle cx="52" cy="70" r="6" fill="#38bdf8" opacity="0.85"/>
+      <circle cx="268" cy="64" r="6" fill="#2563eb" opacity="0.85"/>
+      <circle cx="282" cy="134" r="5" fill="#06b6d4" opacity="0.85"/>
+      <circle cx="44" cy="144" r="5" fill="#1d4ed8" opacity="0.75"/>
+      <circle cx="215" cy="166" r="3.5" fill="#06b6d4"/>
+      <circle cx="106" cy="164" r="3" fill="#2563eb"/>
+    </svg>
   </header>
 
   <section>
@@ -335,7 +421,7 @@ body.manage .hide-x { display: grid; place-items: center; }
         <div class="thumb"><span class="mono">阳</span><span class="badge">NEW</span></div>
         <div class="body"><h3>阳萌 · 思维操作系统</h3><p>安克创始人：人群细分、浅海战略、第三类公司——7 招式、6 模型、9 个案例</p><span class="go">打开看板 <i>→</i></span></div>
       </a>
-      <a class="card" data-slug="sz-smart-home-pm-radar" style="--d:.5s" href="sz-smart-home-pm-radar/">
+      <a class="card" data-slug="sz-smart-home-pm-radar" style="--d:.5s" href="sz-smart-home-pm-radar/?v=20261216b">
         <div class="thumb"><span class="mono">聘</span><span class="badge">NEW</span></div>
         <div class="body"><h3>深圳智能家居与 AIoT 硬件 PM 全景看板</h3><p>40 家实采岗位 · 薪酬分布 · 芯片拆解图谱 · JD 能力矩阵与 4 周备战</p><span class="go">打开看板 <i>→</i></span></div>
       </a>
@@ -349,7 +435,7 @@ body.manage .hide-x { display: grid; place-items: center; }
 
   <footer>
     <b>手机保存：</b>在手机浏览器打开本页 → 分享 → 添加到主屏幕，之后点图标即可进入看板中心，再点卡片打开对应看板。<br>
-    托管于 GitHub Pages · 卡片配图来自公开网络素材 · 2026-11-27 更新
+    托管于 GitHub Pages · 卡片配图来自公开网络素材 · 2026-12-16 更新
   </footer>
 </div>
 <script>
