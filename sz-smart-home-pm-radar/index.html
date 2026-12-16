@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+} catch (e) {}
+</script>
+<title>深圳智能家居与 AIoT 硬件 PM 全景看板（40 家全样本）</title>
+<style>
+:root {
+  --bg-light: #f2f2eb;
+  --bg-dark: #161b18;
+  --panel-light: #fbfaf6;
+  --panel-dark: #1f2621;
+  --panel2-light: #f4f3ec;
+  --panel2-dark: #27302a;
+  --line-light: #d6d7ce;
+  --line-dark: #3b463d;
+  --ink-light: #202621;
+  --ink-dark: #f2f0e6;
+  --ink2-light: #4e5850;
+  --ink2-dark: #c4ccc2;
+  --ink3-light: #69746b;
+  --ink3-dark: #97a398;
+  --accent-light: #2d5a4c;
+  --accent-dark: #8cd1b8;
+  --accent-soft-light: #e2ece7;
+  --accent-soft-dark: #253b33;
+  --warn-light: #9a5b13;
+  --warn-dark: #f3b562;
+  --warn-soft-light: #f9eedc;
+  --warn-soft-dark: #3e2e19;
+  --blue-light: #1e5b8a;
+  --blue-dark: #7ec2f4;
+  --blue-soft-light: #e4f0f8;
+  --blue-soft-dark: #1c3142;
+
+  --bg: var(--bg-light);
+  --panel: var(--panel-light);
+  --panel2: var(--panel2-light);
+  --line: var(--line-light);
+  --ink: var(--ink-light);
+  --ink2: var(--ink2-light);
+  --ink3: var(--ink3-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --warn: var(--warn-light);
+  --warn-soft: var(--warn-soft-light);
+  --blue: var(--blue-light);
+  --blue-soft: var(--blue-soft-light);
+  --shadow: 0 8px 24px rgba(25, 34, 28, 0.06);
+  --scrollbar-track: #e6e7df;
+  --scrollbar-thumb: #8c968d;
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --panel: var(--panel-dark);
+    --panel2: var(--panel2-dark);
+    --line: var(--line-dark);
+    --ink: var(--ink-dark);
+    --ink2: var(--ink2-dark);
+    --ink3: var(--ink3-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --warn: var(--warn-dark);
+    --warn-soft: var(--warn-soft-dark);
+    --blue: var(--blue-dark);
+    --blue-soft: var(--blue-soft-dark);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    --scrollbar-track: #1b221d;
+    --scrollbar-thumb: #59675b;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --panel: light-dark(var(--panel-light), var(--panel-dark));
+    --panel2: light-dark(var(--panel2-light), var(--panel2-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink2: light-dark(var(--ink2-light), var(--ink2-dark));
+    --ink3: light-dark(var(--ink3-light), var(--ink3-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
+    --blue: light-dark(var(--blue-light), var(--blue-dark));
+    --blue-soft: light-dark(var(--blue-soft-light), var(--blue-soft-dark));
+    --scrollbar-track: light-dark(#e6e7df, #1b221d);
+    --scrollbar-thumb: light-dark(#8c968d, #59675b);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 15px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--ink2);
+  font-size: 0.92rem;
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: light-dark(#ffffff, #0f1b16);
+}
+.btn-primary:hover { opacity: 0.92; }
+
+/* Theme toggle icon branching without JS classes */
+.theme-label-dark { display: inline; }
+.theme-label-light { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-light { display: inline; }
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-label-dark { display: none; }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-label-light { display: inline; }
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.kpi-label { font-size: 0.8rem; color: var(--ink3); font-weight: 600; }
+.kpi-value { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: var(--ink); letter-spacing: -0.02em; }
+.kpi-sub { font-size: 0.8rem; color: var(--ink2); }
+
+/* Tabs (per modern-web-guidance: single row, no padding/bg directly on [role="tabpanel"]) */
+.tablist {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  padding-bottom: 0;
+}
+.tablist button[role="tab"] {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  color: var(--ink2);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tablist button[role="tab"]:hover { color: var(--ink); }
+.tablist button[role="tab"][aria-selected="true"] {
+  color: var(--accent);
+}
+.tablist button[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent);
+}
+.panel-inner { padding-top: 4px; }
+
+/* Charts grid */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title { margin: 0; font-size: 1rem; font-weight: 700; }
+.card-hint { font-size: 0.78rem; color: var(--ink3); }
+
+/* Interactive horizontal bars */
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 152px 1fr 94px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.83rem;
+}
+@media (max-width: 540px) {
+  .bar-row { grid-template-columns: 112px 1fr 78px; font-size: 0.78rem; }
+}
+.bar-btn {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar-btn:hover, .bar-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.bar-track {
+  height: 12px;
+  background: var(--panel2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.bar-fill.alt { background: var(--blue); }
+.bar-fill.warn { background: var(--warn); }
+.bar-metric { text-align: right; color: var(--ink2); font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+
+/* Filter Bar */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, minmax(120px, 1fr)) auto;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 1080px) {
+  .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .filter-bar { grid-template-columns: 1fr; }
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 0.75rem; font-weight: 600; color: var(--ink3); }
+.field input, .field select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.filter-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  color: var(--ink2);
+}
+
+/* Responsive & Sortable Table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(680px, 74vh);
+  container-type: inline-size;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  min-inline-size: 980px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.84rem;
+}
+caption {
+  text-align: left;
+  padding: 12px 16px 6px;
+  font-weight: 700;
+  color: var(--ink2);
+  font-size: 0.85rem;
+}
+thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+}
+thead th {
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink2);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+thead th:has(> button) { padding: 0; }
+thead th button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+thead th button:hover { background: var(--accent-soft); color: var(--accent); }
+.sort-ind::after { content: "↕"; opacity: 0.35; font-size: 0.78rem; }
+th[aria-sort="ascending"] .sort-ind::after { content: "↑"; opacity: 1; color: var(--accent); }
+th[aria-sort="descending"] .sort-ind::after { content: "↓"; opacity: 1; color: var(--accent); }
+
+tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--panel);
+  text-align: left;
+  font-weight: 700;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink);
+}
+tbody tr:hover td, tbody tr:hover th { background: var(--panel2); }
+tbody tr.row-hidden { display: none; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-blue { background: var(--blue-soft); color: var(--blue); }
+.pill-warn { background: var(--warn-soft); color: var(--warn); }
+
+.salary-text { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.sub-line { font-size: 0.76rem; color: var(--ink3); margin-top: 2px; }
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 280px;
+}
+
+@container (width < 680px) {
+  table { min-inline-size: 0; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tbody tr {
+    margin: 10px 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+  tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--panel2);
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td { padding: 8px 12px; border-bottom: 1px dashed var(--line); }
+  tbody td:last-child { border-bottom: none; }
+  tbody td::before {
+    font-weight: 600;
+    color: var(--ink3);
+    margin-right: 6px;
+  }
+  tbody td:nth-child(2)::before { content: "岗位名称: "; }
+  tbody td:nth-child(3)::before { content: "薪酬: "; }
+  tbody td:nth-child(4)::before { content: "经验/学历: "; }
+  tbody td:nth-child(5)::before { content: "赛道归属: "; }
+  tbody td:nth-child(6)::before { content: "核心产品与芯片线索: "; }
+  tbody td:nth-child(7)::before { content: "操作: "; }
+  .clamp-2 { max-width: none; -webkit-line-clamp: 4; }
+}
+
+/* Chip & Prep Cards */
+.cards-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 860px) { .cards-2 { grid-template-columns: 1fr; } }
+
+.chip-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.chip-item {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.83rem;
+}
+.chip-name { font-weight: 700; color: var(--accent); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  color: var(--ink2);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.tag-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.prep-list { display: flex; flex-direction: column; gap: 10px; }
+.prep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel2);
+}
+.prep-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  cursor: pointer;
+  flex: none;
+}
+.prep-item.done { opacity: 0.72; }
+.prep-item.done .prep-title { text-decoration: line-through; }
+
+/* Dialog Modal (per light-dismiss-a-dialog & prevent-page-scroll-under-modal-dialog) */
+dialog {
+  width: min(880px, calc(100vw - 24px));
+  max-height: min(88vh, 860px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+}
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 22, 18, 0.56);
+  backdrop-filter: blur(3px);
+}
+.dlg-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.dlg-body { padding: 18px 20px 24px; }
+.dlg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+@media (max-width: 680px) { .dlg-grid { grid-template-columns: 1fr; } }
+.dlg-box {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 0.84rem;
+}
+.dlg-box h4 { margin: 0 0 6px; font-size: 0.8rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.03em; }
+.jd-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <div class="brand-kicker">BOSS直聘（深圳）· 2026-12-16 实采 · 40 家全样本</div>
+      <h1>深圳智能家居与 AIoT 硬件产品经理全景看板</h1>
+      <p class="subtitle">涵盖岗位薪酬结构、JD 核心能力门槛、代表产品设计理念、FCC/拆解芯片选型与供应链模式</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="https://github.com/xidaofan1995-art/sz-smart-home-pm-research" target="_blank" rel="noopener noreferrer">GitHub 源码仓</a>
+      <button type="button" class="btn" id="themeToggle" aria-label="切换明暗主题">
+        <span class="theme-label-dark">切换深色模式</span>
+        <span class="theme-label-light">切换浅色模式</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="核心统计指标">
+    <div class="kpi-card">
+      <div class="kpi-label">样本企业与岗位</div>
+      <div class="kpi-value">40 家</div>
+      <div class="kpi-sub">横跨全屋智能、安防IPC、扫地机、家储、穿戴等 7 大赛道</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">月薪分布跨度</div>
+      <div class="kpi-value">10K – 90K</div>
+      <div class="kpi-sub">3-5年主力 20-35K；高阶天花板 SKG 60-90K·16薪 / Anker 35-65K·16薪</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">第一硬门槛 (92.5%)</div>
+      <div class="kpi-value">37 / 40</div>
+      <div class="kpi-sub">要求独立输出软硬协同 PRD、状态机与整机规格书</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">量产分水岭 (77.5%)</div>
+      <div class="kpi-value">31 / 40</div>
+      <div class="kpi-sub">要求完整操盘 EVT / DVT / PVT 或强 ODM/OEM 管控</div>
+    </div>
+  </section>
+
+  <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="看板视图切换">
+    <button type="button" role="tab" id="tab-overview" aria-selected="true" focusgroupstart>岗位与公司全景 (40)</button>
+    <button type="button" role="tab" id="tab-chips" aria-selected="false">芯片架构与协议图谱</button>
+    <button type="button" role="tab" id="tab-prep" aria-selected="false">JD 能力矩阵与 4 周备战</button>
+  </div>
+
+  <!-- Tab 1 -->
+  <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+    <div class="panel-inner">
+      <div class="charts-grid">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">七大赛道样本分布与平均上限月薪</h2>
+            <span class="card-hint">点击赛道名称可直接筛选下方列表</span>
+          </div>
+          <div class="bar-list" id="trackChart"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">高频能力词与技术栈出现频次 (40 份 JD)</h2>
+            <span class="card-hint">点击词条可检索匹配岗位</span>
+          </div>
+          <div class="bar-list" id="skillChart"></div>
+        </section>
+      </div>
+
+      <section class="filter-bar" aria-label="岗位筛选条件">
+        <div class="field">
+          <label for="qSearch">关键词（公司 / 芯片 / 协议 / 产品 / JD）</label>
+          <input id="qSearch" type="search" placeholder="如：Matter、T41、RK3326、Anker、门锁、ODM...">
+        </div>
+        <div class="field">
+          <label for="fTrack">赛道分类</label>
+          <select id="fTrack"><option value="">全部赛道</option></select>
+        </div>
+        <div class="field">
+          <label for="fExp">经验要求</label>
+          <select id="fExp">
+            <option value="">全部经验</option>
+            <option value="1-3年">1-3年</option>
+            <option value="3-5年">3-5年</option>
+            <option value="5-10年+">5-10年+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fSalary">最低月薪门槛</label>
+          <select id="fSalary">
+            <option value="0">不限薪资</option>
+            <option value="20">上限 ≥ 25K</option>
+            <option value="30">上限 ≥ 30K</option>
+            <option value="40">上限 ≥ 40K</option>
+            <option value="50">上限 ≥ 50K</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fRel">智能家居相关性</label>
+          <select id="fRel">
+            <option value="">全部</option>
+            <option value="强相关">强相关</option>
+            <option value="相关">一般相关</option>
+            <option value="拓展相关">拓展相关</option>
+          </select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn" id="resetFilters">重置筛选</button>
+        </div>
+      </section>
+
+      <div class="filter-meta">
+        <span id="matchCount">当前显示 40 / 40 个岗位</span>
+        <span>提示：点击表格表头可排序；点击任意行「查看详情」可展开公司理念、芯片拆解与完整 JD 原文</span>
+      </div>
+
+      <div id="sortStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+      <div tabindex="0" role="region" aria-labelledby="jobsTableCaption" class="table-wrapper">
+        <table id="jobsTable">
+          <caption id="jobsTableCaption">深圳 40 家智能家居与 AIoT 智能硬件产品经理岗位明细</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="string"><button type="button" commandfor="jobsTable" command="--sort" aria-description="Sortable">公司 / 品牌 <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="string"><button type="button" commandfor="jobsTable" command="--sort" aria-description="Sortable">岗位名称 <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="number"><button type="button" commandfor="jobsTable" command="--sort" aria-description="Sortable">薪酬 (按上限K) <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="string"><button type="button" commandfor="jobsTable" command="--sort" aria-description="Sortable">经验 / 学历 <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="string"><button type="button" commandfor="jobsTable" command="--sort" aria-description="Sortable">赛道归属 <span class="sort-ind" aria-hidden="true"></span></button></th>
+              <th scope="col">核心产品与芯片线索</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2 -->
+  <div role="tabpanel" id="panel-chips" aria-labelledby="tab-chips" hidden="until-found">
+    <div class="panel-inner">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <h2 class="card-title">六大硬件品类芯片选型与架构图谱</h2>
+          <span class="card-hint">基于公开官网、FCC ID 内照与开源固件社区拆解整理（点击公司标签可在全景表定位）</span>
+        </div>
+        <div class="cards-2" id="chipCards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3 -->
+  <div role="tabpanel" id="panel-prep" aria-labelledby="tab-prep" hidden="until-found">
+    <div class="panel-inner">
+      <div class="charts-grid">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">40 份 JD 核心能力要求权重</h2>
+            <span class="card-hint">按出现频次排序</span>
+          </div>
+          <div id="compCards" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">4 周硬核备战与作品集冲刺清单</h2>
+            <span class="card-hint" id="prepProgress">已完成 0 / 6 项（自动保存在本地）</span>
+          </div>
+          <div class="prep-list" id="prepList"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>数据来源：BOSS直聘（深圳）2026-12-16 实时采集 + 公开 FCC ID / 行业拆解研究（未公开型号已标注推断）</span>
+    <span><a href="https://github.com/xidaofan1995-art/sz-smart-home-pm-research" target="_blank" rel="noopener noreferrer">仓库：sz-smart-home-pm-research</a></span>
+  </footer>
+</div>
+
+<dialog id="detailDialog" closedby="any" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div>
+      <div id="dlgBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+      <h2 id="dlgTitle" style="margin:0;font-size:1.2rem;"></h2>
+      <div id="dlgSub" class="sub-line" style="font-size:0.84rem;"></div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a id="dlgBossUrl" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">BOSS 原帖</a>
+      <button type="button" class="btn" id="dlgClose">关闭</button>
+    </div>
+  </div>
+  <div class="dlg-body">
+    <div class="dlg-grid" id="dlgGrid"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+      <h3 style="margin:0;font-size:0.95rem;">完整 JD 原文</h3>
+      <button type="button" class="btn" id="copyJdBtn">复制 JD 原文</button>
+    </div>
+    <pre class="jd-pre" id="dlgJd"></pre>
+  </div>
+</dialog>
+
+<script id="appData" type="application/json">{"meta": {"capture_date": "2026-12-16", "source": "BOSS直聘（深圳）", "total": 40}, "records": [{"id": "01", "title": "智能硬件产品经理", "company": "壹品慧", "brand_parent": "壹品慧生活科技（中国燃气旗下）", "industry": "互联网", "funding": "未融资（香港上市母公司背景）", "size": "10000人以上", "salary_raw": "20-40K·13薪", "salary_min_k": 20, "salary_max_k": 40, "salary_months": 13, "location": "深圳·罗湖区·东门（中国燃气大厦）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（智慧厨房/家庭安防/Matter生态）", "role_type": "全生命周期定义型PM", "track": "智能家电与大件家居", "product_lines": "智慧厨房厨电（中燃宝）、燃气安全魔方、智能安防与全屋AIoT硬件", "protocols_tech": "Wi-Fi、蓝牙、Zigbee、NB-IoT、4G/5G、Matter、AI语音/CV/Agent、传感器、边缘计算", "tags": "硬件、AI产品、商业产品、物联网产品", "resp_summary": "智能硬件全生命周期管理；结合AIoT制定产品战略路线图；撰写PRD与Axure/Figma原型；统筹硬件/嵌入式/APP/云端/供应链/质量交付；设备数据分析与商业化推广。", "req_summary": "统招本科及以上（计算机/电子/自动化/机械）；5-10年智能硬件/IoT经验及0-1落地案例；熟悉硬件/嵌入式/通信协议/APP/云端逻辑；独立PRD与原型能力。", "bonus_summary": "AI端侧产品/大模型/Agent经验；熟悉Wi-Fi/BLE/Zigbee/Matter；智能家居/安防/家电/燃气设备经验；供应链与3C/CE/FCC认证经验；可量化商业成果。", "url": "https://www.zhipin.com/job_detail/edd876ae6fadbbee0n172N61FFpU.html", "full_jd": "【您的职责】\n1. 负责智能硬件产品全生命周期管理，包括市场调研、需求分析、产品规划、设计开发、测试上线及迭代优化；\n2. 深入理解智能家居/物联网用户场景与业务需求，结合AIoT技术特点，制定产品战略路线图与里程碑规划；\n3. 主导产品需求文档（PRD）撰写，输出原型设计、交互说明、功能规格书，协调研发、设计、测试、供应链团队推进产品开发；\n4. 关注行业前沿技术（AI、物联网、传感器、边缘计算、多模态交互等），探索技术与产品的结合点，推动创新智能硬件产品落地；\n5. 负责产品数据分析与效果评估，通过用户反馈、设备数据、业务指标持续优化产品体验，提升用户满意度和商业价值；\n6. 跨部门沟通协作，与硬件、嵌入式、APP、云端、供应链、质量等团队紧密配合，确保产品按时高质量交付；\n7. 参与产品推广与培训，协助销售、客服、渠道团队理解产品特性，提供技术支持与解决方案，推动产品市场化。\n\n【期待这样的您】\n硬性要求：\n1. 统招本科及以上学历，计算机、电子信息、自动化、机械工程或相关专业；\n2. 5-10年智能硬件/物联网产品管理经验，有完整产品从0到1落地案例，主导过至少一款智能硬件产品的全生命周期管理；\n3. 熟悉智能硬件产品全流程，了解硬件设计、嵌入式开发、通信协议（WiFi/蓝牙/Zigbee等）、APP开发、云端服务的基本逻辑；\n4. 具备优秀的需求分析与产品设计能力，能独立撰写PRD、绘制原型图（Axure/Figma等），有成功的产品案例展示；\n\n加分项：\n1. 有AI产品经验（如语音交互、计算机视觉、大模型应用在硬件端、Agent智能体）；\n2. 熟悉物联网通信协议与标准（WiFi/蓝牙/Zigbee/NB-IoT/4G/5G等），了解智能家居互联互通标准（Matter等）；\n3. 有智能家居、智能安防、智能家电、智能燃气设备或新零售智能硬件产品经验；\n4. 有供应链或生产制造经验，了解硬件生产的成本结构、质量控制、认证流程（3C/CE/FCC等）；\n5. 有成功商业化产品案例，能展示产品带来的营收增长、用户增长或成本降低等量化成果；\n\n【您将得到】\n平台：香港上市母公司背景，发展稳健\n薪酬：13薪/年+绩效奖金+各类补贴\n保险：五险一金，公积金全额缴纳\n假期：工作日正常7小时工作制，午休2小时，周末双休，法定节假日公休\n活动：每周包场运动日+各种文艺活动（元宵节、女神节、儿童节等）\n环境：5A级办公环境、安静舒适\n氛围：自由温暖、开放包容\n团队：高素质人员结构，管理层多来自500强大厂，沟通无阻", "company_track": "公用事业巨头新零售 + 智慧厨房与家庭燃气AIoT", "channel_model": "国内社区网格私域“店”商 + 燃气用户存量转化", "flagship_products": "中燃宝“安全家/生活家”厨电、燃气安全魔方、祺卫智能安防生态、5S智美安全厨房", "design_philosophy": "以“家庭安全底线”为锚点，从被动报警向主动AI监测与闭环切断/联动升级，依托三网融合社区服务触达家庭。", "protocols_ecosystem": "Wi-Fi / BLE / Zigbee / NB-IoT / 4G / 5G；关注 Matter 跨生态互联标准", "chip_architecture_clues": "[行业常规推断] 低功耗传感节点多用NB-IoT/BLE+低功耗MCU，厨电/中控侧重Wi-Fi/BLE模块+端侧语音/CV AI芯片或边缘NPU网关（具体型号未公开）。", "supply_chain_model": "母公司中国燃气强渠道背书 + 自研定义与生态联合定制（需过3C/CE/FCC与燃气具强标安规）", "pm_prep_focus": "掌握燃气/安防场景合规与强制认证、多协议（尤其NB-IoT/Zigbee/Matter）联动逻辑、以及量化商业化指标（留存/客单/安全触发率）。"}, {"id": "02", "title": "智能硬件C端产品经理（AI应用方向）", "company": "凌度", "brand_parent": "凌度 LNDU（深圳多美捷 / 海外 AZDOME）", "industry": "智能硬件", "funding": "不需要融资", "size": "1000-9999人", "salary_raw": "20-27K", "salary_min_k": 20, "salary_max_k": 27, "salary_months": 12, "location": "深圳·龙华区·观澜（乐创荟大厦29楼）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（智能门锁/安防监控/生态接入）", "role_type": "AI硬件C端商业化PM", "track": "门锁安防与IPC", "product_lines": "智能门锁（掌静脉/人脸）、AI安防监控（AOV/太阳能4G）、行车记录仪", "protocols_tech": "AI视觉（人形/宠物识别）、生物识别（人脸/掌静脉）、大模型语音、米家/涂鸦/HomeKit、EVT/DVT/PVT/NPI、BOM核算", "tags": "大华 安克、C端产品、萤石 涂鸦 小米、电商产品、海外市场、物联网产品、智能门锁 安防监控、车载记录仪", "resp_summary": "负责智能门锁/行车记录仪/安防监控AI硬件产品规划与定义；协同算法与研发完成NPI量产落地；跟踪AI功能使用率与VOC，对GMV和毛利负责。", "req_summary": "统招本科及以上；3年以上消费电子智能硬件C端经验+近2年AI硬件落地经验；懂CV/语音/大模型边界；熟悉EVT/DVT/PVT、ID/结构开模与BOM核算。", "bonus_summary": "萤石/乐橙/大华/凯迪仕/德施曼/小米/70迈/安克eufy背景；欧美/中东出海爆款经验；米家/涂鸦/HomeKit实操；AI工具提效思维。", "url": "https://www.zhipin.com/job_detail/15d456e3f7ec6bd60nx83dm5GVVY.html", "full_jd": "“懂硬件+懂AI+懂C端卖货”。\n【岗位定位】\n负责凌度（LNDU）核心产品线（智能门锁、行车记录仪、安防监控）的产品规划与定义，重点主导AI技术（如AI视觉、大模型语音交互、多模态识别）在C端硬件上的落地与商业化闭环，对产品的用户体验、销量与利润负责。\n---\n【岗位职责】\n① AI场景挖掘与产品定义：深入洞察C端用户在安防、车载、智能家居场景的痛点，结合AI视觉（人形/宠物识别）、生物识别（人脸/掌静脉）、大模型语音等功能，输出具有差异化竞争力的AI硬件产品定义与PRD。\n② AI技术落地与协同：作为产品端与算法、研发团队的桥梁，评估AI算法的技术可行性与成本边界，推动AI功能从概念预研到量产出货的全流程（含NPI导入）。\n③ 全生命周期操盘：主导产品从市场调研、立项、研发、试产到上市推广及退市的全生命周期管理，把控关键里程碑。\n④ 数据驱动与体验迭代：跟踪产品上市后的AI功能使用率、用户VOC、转化率等核心指标，持续迭代AI应用体验，对产品的最终GMV和毛利负责。\n⑤ 跨部门统筹：拉通硬件、结构、嵌入式、云端、APP及供应链团队，平衡成本、质量与上市节奏，确保爆款产品高效交付。\n---\n【任职要求】\n① 学历背景：全日制统招本科及以上，电子/计算机/自动化/工业设计等相关专业优先。\n② 行业经验：3年以上电子消费品（智能硬件）C端产品经理经验；必须具备近两年AI应用相关的新型硬件产品落地经验（如AI摄像头、AI陪伴机器人、AI穿戴、智能门锁等）。\n③ 技术认知：懂AI技术的基本边界（熟悉计算机视觉、语音识别、大模型应用等），能与算法工程师同频对话，不要求写代码，但不能被研发忽悠。\n④ 硬件全流程：熟悉智能硬件开发全流程（EVT/DVT/PVT），懂ID设计、结构开模、BOM成本核算。\n⑤ 商业与数据敏感：极强的结果导向，能算账，能通过数据复盘指导产品迭代。\n---\n【加分项】\n① 有安防（萤石/乐橙/大华）、门锁（凯迪仕/德施曼/小米）、车载（70迈）或安克eufy等头部出海企业的产品经验。\n② 有海外C端市场（欧美/中东）的产品定义或出海爆款经验。\n③ 有接入米家、涂鸦、HomeKit等智能生态平台的实操经验。\n④ 热爱AI前沿技术，自己动手体验过Midjourney、ChatGPT等AI产品，有AI提效思维。\n加分项\n有以下行业经验：智能硬件/消费电子", "company_track": "影像AI与生物识别驱动的“人-车-家”智能安防", "channel_model": "国内电商 + 全球180+国家出口（欧美/中东/俄）", "flagship_products": "LNDU智能门锁（掌静脉/人脸识别）、AOV太阳能4G安防摄像头、4K流媒体/隐藏式行车记录仪", "design_philosophy": "“高性价比堆料 + AI功能显性化 + 快速商业闭环”；强调传感器夜视画质、无感生物识别速度与C端爆款卖点转化。", "protocols_ecosystem": "Wi-Fi / 4G / BLE；兼容涂鸦（Tuya）、Apple HomeKit、米家等主流智能生态，自研 LNDU+ App", "chip_architecture_clues": "[公开实证] 车载记录仪采用华为海思、联咏 Novatek、安霸 Ambarella 主控 + Sony STARVIS 传感器；[行业常规推断] 智能门锁与AOV摄像头对应低功耗ISP/AI视觉SoC（如君正/星宸/海思安防芯片）+ 掌静脉/3D人脸模组。", "supply_chain_model": "东莞大型自建智造基地（SMT高速贴片）研产销一体 + 芯片原厂与涂鸦等生态方案协同", "pm_prep_focus": "吃透“算账能力”（BOM毛利、GMV、AI算法算力与成本边界）、EVT/DVT/PVT流程、CV人形/掌静脉体验指标。"}, {"id": "03", "title": "智能硬件产品经理", "company": "9am TECH", "brand_parent": "9am智能（站坐科技）", "industry": "智能硬件", "funding": "B轮", "size": "100-499人", "salary_raw": "15-25K", "salary_min_k": 15, "salary_max_k": 25, "salary_months": 12, "location": "深圳·南山区·科技园（华润置地大厦D座8层）", "experience": "经验不限（JD写3年以上）", "exp_bucket": "3-5年", "education": "学历不限（JD写本科）", "smart_home_relevance": "强相关（居家/办公智能硬件与家居家电）", "role_type": "0-1定义+电商出海型PM", "track": "智能家电与大件家居", "product_lines": "智能电动升降桌（HALO/MEGA）、人体工学家居、空间人体存在传感器与AI健康终端", "protocols_tech": "ID/MD设计、模具/元器件、EVT/DVT/PVT、BOM核算与降本、空间传感/IoT平台", "tags": "B端产品、C端产品、智能硬件、智能家居、电商产品、跨境、市场调研", "resp_summary": "市场与竞品调研并测算立项收益；SKU规划与新品0-1定义（PRD/BOM目标）；跟进ID/MD、EVT/DVT/PVT到量产及老品降本；协同电商运营做卖点包装与转化复盘。", "req_summary": "本科及以上（工业设计/理工科优先）；3年以上C端智能硬件/家居家电/消费电子经验；掌握调研、硬件开发流程、模具/元器件与BOM核算；懂电商转化逻辑。", "bonus_summary": "智能硬件从0到1爆款打造经验；电商全链路产品经验。", "url": "https://www.zhipin.com/job_detail/0eedc938125de7d80nxy3tq7GFVS.html", "full_jd": "岗位职责\n1.市场调研与机会挖掘：开展智能硬件/智能家居产品的市场、竞品、用户需求调研，研判行业趋势，挖掘新品机会，输出市场分析报告，完成新品可行性、成本收益测算及立项建议。\n2.产品规划与定义：负责品类 SKU 规划，主导新品从 0 到 1 定义，独立输出 PRD，明确产品形态、功能、参数、卖点及 BOM 成本目标，规划产品路线与开发计划。\n3.硬件全周期管理：跟进 ID/MD 设计、样机试制、EVT/DVT/PVT 验证、试产至量产全流程，协调解决研发、品质、供应链风险；负责老品迭代、性能优化与降本改善。\n4.上市及转化运营：参与上市方案策划，提炼产品差异化卖点；协同运营优化产品图文素材，根据销售数据复盘，持续提升转化，驱动产品迭代。\n5.跨部门协作与推进：协同研发、供应链、设计、运营等团队，管控进度、成本、质量、交付，保障产品合规落地，搭建智能硬件新品标准化流程与项目资产。\n岗位要求\n1.本科及以上学历，3年以上C端智能硬件/ 家居家电 / 消费电子产品经理经验，工业设计/理工科背景优先。\n2.具备市场调研和数据分析能力，可独立输出调研报告；熟悉智能硬件开发流程、模具、元器件，掌握 BOM 核算与成本管控；了解电商逻辑，擅长卖点包装与转化优化。\n3.敏锐捕捉居家、办公用户痛点，逻辑清晰，文档能力良好；项目推进、跨部门沟通能力强，能适配新品探索节奏，抗压性好。\n加分项：智能硬件产品从 0 到 1 爆款打造经验，有电商全链路产品经验优先。", "company_track": "智能办公空间数字化 + C端健康科技家居（B+C双轮驱动）", "channel_model": "全球B端大企业定制（西门子/沃尔玛等） + 国内电商与欧美DTC独立站", "flagship_products": "HALO/MEGA/Dora智能电动升降桌、人体工学椅、Tesseract™探立方空间数字化平台、高精度人体存在传感器", "design_philosophy": "把“静态家具”转化为“主动健康与空间感知终端”；通过传感器与软件记录坐站习惯，向AI健康生产力终端演进。", "protocols_ecosystem": "自研空间传感网络 / BLE / Wi-Fi / 空间IoT SaaS平台", "chip_architecture_clues": "[行业常规推断] 电机控制板（BLDC/直流推杆驱动 + Cortex-M MCU）+ 毫米波雷达/红外人体存在传感器 + BLE/Wi-Fi通信模组（具体型号未公开）。", "supply_chain_model": "清华系核心研发 + 成熟机电/家具结构件供应链 + 深圳跨境电商运营与新品0-1团队", "pm_prep_focus": "补齐机电一体结构件（ID/MD、模具、电机推杆）、BOM降本方法论，以及从“参数定义”到“电商详情页卖点转化”的全链路闭环。"}, {"id": "04", "title": "智能硬件产品经理", "company": "和生创新技术", "brand_parent": "和生创新 Hesung（出海品牌 DREO）", "industry": "智能硬件", "funding": "C轮", "size": "500-999人", "salary_raw": "13-18K·14薪", "salary_min_k": 13, "salary_max_k": 18, "salary_months": 14, "location": "深圳·南山区·科技园（创智云城A7栋）", "experience": "1-3年", "exp_bucket": "1-3年", "education": "本科", "smart_home_relevance": "相关（居家环境与厨房智能家电）", "role_type": "成长型软硬协同PM", "track": "智能家电与大件家居", "product_lines": "DREO智能塔扇/循环扇/取暖器/加湿器、ChefMaker智能空气烤炉、BaristaMaker", "protocols_tech": "Wi-Fi、蓝牙、OTA、传感器、多设备协同、模具与供应链基础", "tags": "C端产品、AI产品", "resp_summary": "协助市场与竞品研究；调研居家场景用户需求与痛点；在指导下编写部分模块PRD；跟进硬/软/固件/供应链评审与样机验证；配合市场提炼卖点。", "req_summary": "本科及以上（电子/自动化/计算机/机械电子优先）；1-3年经验；具备PRD与问题拆解基础；了解软硬件协作与Wi-Fi/BLE/OTA/传感器；良好英语读写听说。", "bonus_summary": "参与过智能硬件开发/测试/量产交付；了解供应链/模具/多设备协同；C端出海消费电子经验。", "url": "https://www.zhipin.com/job_detail/42b373d100b8caf10n1_09-8EFBX.html", "full_jd": "产品经理 JD\n岗位职责\n市场与竞品研究： 收集和整理市场趋势、竞品动态及渠道反馈，参与竞品分析，为产品规划和优化提供依据。\n用户需求与体验： 参与用户调研，梳理目标用户的居家场景、需求和痛点；结合用户反馈，提出产品功能和体验优化建议。\n需求定义与文档： 在指导下负责部分功能或模块的需求定义，梳理使用流程、功能逻辑和异常场景，编写并维护 PRD 等产品文档。\n跨团队协作与项目跟进： 与硬件、软件、固件、供应链等团队沟通需求，跟进评审、开发进度及问题解决；及时同步风险，推动负责事项落地。\n产品测试与验证： 参与样机体验、功能测试和产品验证，收集并整理问题，跟进改进结果。\n市场协同与卖点梳理： 协助梳理产品功能、用户价值和核心卖点，与市场及营销团队同步产品信息和上市节奏。\n任职资格\n教育背景： 本科及以上学历，电子工程、自动化、计算机、机械电子等相关专业优先。\n工作经验： 1—3年产品相关经验；有智能硬件、消费电子或软硬件结合项目经验者优先。\n产品基本功： 具备基本的用户需求分析、问题拆解和产品文档能力，能清晰表达需求及其判断依据。\n沟通与执行： 具备良好的沟通协作能力，能够跟进任务进度、整理问题并推动解决；遇到关键分歧或风险时，能够及时反馈。\n技术理解： 对智能硬件的软硬件协作有基本认识，愿意学习 Wi-Fi、蓝牙、OTA、传感器等相关知识，并理解其对产品体验的影响。\n学习与探索： 对智能硬件和新技术有兴趣，愿意主动学习，并能从用户价值出发思考产品改进。\n英语能力： 具备良好的英语听、说、读、写能力。\n加分项\n参与过智能硬件项目开发、测试或量产交付。\n了解硬件供应链、模具开发或多设备协同相关流程。\n有 C 端出海消费电子产品相关经验。", "company_track": "全球化年轻高端智能环境家电与厨电", "channel_model": "北美Amazon类目第一 + 独立站 + Walmart/Target/BestBuy/Costco线下超万家门店", "flagship_products": "DREO智能塔扇/空气循环扇/取暖器/加湿器、ChefMaker智能空气烤炉（Kickstarter爆款）、BaristaMaker奶泡机", "design_philosophy": "“极致结构微创新 + 静音能效体验 + 烹饪数字化”；在红海小家电中靠流体风道降噪、可拆洗结构与水雾嫩烤算法做出高溢价。", "protocols_ecosystem": "Wi-Fi + BLE双模快连；支持 Amazon Alexa / Google Assistant 及 DREO App", "chip_architecture_clues": "[行业常规推断] 风扇类多用BLDC电机驱动芯片 + 32位MCU（如STM32/GD32级别）配乐鑫ESP32/ESP-C3或涂鸦Wi-Fi+BLE模组；ChefMaker叠加高精度NTC温度探头与PID控温主控。", "supply_chain_model": "深圳南山强研发与ID中心（技术研发占比近2/3） + 佛山顺德/珠三角小家电智造供应链协同", "pm_prep_focus": "适合1-3年PM切入大厂体系：重点展示英语读写听说、居家用户痛点挖掘、OTA/BLE配网异常处理逻辑以及样机EVT/DVT测试把关经验。"}, {"id": "05", "title": "智能家居选品产品经理", "company": "欧瑞博", "brand_parent": "欧瑞博 ORVIBO", "industry": "智能硬件", "funding": "C轮", "size": "500-999人", "salary_raw": "25-45K", "salary_min_k": 25, "salary_max_k": 45, "salary_months": 12, "location": "深圳·龙岗区·坂田（星河双子塔·东塔7楼）", "experience": "经验不限（JD写3年以上）", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（全屋智能生态海外品类）", "role_type": "生态选品+ODM/OEM供应链PM", "track": "全屋智能与电工照明", "product_lines": "MixPad超级智能面板周边、全屋智能开关/传感/照明/遮阳/门锁海外生态品类", "protocols_tech": "Zigbee、BLE Mesh、Matter、Thread、Wi-Fi、ODM/OEM方案规格书、CE/FCC/UL认证", "tags": "智能家居、IoT、ODM/OEM、Zigbee、BLE Mesh、Matter、Thread、Wi-Fi、CE/FCC/UL", "resp_summary": "对接海外销售与客户梳理市场品类需求；评估ODM/OEM供应商方案协议、兼容性与认证；商务谈判（价格/MOQ/交期/付款）与签约；跟进样品测试至大货交付与产品组合优化。", "req_summary": "本科及以上；3年以上智能家居/IoT/消费电子产品、选品或供应链经验；熟悉Zigbee/BLE Mesh/Matter/Thread/Wi-Fi协议及方案规格书；有供应商谈判及样品到量产经验；熟悉CE/FCC/UL认证；英文读写熟练。", "bonus_summary": "信息不完整时快速判断与强执行力。", "url": "https://www.zhipin.com/job_detail/e0ad8e5b0275229d0n182ti1F1VU.html", "full_jd": "【关于这个岗位】\n欧瑞博海外业务正在快速补齐智能家居生态品类。我们需要一个人从海外客户和销售的真实需求出发，找到合适的产品和供应商，用欧瑞博品牌把产品尽快推向市场。\n【岗位职责】\n和海外销售、客户保持沟通，梳理各市场的品类需求，判断哪些产品值得做、先做哪个\n寻找和评估 ODM / OEM 供应商，对比方案的协议、兼容性、品质和认证情况\n负责商务谈判，包括价格、MOQ、交期和付款条件，推进合同签订\n跟进样品测试、包装设计（欧瑞博品牌或联合品牌）直到大货交付，把控进度和品质\n产品上市后跟踪销售表现，根据市场反馈调整产品组合\n【任职要求】\n本科及以上，3 年以上智能家居、IoT 或消费电子行业的产品、选品或供应链经验\n熟悉 Zigbee、BLE Mesh、Matter、Thread、Wi-Fi 等常见协议，能看懂方案和规格书\n有独立对接供应商、谈判和签约的经验，完整推进过产品从样品到量产\n了解 CE、FCC、UL 等海外认证的流程和周期\n执行力强、判断快，信息不完整时也能做决定并推进\n英文读写熟练", "company_track": "全宅前装智能家居中控生态（中国全屋智能头部）", "channel_model": "国内前装地产/线下专卖店 + 海外生态品类拓展（欧洲/北美/中东等）", "flagship_products": "MixPad 7 / MixPad X / MixPad D1 超级智能面板、HomeAI OS、SOPRO智能照明与全屋安防/遮阳子系统", "design_philosophy": "“墙面空间交互革命 + 去App化”；坚持标准86底盒兼容新装与老房改造，物理按键盲操+触控屏+远场语音+传感器多模态融合。", "protocols_ecosystem": "深耕 Zigbee 3.0 本地自组网 + Matter Bridge 桥接 Apple Home / Google Home / Alexa；BLE Mesh / Thread / Wi-Fi", "chip_architecture_clues": "[公开实证] MixPad D1（FCC ID: 2AWF7-V70X）拆解确认采用 Rockchip RK3326 四核Cortex-A35 主控 + Silicon Labs EFR32MG21 Zigbee 3.0 SoC，低压控制板+高压继电器板分离架构；高端款配京东方BOE屏。", "supply_chain_model": "核心芯片直采国际大厂（Silicon Labs/Qualcomm等）+ 深圳精密模具/SMT老化测试 + 生态链ODM/OEM联合定制", "pm_prep_focus": "如果是选品/生态PM，核心考察对Zigbee/Matter/Thread芯片模组规格书的判读能力、CE/FCC/UL认证周期掌控及ODM商务谈判。"}, {"id": "06", "title": "软件产品经理（智能家居）", "company": "绿联科技", "brand_parent": "绿联科技 UGREEN", "industry": "智能硬件/消费电子", "funding": "已上市", "size": "1000-9999人", "salary_raw": "20-30K·14薪", "salary_min_k": 20, "salary_max_k": 30, "salary_months": 14, "location": "深圳·龙华区·大浪（绿联科技股份有限公司）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（IPC/门铃/传感器+Matter+HomeAgent）", "role_type": "产品线规划+软硬交付PM", "track": "门锁安防与IPC", "product_lines": "智能家居IPC摄像机（SynCare等）、智能门铃、传感器、HomeAgent家庭AI中枢与NAS联动", "protocols_tech": "Matter、IPC/门铃/传感器软硬架构、1-3年技术Roadmap、PRD、跨团队量产交付", "tags": "C端产品、Matter、物联网产品", "resp_summary": "负责IPC/门铃/传感器等智能家居产品规划；独立制定全年及未来三年技术Roadmap并输出PRD；协调项目、结构、硬件、软件、平台及供应商完成量产交付；市场/竞品/商业分析。", "req_summary": "3-5年以上产品经理经验，具备0-1全流程经验；有智能家居（IPC/门铃/传感器等）企划经历优先；强文档、逻辑与跨部门推动力；熟悉智能家居及Matter协议优先。", "bonus_summary": "智能家居产品企划经历；熟悉Matter协议。", "url": "https://www.zhipin.com/job_detail/6cf52296d4fabb030nV83tS5FVVQ.html", "full_jd": "岗位职责：\n1、有丰富的智能家居相关领域(IPC、门铃、传感器等)的产品经理工作经验;\n2、能够独立规划产品线全年及未来三年的产品技术Roadmap，根据全年产品开发计划输出完整的产品定义，PRD文档;\n3、能够协调项目，结构，硬件，软件，平台，供应商等团队，对转化的产品项目实现量产交付;\n4、具备需求分析、数据分析、竞品分析、商业分析、行业分析等能力\n\n任职资格：\n1、3-5年以上产品经理工作经验，具有优秀的产品规划和设计能力，经历过产品从0到1的全部流程者，有智能家居产品企划经历者优先；\n2、具有较强的产品文档写作能力,掌握产品经理常用工具；\n3、具有良好协调沟通、独立解决问题能力，逻辑思维清晰，能够承受压力；\n4、熟悉智能家居及Matter协议者优先。", "company_track": "消费电子大厂跃迁“家庭AI私有云 + 智能家居视觉入口”", "channel_model": "全球全渠道（国内电商+亚马逊海外+线下门店）", "flagship_products": "NAS私有云（DXP/iDX系列）、HomeAgent（HA100/HA100 Pro）家庭AI中枢、SynCare ID500 Pro 4K智能摄像头", "design_philosophy": "反安防低价内卷，将IPC摄像头定位为“家庭数据图书馆的视觉采集端”，主打数据本地隐私存储+端侧大模型语义检索+无感联动。", "protocols_ecosystem": "全面拥抱 Matter（1.5/1.6），支持 Wi-Fi / Zigbee / Thread / PoE 多协议接入，打通UGOS Pro生态", "chip_architecture_clues": "[公开实证] NAS覆盖 Intel N100、AMD Ryzen R2514、Intel Core Ultra 7 255H + Aquantia AQC113万兆网卡 + ITE IT5571VG-128 EC芯片；HomeAgent HA100 Pro搭载后摩智能 M50 存算一体AI芯片（高配可选NVIDIA Jetson Thor）；摄像头采用4K索尼Sensor与VCM马达。", "supply_chain_model": "上市公司强供应链话语权：上游直连Intel/AMD/后摩等算力芯片与航嘉等电源厂，自建百人IPC团队垂直整合软硬与大模型。", "pm_prep_focus": "重点准备3年技术Roadmap规划能力、Matter协议理解、IPC（图像/夜视/事件识别/云存本地化）与中控平台的多团队拉通经验。"}, {"id": "07", "title": "智能家居产品经理", "company": "酷宅科技", "brand_parent": "酷宅科技 CoolKit（易微联 eWeLink / SONOFF）", "industry": "智能硬件", "funding": "B轮", "size": "100-499人", "salary_raw": "12-18K·14薪", "salary_min_k": 12, "salary_max_k": 18, "salary_months": 14, "location": "深圳·龙岗区·坂田（坂田生态科技园A栋5楼）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（易微联IoT云平台+智能家居产品）", "role_type": "IoT平台/生态应用型PM", "track": "全屋智能与电工照明", "product_lines": "易微联eWeLink云平台/App/小程序、eWeLink CUBE、Matter认证方案、SONOFF生态硬件协同", "protocols_tech": "IoT云平台/App/小程序、智能家居场景联动、原型与PRD、PMP/ACP项目管理", "tags": "PMP、智能硬件、物联网产品", "resp_summary": "负责易微联IoT云平台/APP/微信小程序智能产品迭代；完成智能家居市场调研、需求预研、概念与原型设计；推动跨部门研发发布与用户反馈迭代。", "req_summary": "本科及以上（计算机/电子优先）；3-5年经验且有IoT智能家居/完整设计经验优先；原型/PRD/数据分析能力；强项目管理与跨部门组织协调能力。", "bonus_summary": "软考高级项目管理师、PMP、ACP证书；互联网/物联网/人工智能行业经验。", "url": "https://www.zhipin.com/job_detail/212da02fc735fe901HB40t24FVpT.html", "full_jd": "岗位职责：\n1、负责/协助易微联IoT云平台/APP/微信小程序 等相关智能产品的日常迭代更新\n2、完成智能家居产品市场调研、竞品分析、需求预研、产品概念设计和原型设计等\n3、与技术、市场、运营、设计团队协作，推动产品需求落地并跟进项目研发全流程，确保产品按时发布上线\n4、跟进产品用户反馈，持续推动产品优化迭代\n\n任职要求：\n1、本科及以上学历，计算机、电子相关专业优先\n2、有IoT智能家居领域产品经验。有完整智能家居产品设计经验优先。熟悉并持续关注\n3、热爱前沿科技，对IoT、智能生活等有较强兴趣，关注科技带来的用户体验场景变化\n4、善于学习，具备产品原型设计、需求文档撰写、数据分析与评估能力\n5、具备项目管理能力、跨职能/跨部门的组织协调能力，有较好的推动执行力及自我驱动力\n6、考取软考高级项目管理师、PMP、ACP证书优先\n\n加分项\n有以下行业经验：互联网·物联网·人工智能", "company_track": "全球化智能家居Turnkey云/模组方案商", "channel_model": "B2B全球硬件厂商SaaS/模组赋能 + 协同兄弟品牌SONOFF出海", "flagship_products": "易微联eWeLink Cloud/App、eWeLink CUBE本地边缘OS、Matter PAA认证服务、ZBDongle-E/ZBBridge-U方案", "design_philosophy": "“极致开放互联 + 低门槛量产”；用标准模组与SaaS让传统厂快速上云，并以本地CUBE OS解决断网与隐私痛点。", "protocols_ecosystem": "CSA Matter 联盟首批PAA认证机构与CTP授权方（近200款产品过Matter认证），全栈覆盖 Wi-Fi / Zigbee / Thread / BLE", "chip_architecture_clues": "[公开实证] ZBDongle-E与ZBBridge-U采用 Silicon Labs EFR32MG21（Bridge-U搭配瑞芯微 RV1109）；Wi-Fi/Matter节点广泛适配乐鑫 ESP32-C3 / ESP32-C6 及移远等通信模组。", "supply_chain_model": "芯片原厂方案适配 -> 标准化Wi-Fi/Zigbee/Matter模组+PCBA参考设计 -> 赋能数千家传统制造厂快速量产。", "pm_prep_focus": "理解“平台级PM”视角：设备配网成功率、云端SaaS与本地局域网（CUBE）协同、Matter认证流程（PAA/CTP）与PMP项目管理。"}, {"id": "08", "title": "家居照明产品经理", "company": "深圳深川智能有限公司", "brand_parent": "深川智能（核心品牌：阿特兰斯 Artcilux）", "industry": "装修装饰（智能照明智造）", "funding": "天使轮（2004年成立实体背景）", "size": "100-499人", "salary_raw": "15-20K", "salary_min_k": 15, "salary_max_k": 20, "salary_months": 12, "location": "深圳·南山区（研发智造在东莞凤岗京东智谷）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（全屋定制智能照明系统）", "role_type": "垂直品类B2B/前装智能照明PM", "track": "全屋智能与电工照明", "product_lines": "LED橱柜灯、局部智能照明、门触/PIR/手扫传感器灯具、智能驱动电源与控制开关", "protocols_tech": "定制家居照明、LED恒流驱动与调光、传感器控制、产品价格体系与B端赋能", "tags": "B端产品、家居照明、LED橱柜灯", "resp_summary": "深耕定制家居客户（欧派/金牌/博洛尼/万科等）挖掘需求，制定照明产品线规划；制定价格体系；培训并协同销售对接重点客户；规范产品管理全流程。", "req_summary": "本科及以上（产品管理/营销/电子工程/照明优先）；3年以上照明行业PM经验（照明技术转岗可考虑）；跨部门联动研发/供应链/销售；接受大小周及东莞凤岗办公。", "bonus_summary": "定制家居照明、橱柜照明经验；熟悉头部家居企业合作模式。", "url": "https://www.zhipin.com/job_detail/6065d0ed28c405da0n182t66EFRT.html", "full_jd": "关于我们\n深圳深川智能有限公司前身为2004年成立的深川科技，深耕家居智能照明行业20余年，旗下拥有三家国家级高新技术企业、三家专精特新企业，核心品牌阿特兰斯是国内领先的全屋家居智能照明·系统服务商。\n我们坚持以客户为中心、以光为媒介，为全球多国客户提供智能照明解决方案与创新服务，与欧派、金牌、博洛尼、万科地产等多领域头部企业深度绑定，行业头部企业合作覆盖率超75%。依托深圳/东莞/中山三大研发中心、22条自动化生产线、15000㎡+智能制造基地，公司累计斩获专利认证超200项，年产能交付标准超8亿，以硬核研发与智造实力，为产品创新与落地筑牢根基。未来，我们持续推动行业变革融合，诚邀资深产品经理加入，主导家居照明产品线迭代，共筑智能照明新生态！\n公司核心优势\n资质硬核：斩获国家高新技术企业、深圳市高新技术企业、广东省专精特新企业等多项荣誉，行业认可度高，为产品创新提供坚实背书。\n研发智造：3大研发中心+200+项专利，15000㎡智能制造基地+22条自动化产线，年产能超8亿，可高效支撑产品线规划、迭代与规模化交付。\n资源优质：行业头部企业合作覆盖率超75%，全球化业务布局，可深度对接头部客户需求，助力产品精准定位与市场突破。\n平台稳定：2004年成立至今，自购办公厂房，经营根基扎实，完善的晋升体系的，为产品经理提供长期稳定的职业发展平台。\n\n招聘岗位：产品经理（家居智能照明方向）\n岗位职责\n1. 深耕定制家居行业，挖掘市场与客户核心需求，牵头制定家居照明产品线中长期规划与短期迭代计划，明确产品定位与核心竞争力。\n2. 跟踪市场行情、竞品动态及行业趋势，结合公司产能与客户需求，制定合理的产品价格体系，赋能销售团队高效服务客户、抢占市场。\n3. 定期开展销售团队产品培训，拆解产品核心优势与应用场景，协助销售团队对接重点客户，提供产品专业支持，助力客户开发与订单转化。\n4. 参与产品管理全流程的制定与优化，规范产品规划、研发、落地、迭代各环节流程，提升产品管理效率与规范化水平。\n\n任职资格\n1. 本科及以上学历，产品管理、市场营销、电子工程、照明相关专业优先，具备扎实的专业素养。\n2. 拥有3年以上照明行业产品经理工作经验；有照明行业技术类岗位从业经历、意向转型产品经理方向者，也可择优考虑。\n3. 具备优秀的沟通表达能力与跨部门协作能力，能高效联动研发、供应链、销售、市场等团队，推动工作落地。\n4. 认同公司企业文化，目标感强、责任心强，具备较强的执行力与创新意识，能适应大小周工作节奏。\n5. 有定制家居照明、橱柜照明相关产品经验，或熟悉头部家居企业合作模式者，优先录用。\n\n专属福利（行业竞争力+全方位保障，解锁职场幸福感）\n1、优势薪酬：行业内富有竞争力薪资，立足产品合伙人定位，遵循短期、中期、长期分层激励原则，全方位保障核心价值回报。激励体系全覆盖——参与项目进度奖、项目结案奖、利润分红奖层层递进；核心员工可参与公司股权激励，深度绑定个人成长与企业发展，真正实现与企业共享发展成果，付出与回报精准匹配、成正比。\n2、丰厚保障：入职即购六险一金（深圳/东莞两地可选），无后顾之忧；额外享有通讯补贴、差旅补贴、带薪年假；免费提供公寓宿舍、园区专属免费班车，通勤住宿零压力。\n3、缤纷团建：公司设有羽毛球队、登山队等兴趣社团，定期组织户外活动；每季度员工生日会（优渥礼品+趣味游戏）、年中全体员工出游、年终大型晚会（饕餮大餐+丰厚大奖），兼顾工作与生活，提升团队归属感。\n\n工作时间：08:30-12:00 13:00-17:30（大小周），合理规划工作与休息，兼顾效率与生活。\n办公地址：广东省东莞市凤岗镇长石路京东智谷15栋A单元113楼1304（阿特兰斯），自购厂房办公，经营稳定，职业发展有坚实保障。", "company_track": "B2B前装全屋定制智能照明系统隐形冠军", "channel_model": "深度绑定头部定制家居与地产商（欧派/金牌/博洛尼/万科等覆盖率>75%）+ 全球B端导出", "flagship_products": "超薄嵌入式LED橱柜灯/层板灯、UVC杀菌抽屉灯、智能无线开关与低频闪驱动电源系统", "design_philosophy": "“见光不见灯 + 隐蔽超薄美学 + 人因无感触发”；通过极简安装结构与精准传感，融入衣柜/橱柜木作空间。", "protocols_ecosystem": "手扫/红外PIR/门触感应 + Zigbee / 蓝牙Mesh / Wi-Fi 无线联动全屋智能", "chip_architecture_clues": "[行业常规推断] 高频PWM无频闪恒流LED驱动芯片 + 超薄开关电源 + 低功耗传感MCU与蓝牙Mesh/Zigbee控制模组（具体型号未公开）。", "supply_chain_model": "深圳/东莞/中山三大研发中心 + 东莞凤岗15000㎡自有智造基地与22条自动化产线（年产能超8亿），高度垂直自研自产。", "pm_prep_focus": "偏B2B硬件工程与客户需求转化：需理解定制家居工程交付标准、产品梯队与价格体系制定、以及如何用样品和卖点赋能大客户销售。"}, {"id": "09", "title": "IOT软件产品经理(宠物AI+智能硬件头部)", "company": "乐木骆", "brand_parent": "乐木骆 Libro（出海品牌 Petlibro）", "industry": "智能硬件/消费电子", "funding": "B轮", "size": "100-499人", "salary_raw": "25-35K·14薪", "salary_min_k": 25, "salary_max_k": 35, "salary_months": 14, "location": "深圳·龙岗区（星河WORLD双子塔·西塔501）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（居家宠物AIoT硬件软件与策略）", "role_type": "IoT软件/固件/AI策略PM", "track": "宠物与健康穿戴/个护", "product_lines": "Petlibro智能喂食器（摄像头/RFID）、智能饮水机、宠物健康AI行为监测与App生态", "protocols_tech": "固件、App、IoT策略、AI功能、UIUX、Wi-Fi/BLE设备配网与云端联动", "tags": "C端产品、物联网产品、IOT", "resp_summary": "负责宠物智能硬件产品软件全生命周期管理，决策固件、App、IoT策略、AI功能与UIUX；洞察用户使用习惯输出PRD；推动里程碑交付与上市后数据迭代。", "req_summary": "5年以上智能家居产品软件定义与管理经验，有完整IoT从0到1经验；熟悉移动端设计与开发流程；极强用户洞察与逻辑拆解能力。", "bonus_summary": "英语口语和书面沟通能力良好。", "url": "https://www.zhipin.com/job_detail/ca034251949469c50n1829i_FVZV.html", "full_jd": "【岗位职责】\n1.负责宠物智能硬件产品软件全生命周期管理，决策产品固件、App、IOT策略、AI功能以及UIUX制定。\n2.规划定义:深入研究用户需求、竞品并分析,探索和验证产品方向,提炼用户场景,输出软件功能清单和PRD文档。\n3.实时落地:与各领域团队紧密合作,基于产品里程碑目标有序迭代,确保产品高质量如期交付。\n4.上市完善:基于上以后的产品表现进行监控和分析,不断打磨产品细节,持续迭代完产,改善用户体验,提升用户满意度。\n【任职条件】\n1.有5年以上智能家居产品软件产品定义、软件产品管理相关工作经历,有完整的IoT产品从0到1的经验，熟悉移动端产品设计和开发流程，了解软件技术和发展趋势\n2.具备优秀的用户分析、竞品分析、市场行业分析、数据分析及解读能力,进而洞察产品和市场机会;\n3.善于挖掘需求本质,洞察用户的真正诉求,静心挖掘用户使用习惯和真实场景;\n4.对最终上市结果负责，重视用户体验,有较强的逻辑思维和技术理解力,善于对问题进行拆解,归纳,总结;\n5.英语口语和书面沟通能力良好加分。", "company_track": "全球出海宠物AIoT智能硬件头部品牌", "channel_model": "北美Amazon BSR霸榜 + Chewy/BestBuy/Target线下渠道", "flagship_products": "Granary带摄像头/RFID智能喂食器、静音智能宠物饮水机、Polar湿粮喂食器与宠物健康App", "design_philosophy": "“安全可靠性第一（防卡粮/防咬线/断水保护）+ 宠物行为数据化 + 优雅家居审美”；围绕人宠交互与出差焦虑打磨细节。", "protocols_ecosystem": "Wi-Fi + BLE配网、云端视频流与事件推送、App订阅增值服务（云存/健康报告）", "chip_architecture_clues": "[公开实证] Granary摄像头款（FCC ID: 2A3DE-PLAF203）采用安凯微 Anyka AK3918EN080 视频SoC；开源社区拆解显示普通款常见双MCU架构（涂鸦WBR3/RTL8720CF或乐鑫ESP32-C3 + 普冉PY32等应用MCU控电机，断网本地兜底）。", "supply_chain_model": "泽宝系出海运营基因 + 深圳研发定义 + 珠三角食品级注塑/精密电机/SMT供应链整合。", "pm_prep_focus": "该岗重点在“IoT软件与AI策略”：需准备固件OTA可靠性（断网本地定时喂食兜底）、视频流低功耗唤醒、APP配网转化率及宠物AI行为识别设计。"}, {"id": "10", "title": "产品经理（智能家居）_周末双休_五险一金", "company": "深圳智觅智能", "brand_parent": "智觅智能（关联思乐智 SENSOLOGY / 松胜等）", "industry": "家具/家居", "funding": "未融资", "size": "20-99人", "salary_raw": "18-25K", "salary_min_k": 18, "salary_max_k": 25, "salary_months": 12, "location": "深圳·南山区·科技园（科兴科学园C3号楼）", "experience": "1-3年（JD写两年以上）", "exp_bucket": "1-3年", "education": "本科", "smart_home_relevance": "强相关（智能家居与智能家具家电）", "role_type": "供应链协同型全案PM", "track": "智能家电与大件家居", "product_lines": "智能家居环境检测（甲醛/TVOC/PM2.5）、智能按摩椅/健康家具、网关与传感器", "protocols_tech": "PRD编写、UI/包材/说明书定义、供应商寻源与研发量产推进", "tags": "C端产品、智能硬件、智能家具家电、电商产品、硬件产品、工业设计、理工科", "resp_summary": "市场调研支持决策；根据规划编写PRD；编撰说明书/包材并指导平面UI与包材设计；寻找合适供应商并推进PRD研发与量产；编写培训资料与内部答疑。", "req_summary": "本科及以上（商科或工业设计优先）；2年以上产品经验且参与过至少3款仍在售的量产产品；有一定供应链与商务资源；擅长PPT与文字表达。", "bonus_summary": "曾担任近似智能家具家电研发量产推进职责。", "url": "https://www.zhipin.com/job_detail/a91024bebc9301f80nJ70tq0EVJQ.html", "full_jd": "【工作时间】：\n周一至周五，9:00-18:30，午休2小时，周末双休\n【岗位职责】：\n1.进行市场调研，为上级提供决策数据；\n2.根据产品总监的规划，将相应的产品描述形成文件，编写PRD；\n3.编撰产品说明书、使用指南、包材的内容；\n4.指导平面设计师进行UI、包材设计；\n5.寻找合适的供应商，推进PRD的研发和量产；为整个项目的成败负责；\n6.持续跟进跟踪行业发展方向（市场侧和供应侧），为产品升级迭代提供思路和选项；\n7.编写产品介绍手册和培训资料，进行内部培训和答疑。\n【任职要求】：\n1.本科及以上学历，商科专业，或工业设计专业优先；\n2.两年以上产品类工作经验；参与过至少3款量产产品的开发，并且相关产品依然在售；\n3.热爱电子产品、智能产品，热爱新鲜事物；\n4.有一定的供应链的资源、商务资源；\n5.做事细心、认真，学习能力强；\n6.擅长制作PPT及文档，文字功底较好，表达能力优秀；\n7.曾经的工作内容与我方要求的工作内容近似。", "company_track": "居家环境检测与大健康智能家具家电", "channel_model": "内外贸双驱（国内电商 + 跨境独立站与亚马逊）", "flagship_products": "甲醛/TVOC/PM2.5环境检测仪、超声波家居清洁设备、家用智能按摩椅与健康家居小电", "design_philosophy": "多品牌切分垂直细分痛点（空气健康、超声波清洁、家庭放松），通过快速供应链选型与包装设计实现高性价比交付。", "protocols_ecosystem": "多为单机智能传感器或Wi-Fi/蓝牙基础联动，偏重线下与电商直接销售体验。", "chip_architecture_clues": "[行业常规推断] 电化学/激光粉尘/半导体气体传感器 + 通用8/32位MCU + LCD彩屏驱动 + 可选Wi-Fi/BLE模组（具体型号未公开）。", "supply_chain_model": "上海研发生产基地 + 深圳团队依托大湾区电子模组与跨境供应链完成外协研发、包材UI设计与量产把控。", "pm_prep_focus": "小团队“全栈推进型PM”：需突出至少3款完整量产上市在售作品集、供应商筛选评估经验，以及说明书/包材/卖点落地执行力。"}, {"id": "11", "title": "智能硬件产品经理（AI 创新方向）", "company": "长曜创新", "brand_parent": "长曜创新 AIRSEEKERS", "industry": "人工智能（家庭/庭院机器人）", "funding": "A轮", "size": "100-499人", "salary_raw": "20-35K", "salary_min_k": 20, "salary_max_k": 35, "salary_months": 12, "location": "深圳·南山区（深圳软件园T2-B座3楼3C）", "experience": "3-5年（JD写2~5年）", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "拓展相关（庭院智能生态/家庭AI机器人）", "role_type": "0-1原创AI硬件/机器人PM", "track": "扫地机与家庭机器人", "product_lines": "AIRSEEKERS TRON系列无边界纯视觉智能割草机器人、庭院AI全生态硬件", "protocols_tech": "大模型、AI Agent、软硬一体交互、ID/结构/硬件/嵌入式/算法协同、海外众筹与极客市场", "tags": "Kickstarter 众筹、B端产品、0到1创新硬件、软硬件方案的产品经理、会动、会说话的硬件、AI产品经理PM", "resp_summary": "负责创新AI智能硬件0-1定义与规划；结合大模型与AI Agent探索软硬一体交互；协同ID/结构/硬件/嵌入式/算法从原型打样到量产；追踪全球创新消费电子与海外极客动态。", "req_summary": "本科及以上（ID/交互/理工科优先）；2-5年智能硬件/创新消费电子/机器人经验；深度体验AI应用与Agent；有非公模选品的差异化0-1硬件落地项目经验。", "bonus_summary": "会动、会说话的创新硬件或Kickstarter海外众筹爆款思维。", "url": "https://www.zhipin.com/job_detail/a21ca94da233723f0n143N2_E1FY.html", "full_jd": "一、岗位职责：\n1、 负责公司创新型 AI 智能硬件产品的市场调研、用户洞察与从 0 到 1 产品定义，输出完整的产品规划方案。\n2、结合大模型与 AI Agent 技术趋势，探索软硬一体的新型交互体验与差异化产品形态，打造具备核心竞争力的创新产品。\n3、协同工业设计（ID）、结构、硬件、嵌入式及算法团队，推进产品从概念原型、打样验证到量产交付的全流程落地。\n4、持续追踪全球创新消费电子、前沿 AI 硬件及海外极客市场动态，挖掘高价值的产品创新机会点并推动迭代。\n二、任职要求：\n1、本科及以上学历，2～5 年智能硬件、创新消费电子、智能机器人或新锐数码产品经验；工业设计、交互设计或相关理工科背景优先。\n2、对前沿 AI 应用、AI Agent 及国内外新兴 AI 硬件有浓厚兴趣与深度体验，具备良好的软硬一体产品思维。\n3、具备突出的创新意识与产品审美，主导或核心参与过从 0 到 1 差异化硬件项目的企划落地（非单纯公模选品或传统改款方向）。\n4、熟悉智能硬件基本研发与量产链路，逻辑清晰，跨团队推进能力与自驱力强。", "company_track": "庭院全生态纯视觉AI机器人出海", "channel_model": "Kickstarter众筹首发（首月破220万美元）+ 欧美高客单价DTC与渠道", "flagship_products": "AIRSEEKERS TRON / Tron Max / Tron Ultra 无边界智能割草机器人", "design_philosophy": "“去RTK基站与去埋线，追求消费级即拆即用”；用纯视觉解决树荫/白墙遮挡痛点，以高颜值工业设计与极客众筹切入海外高端市场。", "protocols_ecosystem": "多摄视觉SLAM + ToF融合、4G/Wi-Fi/BLE App交互与庭院地图管理、OTA持续算法升级", "chip_architecture_clues": "[公开技术路线+行业推断] 公开报道其采用360°环视三目视觉AI导航+多摄像头与ToF融合，[行业常规推断]依赖高性能多核ARM+高TOPS NPU边缘AI SoC支撑实时视觉SLAM及防水无刷轮毂驱动。", "supply_chain_model": "深圳南山AI算法与机器人本体研发 + 大湾区精密防水结构、锂电包、无刷驱动与机器人整机代工/组装。", "pm_prep_focus": "突出“非公模0-1原创定义”能力：如何把大模型/AI Agent变成“会动、会说话、能自主决策”的实体交互，懂众筹视频与极客痛点定义。"}, {"id": "12", "title": "高级硬件产品经理（AI 智能硬件）", "company": "腾展科技", "brand_parent": "杭州腾展科技（新三板挂牌背景 / Dingtone / AI Phone）", "industry": "人工智能", "funding": "已上市（新三板挂牌背景）", "size": "100-499人", "salary_raw": "20-40K", "salary_min_k": 20, "salary_max_k": 40, "salary_months": 12, "location": "深圳·宝安区·西乡（中粮新安产业园-A园2楼）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（端侧AI通讯/办公硬件定义标杆）", "role_type": "端侧AI硬件整机定义与CMF专家PM", "track": "端侧AI与工具穿戴", "product_lines": "端侧AI通讯与会议智能硬件产品（面向CES与全球市场）", "protocols_tech": "端侧AI、物理交互、ID/CMF/人机工程、软硬件协同、技术-成本-工艺权衡", "tags": "AI智能硬件、CMF、端侧AI", "resp_summary": "深度体验与拆解全球优秀硬件寻找创新方向；主导0-1产品定义（定位/形态/物理交互/规格）；主导ID/CMF/人机工程评审与体验标准；统筹电子/结构/ID/软件/AI/质量落地。", "req_summary": "长期主动研究拆解优秀硬件，极高审美与品味；独立完成硬件定义与物理交互设计；完整主导0-1量产上市案例；能在技术/成本/工艺/体验间做决策。", "bonus_summary": "ID/结构/电子工程/HCI背景；对端侧AI深入思考；高品质消费电子成功经验。", "url": "https://www.zhipin.com/job_detail/c1b32e656b2540920n1_09W5FFJY.html", "full_jd": "高级硬件产品经理（AI 智能硬件）\n岗位定位\n负责创新型 AI 智能硬件的产品洞察、产品定义、产品设计及整机用户体验，结合团队在硬件、软件及 AI 领域的技术能力，\n持续探索和打造具有创新价值、卓越体验和高品质的硬件产品。\n岗位职责\n1、持续研究全球优秀硬件产品，通过深度体验、产品拆解、用户研究及技术趋势洞察，发现新的产品机会和创新方向。\n2、主导完成硬件产品从 0 到 1 的产品定义与设计，包括产品定位、产品形态、核心功能、物理交互、软硬件协同体验及产品规格。\n3、主导产品外观、工业设计、CMF、人机工程及整机体验的产品需求定义和方案评审，建立高品质的产品体验标准。\n4、与电子、结构、工业设计、软件、AI及质量团队紧密协作，推动产品设计落地，对最终产品体验和品质负责。\n5、持续探索 AI 与硬件结合的新产品形态，参与新产品品类及产品路线规划。\n任职要求\n1、热爱硬件产品，具备出色的硬件产品洞察力、审美、产品品味及细节感知能力，有长期主动研究、体验和拆解优秀硬件产品的习惯。\n2、具备优秀的用户洞察、产品创新及产品设计能力，能够独立完成硬件产品定义、物理交互设计及软硬件一体化体验设计。\n3、具备完整的智能硬件产品从定义、设计到量产上市的实践经验，有独立主导的优秀产品案例。\n4、对产品品质和用户体验有极高的追求，具备独立判断力，能够在技术、成本、工艺与用户体验之间做出合理的产品决策。\n加分项\n1、具备工业设计、结构设计、电子工程或人机交互相关背景。\n2、对 AI 技术、端侧 AI 及新型智能硬件有深入理解和独立思考。\n3、有高品质消费电子、专业智能硬件或创新硬件产品的成功经验。", "company_track": "海外亿级用户通讯软件商转型端侧AI智能硬件", "channel_model": "全球化软件流量底座 + CES参展面向海外C端/办公消费电子市场", "flagship_products": "AI Phone实时翻译软件生态 + 新一代端侧AI通讯与会议智能硬件", "design_philosophy": "“软件AI能力实体化 + 极致的ID/CMF与物理交互品味”；强调通过高频拆解全球标杆硬件，用直观物理按键/交互降低AI调用门槛。", "protocols_ecosystem": "端侧AI语音/翻译降噪 + BLE/Wi-Fi与手机App/云端AI通讯生态协同", "chip_architecture_clues": "[行业常规推断] 低功耗AI语音DSP/SoC（如恒玄BES/高通QCC或瑞芯微端侧音频/AI主控）+ 多麦阵列降噪 + BLE/Wi-Fi高速传输（具体型号未公开）。", "supply_chain_model": "硅谷连续创业团队背景 + 杭州软件/AI底座 + 深圳宝安硬件定义、ID/CMF与珠三角消费电子OEM/EMS供应链。", "pm_prep_focus": "高阶整机PM考核核心：准备至少2-3个深度硬件拆解分析（结构堆叠、CMF工艺、物理按键手感和体验取舍），展示极高审美与技术/成本权衡力。"}, {"id": "13", "title": "智能家居产品经理", "company": "Anker", "brand_parent": "安克创新（Anker / eufy）", "industry": "智能硬件/消费电子", "funding": "已上市", "size": "1000-9999人", "salary_raw": "35-65K·16薪", "salary_min_k": 35, "salary_max_k": 65, "salary_months": 16, "location": "深圳·宝安区·西乡（雪花科创城润智研发中心1栋）", "experience": "5-10年（JD写6年以上）", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（欧美强电智能开关面板与后装微模块）", "role_type": "强电面板系统架构与安规高阶PM", "track": "全屋智能与电工照明", "product_lines": "eufy智能家居面板开关、欧式/北美电工规格换芯面板、开关后装微模块与双控改造", "protocols_tech": "86盒/底盒、零火/单火、欧式Gira/Jung、北美电工、UL/CE/CCC/EMC安规、ODM管理", "tags": "C端产品、智能开关面板、安规认证、ODM", "resp_summary": "定义“20年不变强电基座+可更换外观面板”架构及接口标准；制定欧式/北美/可换芯与微模块改造策略；规划UL/CE/CCC安规与成本结构；定义安装商交付包。", "req_summary": "6年以上开关/面板/墙面控制类产品经验并主导过完整产品线；熟悉欧式/北美电工规格与零火/单火安装；具备UL/CE/EMC强电安规实操与海外面板审美。", "bonus_summary": "卫浴/照明/电气建材跨界背景；“保留原面板只换内部”改造产品经验；ODM代工体系管理经验。", "url": "https://www.zhipin.com/job_detail/1e006745d6e11bb90nxy3tq8EFJS.html", "full_jd": "【岗位职责】\n1.负责智能面板开关产品线的定义与路标,对产品竞争力与商业结果负责。\n2.定义\"20年不变强电基座+可更换外观面板\"的产品架构,明确基座与面板的接口标准。\n3.定义面板体系策略:欧式(Gira/Jung框架适配)、北美(电工规格)、可换芯方案的产品组合。\n4.定义改造类产品(开关背后微模块、双控改造)的产品形态与安装体验。\n5.负责安规认证路径规划(UL、CE、CCC等)与成本结构设计。\n6.与整体方案团队共同定义安装商交付包与安装指引。\n【任职要求】\n1.6年以上开关/面板/墙面控制类产品经验,主导过完整产品线。\n2.熟悉欧式或北美电工规格与安装方式(86盒、底盒空间、零火/单火)。\n3.有强电产品的安规认证实操经验(UL、CE、EMC)。\n4.有海外市场产品经验,理解不同区域的面板审美与规格差异。\n5.对产品外观与结构有判断力,能与设计师共同定义面板风格体系。\n【加分项】\n建材电气化跨界背景(卫浴、照明、电气品牌做智能化)。\n做过\"保留原面板只换内部\"的改造类产品。\n有面板代工体系(ODM)管理经验。\n加分项\n有以下行业经验：智能硬件/消费电子", "company_track": "全球消费电子巨头切入“全屋前装/后装强电智能面板+安防生态”", "channel_model": "欧美亚马逊/独立站 + 全球主流商超 + 欧洲/北美专业电工安装商渠道", "flagship_products": "eufy智能安防摄像头/门锁（E30 Matter锁）、MindBase本地AI中枢、新一代强电智能开关面板与微模块", "design_philosophy": "“20年不变强电基座 + 可更换外观面板”模块化架构；兼顾欧洲Gira/Jung框架与北美电工规范，支持“只换内部微模块保留原面板”降低改造门槛。", "protocols_ecosystem": "Matter-over-Thread / Matter-over-Wi-Fi 全面互通 Apple Home / Alexa / Google Home / SmartThings", "chip_architecture_clues": "[公开实证] eufy Matter智能锁E30采用 Nordic nRF52840 SoC（支持Matter-over-Thread与Arm TrustZone硬件加密）；MindBase采用本地AI处理芯片；强电面板涉及继电器/过零检测与UL/CE安规隔离架构。", "supply_chain_model": "中国智造供应链 + 专业电工面板ODM体系管理 + 高标准全球安规认证（UL/CE/CCC/EMC）。", "pm_prep_focus": "顶薪级硬核岗位（35-65K·16薪）：重点准备强电安规（UL/CE爬电距离/温升/EMC）、86盒/欧美底盒差异、单火线取电痛点及基座/面板解耦架构设计。"}, {"id": "14", "title": "智能硬件产品经理 (MJ004320)", "company": "涂鸦智能", "brand_parent": "涂鸦智能 Tuya Smart", "industry": "互联网（AIoT平台）", "funding": "已上市", "size": "1000-9999人", "salary_raw": "18-30K", "salary_min_k": 18, "salary_max_k": 30, "salary_months": 12, "location": "深圳·南山区·前海（前海嘉里中心T2栋）", "experience": "3-5年（JD写5年以上）", "exp_bucket": "3-5年", "education": "学历不限（JD写本科）", "smart_home_relevance": "强相关（全球AIoT平台IPC与智能音箱产品线）", "role_type": "平台级软硬一体解决方案PM", "track": "全屋智能与电工照明", "product_lines": "涂鸦IPC智能摄像机方案、智能音箱与全球生态软硬一体解决方案", "protocols_tech": "IPC音视频方案、智能音箱交互、软硬一体方案、全球化B2B2C赋能", "tags": "IPC、智能音箱、AIoT平台、软硬一体", "resp_summary": "负责IPC、音箱等智能硬件产品规划并对市场表现负责；定义有竞争力的软硬一体方案；拆解实施路径推动研发与生产交付；赋能业务部门输出市场资料。", "req_summary": "本科及以上，5年以上智能硬件沉淀及成功商业化落地背书；全球化背景和语言能力优先；强业务对话、技术配合与结果推动力。", "bonus_summary": "全球化背景与外语能力；高用户体验追求。", "url": "https://www.zhipin.com/job_detail/9c7bc2461000da410nx839u_EFVW.html", "full_jd": "岗位职责：\n1、负责IPC、音箱等智能硬件产品规划，能够和业务一起为产品线的市场表现负责；\n2、了解、收集、分析、判断产品市场需求，定义软硬一体的产品需求，输出有市场竞争力的软硬一体产品解决方案；\n3、将产品规划/设计拆解为具体实施路径，与上下游各方协同，高质量落地产品；\n4、为产品全生命周期负责，从定义、设计、研发、生产直至客户交付；\n5、对业务部门进行产品赋能和培训，将产品语言转化成市场语言，输出产品市场资料，对产品的业务结果负责；\n6、为产品体验负责，不断优化客户和用户的体验。\n\n岗位要求：\n1、本科及以上学历，在智能硬件领域有5年以上沉淀；有全球化背景和语言能力者优先；\n2、有成功的硬件产品落地经验，有良好的市场表现作为背书；\n3、懂业务、善于和客户、业务部门对话，跑动性强，能积极主动获取需求且做判断；\n4、懂技术，能与技术人员很好配合，高效协同研发力量完成产品落地和生产交付；\n5、有良好的综合素质，追求卓越的特质，较强的结果意识和推动能力；\n6、对用户体验有较高追求，良好的创新意识。", "company_track": "全球领先AIoT云平台与免开发/低代码智能硬件赋能底座", "channel_model": "B2B2C赋能全球品牌/ODM厂商 + OEM App与全球主流音箱生态一键接入", "flagship_products": "Tuya IPC参考方案（P2P 3.0 / WebRTC）、智能音箱、BK/RTL/T31标准化模组与PCBA公版", "design_philosophy": "“去碎片化 + 低代码极速量产”；将音视频P2P传输、多语言App与Echo Show/Nest Hub双向对讲封装为标准化软硬方案。", "protocols_ecosystem": "Wi-Fi / BLE / Zigbee / Thread / Matter 全协议矩阵，深度对接 Alexa / Google Home / Siri", "chip_architecture_clues": "[公开实证] 生态模组与IPC公版大量采用 博通集成 Beken BK7231（低功耗高性价比Wi-Fi/BLE）、君正 Ingenic T31（主流H.265 IPC主控）以及富瀚微、瑞昱等原厂方案。", "supply_chain_model": "上游芯片原厂BSP封装 -> 中游安防/电工ODM（如金鼎威视等）PCBA公版 -> 下游品牌一键贴牌出海。", "pm_prep_focus": "平台型PM需懂B端客户“拿来即用”的痛点：如何平衡公版方案通用性与客户差异化需求，理解IPC首屏秒开/P2P穿透率与业务赋能。"}, {"id": "15", "title": "硬件产品经理（智能安防）", "company": "WYZE", "brand_parent": "WYZE（深圳物语在意科技有限公司）", "industry": "智能硬件", "funding": "B轮", "size": "100-499人", "salary_raw": "25-50K", "salary_min_k": 25, "salary_max_k": 50, "salary_months": 12, "location": "深圳·南山区·科技园（华强金融大厦33层）", "experience": "3-5年（JD写5年以上）", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（北美智能家居安防IPC核心定义）", "role_type": "器件选型+ODM量产型硬核PM", "track": "门锁安防与IPC", "product_lines": "Wyze Cam v3/v4、Floodlight、北美高性价比智能安防硬件矩阵", "protocols_tech": "SoC选型、通信模组、CMOS传感器、ODM管理、MRD/PRD、试产验证与成本谈判", "tags": "安防监控、C端产品、智能硬件、智能家居、AI产品、物联网产品", "resp_summary": "制定安防产品线Roadmap与MRD/PRD；定义系统架构兼顾性能/成本/可制造性；深度参与SoC/模组/传感器选型与成本谈判；把控ODM样机到量产与版本退市。", "req_summary": "本科及以上理工背景优先；5年以上消费级硬件0-1周期经验（IPC/安防优先）；强ODM管理经验；深入理解SoC/模组/传感器方案；具备英语读写沟通能力。", "bonus_summary": "熟悉安防行业上游资源与技术趋势。", "url": "https://www.zhipin.com/job_detail/f9deb423b9c6cd3b0nx_2dW4EVdW.html", "full_jd": "岗位职责：\n1. 产品策略与规划落地\n根据市场调研、用户洞察及公司战略，制定产品线发展策略，明确产品定位与目标用户，输出产品路线图、MRD、PRD；与销售、研发、营销等协同推动产品组合优化，定义产品核心功能与差异化卖点，持续优化产品生命周期。\n2. 产品定义与技术实现协同\n精准定义智能安防类产品的功能、参数及系统架构，兼顾性能、成本与可制造性；关注用户体验细节，对产品设计、用户交互、软硬结合体验等环节进行深入打磨；结合技术发展趋势和前沿供应链资源，推动产品的差异化与技术领先。\n3. 项目执行与关键节点管理\n主导产品从0到1开发过程，与研发、结构、测试、供应链、合规等团队紧密合作，保障产品开发按计划推进；深度参与关键器件（如主控芯片、通信模组、传感器等）选型与成本谈判，对供应商进行筛选、整合和技术对接；严格把控样机试产、验证、量产全过程的交付质量。\n4. 市场运营与交付支持\n协助市场与销售完成产品上市推广，制定价格策略、运营节奏；为销售、市场、售后团队提供培训、技术说明与资料支持，持续推动产品竞争力提升。\n5. 产品持续优化与升级管理\n主动跟踪产品使用反馈、行业趋势、供应链变化，推动产品升级、版本迭代与替换；管理产品全生命周期，包括版本规划、停产计划、替代方案制定等。\n岗位要求：\n1. 本科及以上学历，理工类专业背景（电子、通信、自动化、计算机等）优先；\n2. 5年以上智能硬件产品经理经验，主导过从0到1的完整消费级硬件产品开发周期，熟悉IPC、安防类产品优先；\n3. 有ODM管理经验，具备出色的跨团队协作能力，能协调软硬件研发、供应链、设计、质量、市场等多方资源，确保产品交付；\n4. 具备良好的技术理解力，能够深入理解SoC、模组、传感器等硬件核心方案；\n5. 熟悉硬件产品开发流程与项目管理机制，善于文档撰写与规范管理；\n6. 强烈的用户导向、产品思维与创新意识，能够独立端驱动产品决策与落地；\n7. 熟悉安防行业上游资源与技术趋势者优先；\n8. 英语具备读写沟通能力，可用于工作语言优先。\n加分项：\n有以下行业经验：互联网·物联网·智能硬件/消费电子", "company_track": "北美极致性价比智能家居安防“价格屠夫”", "channel_model": "美国官网DTC + Amazon + Home Depot等北美商超 + Cam Plus云存储订阅", "flagship_products": "Wyze Cam v3 / v4、Cam Pan、Floodlight V2 泛光灯摄像头与全屋传感套件", "design_philosophy": "“20-30美元级极致BOM成本 + 旗舰夜视体验 + 云存订阅变现”；通过高密度供应链整合把硬件做成用户获取入口。", "protocols_ecosystem": "Wi-Fi + BLE快连配网 + 自研云平台与Cam Plus AI事件订阅", "chip_architecture_clues": "[公开拆解实证] Cam v2用君正T20 -> Cam v3用 君正 Ingenic T31 -> Cam v4/Floodlight V2升级 君正 T41NQ（1.2T NPU）+ 高拓讯达 Altobeam ATBM6062（Wi-Fi+BLE）+ 多供CMOS传感器（思特威SC401AI / 格科微GC4653 / OV OS04D10）+ Secure Boot安全启动锁。", "supply_chain_model": "西雅图品牌与软件生态 + 深圳南山研发定义中心 + 珠三角安防ODM深度协同与多源芯片/CMOS替代防断供。", "pm_prep_focus": "极具含金量（25-50K）：考察SoC/CMOS/Wi-Fi模组选型与降本谈判、ODM强管控能力、Sensor多供兼容验证及高并发量产质量体系。"}, {"id": "16", "title": "海外产品经理（智能门锁）", "company": "亿联", "brand_parent": "深圳亿联无限科技（Comnect）", "industry": "通信/网络设备", "funding": "未融资", "size": "500-999人", "salary_raw": "15-22K", "salary_min_k": 15, "salary_max_k": 22, "salary_months": 12, "location": "深圳·南山区·科技园", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（海外智能锁/IPC/IoT新品类拓展）", "role_type": "海外B2B2C英语产品定义PM", "track": "门锁安防与IPC", "product_lines": "智能门锁、IP Camera、IoT海外拓展线（依托通信终端与运营商渠道）", "protocols_tech": "智能锁、IP Camera、IoT、Figma/draw.io、SWOT/五力商业分析、精通英语", "tags": "智能锁、IP Camera、IoT、英语听说读写", "resp_summary": "负责海外客户技术交流、产品推广与需求跟进；编写产品定义PRD；输出市场定位、卖点分析与销售推广方案。", "req_summary": "精通英语听说与书写；掌握Figma、draw.io、PPT表达；懂定位与商业分析方法；有智能锁、IP Camera、IoT及项目管理/开发经验优先。", "bonus_summary": "智能锁、IP Camera、IoT产品及研发项目管理经验。", "url": "https://www.zhipin.com/job_detail/3ba861e81e26e9d603Z709--ElBS.html", "full_jd": "---有智能锁、IP Camera、IoT产品经验者优先\n岗位职责：\n1、负责客户技术交流、产品推广、需求跟进。\n2、负责产品定义PRD编写。\n3、负责市场的分析与产品定位、卖点分析。\n4、与市场部接口，输出销售推广方案。\n任职要求：\n1、精通英语听说与书写。\n2、热爱生活，了解市场需求与用户诉求，重视用户体验。\n3、学习能力强，掌握figma、draw.io、ppt等工具表达需求。\n4、有良好的沟通能力，了解产品定位与竞品分析、SWOT、波特五力、蓝海战略等基本商业思路。\n5、有项目管理经验者优先。\n6、有产品开发经验者优先。\n7、有智能锁、IP Camera、IoT产品经验者优先。", "company_track": "海外运营商宽带/路由终端巨头拓展智能门锁与IPC新品类", "channel_model": "B2B面向“一带一路”/金砖等60+国家电信运营商与系统集成商", "flagship_products": "ONT光猫、Wi-Fi 6/7路由器、5G CPE（主业）+ 延伸拓展智能门锁/IP Camera/IoT方案", "design_philosophy": "依托全屋Wi-Fi组网（EasyMesh）底座向家庭安防（门锁/IPC）自然延伸，强调海外客户技术对接与商业化落地。", "protocols_ecosystem": "Wi-Fi 6/7、EasyMesh、5G、IoT终端接入", "chip_architecture_clues": "[公开IPO问询+行业推断] 主业路由器/光猫采购通信主芯片、Wi-Fi芯片与PON/BOSA光器件（存在“客户与供应商重叠”保供机制）；门锁/IPC新品线[行业常规推断]采用标准Wi-Fi+BLE/视频SoC方案。", "supply_chain_model": "深圳研发总部 + 江西萍乡数万平米自有制造基地（百万级年产能SMT与整机组装）。", "pm_prep_focus": "重在“精通英语听说写 + B2B技术交流 + 商业分析（SWOT/五力）+ 智能锁/IPC PRD快速梳理”，适合外语突出的硬件PM。"}, {"id": "17", "title": "产品经理（扫地机）", "company": "乐动机器人", "brand_parent": "乐动机器人 LDROBOT", "industry": "人工智能（机器人感知与整机）", "funding": "已上市", "size": "1000-9999人", "salary_raw": "20-30K·14薪", "salary_min_k": 20, "salary_max_k": 30, "salary_months": 14, "location": "深圳·南山区·西丽（乐动机器人16楼）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（家用扫地机器人整机与传感器方案）", "role_type": "整机规格与传感器/SLAM型PM", "track": "扫地机与家庭机器人", "product_lines": "扫地机器人整机与新品类硬件、DTOF激光雷达/四目视觉/SLAM模组生态", "protocols_tech": "激光雷达SLAM建图、运动规划、整机BOM成本分布、导航/避障/RGB AI传感器选型", "tags": "B端产品、C端产品、扫地机器人、智能硬件、整机产品经理、机器人产品经理", "resp_summary": "市场与用户调研并提炼差异化定位；主导扫地机及新品类硬件功能规划，输出整机硬件规格与软件逻辑；跟进项目落地与性能验收。", "req_summary": "本科及以上，3年以上智能硬件经验（扫地机优先）；懂激光雷达SLAM建图与运动规划任务流；了解整机BOM成本分布及导航/避障/RGB AI传感器方案选型。", "bonus_summary": "扫地机器人整机经验。", "url": "https://www.zhipin.com/job_detail/4398a00dc314e7190nx82di0GFFY.html", "full_jd": "岗位说明：\n1、负责智能硬件产品的市场与用户调研，分析行业产品趋势、竞品动态，挖掘用户需求并转化为产品需求，明确产品差异化定位；\n2、主导智能硬件产品功能规划与迭代，输出整机硬件规格，业务流程和软件功能逻辑。\n3、扫地机和新品类硬件产品项目跟进，推动需求落地和产品性能验收。\n任职条件：\n1、本科及以上学历，3年以上智能硬件产品相关经验，有扫地机器人相关经验者优先；\n2、懂激光雷达导航slam的地图创建，和运动规划任务流工作逻辑。\n3、沟通协调能力强，能联动多团队推进工作，具备良好的思维与结果导向意识；\n4、了解整机硬件BOM，整机成本分布，导航、避障、RGB ai维度的传感器方案选型，及机器人工作业务流逻辑等。", "company_track": "扫地机器人/服务机器人视觉感知与激光雷达核心供应链龙头（“卖铲人”）", "channel_model": "B2B直供全球前十大扫地机器人及前五大商用机器人厂商 + 整机/模组拓展", "flagship_products": "Mini DTOF激光雷达（2024年出货>72万台全球第一）、三角测距雷达、固态线激光、四目传感器与扫地机整机/底盘方案", "design_philosophy": "“给机器人装上眼睛 + 技术降本”；将DTOF雷达小型化、固态化并与自研SLAM算法深度耦合，同时下沉提供整机与集尘基站参考方案。", "protocols_ecosystem": "激光雷达SLAM建图、运动规划、RGB AI避障视觉融合", "chip_architecture_clues": "[公开报道] 内部集成自研SLAM算法与半导体芯片（MCU、SoC、激光发射/接收芯片、FPGA等），规模化量产实现DTOF技术降本，赋能科沃斯、石头、云鲸等头部整机客户。", "supply_chain_model": "深圳全栈自研光学/算法 + 光电器件与芯片直采 + 规模化雷达与机器人底盘制造交付。", "pm_prep_focus": "扫地机PM核心门槛：激光雷达SLAM建图与运动规划工作流、整机BOM成本拆解、导航/避障/RGB AI传感器选型权衡。"}, {"id": "18", "title": "硬件产品经理（智能电工与照明方向）", "company": "松诺技术", "brand_parent": "松诺技术（SONOFF 品牌主体 / 酷宅生态兄弟公司）", "industry": "电子商务（全球智能硬件品牌）", "funding": "不需要融资", "size": "500-999人", "salary_raw": "15-25K", "salary_min_k": 15, "salary_max_k": 25, "salary_months": 12, "location": "深圳·龙岗区·坂田（坂田生态科技园A栋）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（SONOFF智能电工开关插座与智能照明）", "role_type": "出海品牌单品爆款规划PM", "track": "全屋智能与电工照明", "product_lines": "SONOFF智能墙壁开关、通断器、智能插座、智能照明（灯泡/灯带控制器）", "protocols_tech": "智能电工、智能照明、IoT模组接入（Wi-Fi/Zigbee/Matter）、爆款单品量产", "tags": "C端产品、智能电工、IOT产品、物联网产品、智能照明、3C消费电子", "resp_summary": "负责智能电工及照明产品规划、定义与竞争分析；联合研发推动开发与质量改进；制定推广策略协同销售；跟踪全生命周期与用户反馈持续迭代。", "req_summary": "3-5年以上智能硬件经验（智能电工/照明优先）；本科及以上工科背景优先；独立负责过具备一定销售规模的硬件产品策划；强沟通与敏捷调优能力。", "bonus_summary": "电子/硬件开发或智能硬件/消费电子行业经验。", "url": "https://www.zhipin.com/job_detail/36977c5816488b300nB63NW5EldV.html", "full_jd": "岗位职责：\n1、负责智能电工及照明类产品的产品规划，包括产品定义、市场定位、竞争分析等工作；\n2、与研发团队合作，推动产品的研发和改进，确保产品符合市场需求；\n3、负责制定产品推广和营销策略，与销售团队合作推动产品销售；\n4、负责监控产品生命周期，定期进行市场调研和竞品分析，及时调整产品策略；\n5、负责与客户沟通，收集用户反馈，持续改进产品质量和用户体验。\n任职要求：\n1、3-5年以上智能硬件产品相关经验，有智能电工或智能照明方向产品经理经验者优先；\n2、本科及以上学历，有工科类专业背景优先；\n3、独立负责过一款硬件产品策划，并有一定销售规模；\n4、具备优秀的沟通协调能力和团队合作精神，能够有效推动跨部门合作；\n5、具备较强的创新意识和问题解决能力，能够快速响应市场变化，灵活调整产品策略。\n加分项\n有以下行业经验：电子/硬件开发·智能硬件/消费电子", "company_track": "全球极客与大众智能电工/照明出海标杆品牌", "channel_model": "全球170+国家跨境电商/独立站/分销商（与酷宅科技易微联深度协同）", "flagship_products": "SONOFF智能墙壁开关、通断器（MINI系列）、智能空气开关、智能插座、智能灯泡/灯带控制器", "design_philosophy": "“实用极简 + 极客可玩 + 极致性价比”；用微小体积通断器（可直接塞入暗盒改造传统开关）打开全球DIY智能家居市场。", "protocols_ecosystem": "深度绑定酷宅易微联 eWeLink + Matter / Zigbee / Thread / Wi-Fi / BLE，兼容Home Assistant等开源社区", "chip_architecture_clues": "[公开拆解实证] SONOFF Wi-Fi/Matter开关插座广泛采用乐鑫 ESP32-C3 / ESP32-C6（或ESP8266早期款）；Zigbee系列广泛采用 Silicon Labs EFR32MG21 等多协议SoC，硬件与酷宅科技底层模组深度复用。", "supply_chain_model": "酷宅科技提供IoT模组/固件/云平台 -> 松诺技术主导单品ID/结构/供应链量产与全球SONOFF品牌营销。", "pm_prep_focus": "区别于酷宅的软件平台岗，松诺岗偏“硬件单品爆款企划”：突出智能电工/照明产品独立从0到1做到一定销售规模的实战数据。"}, {"id": "19", "title": "照明产品主管/经理", "company": "立达信集团", "brand_parent": "立达信 LEEDARSON（A股上市）", "industry": "电子/硬件开发（智能照明与IoT ODM龙头）", "funding": "已上市", "size": "10000人以上", "salary_raw": "12-20K", "salary_min_k": 12, "salary_max_k": 20, "salary_months": 12, "location": "深圳·南山区·科技园（创智云城）", "experience": "5-10年（JD写2年以上开发相关）", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（全球智能照明/IoT大厂C端品类规划）", "role_type": "品类企划与供应链成本控制PM", "track": "全屋智能与电工照明", "product_lines": "立达信智能照明灯具、Zigbee/Matter智能灯泡与全屋光环境品类", "protocols_tech": "智能照明开发、ID/研发/供应链跟进、材料工艺与成本控制、电商爆款逻辑", "tags": "C端产品、电商产品、物联网产品", "resp_summary": "照明品类市场调研与年度产品策略；跟进ID/研发/供应链及包装把控节点与质量；提炼核心卖点协同制定定价与渠道策略；组织销售培训。", "req_summary": "理工科本科及以上，擅长Excel/PPT；2年以上智能照明/灯具开发或相关经验；良好设计审美、成本控制与材料工艺理解；懂照明供应链与爆款逻辑。", "bonus_summary": "电商与物联网产品爆款经验。", "url": "https://www.zhipin.com/job_detail/74d943fd3a1bf1340nN83NW0EVBZ.html", "full_jd": "岗位要求：\n1、针对照明品类，进行线上线下市场调研和数据分析。并结合最新的技术动态，产品趋势以及用户研究，发现新的市场机会点，做产品规划及产品定义。\n2、熟悉行业竞争态势，跟踪竞争对手的动态，以及用户对产品的反馈。对产品保持持续的竞争力负责，及时做产品迭代及改善等产品生命周期管理。\n2.负责产品的实现。跟进包括ID，研发，以及供应链等过程。关注项目的关键节点，把控产品的质量，管理产品的需求定义变更，协助包装设计，确保产品符合产品定义。对商业结果和用户的口碑负责。\n3.挖掘产品的核心卖点。协助制定产品的定价，营销和渠道等策略。\n4.协助管理层对产品进行全生命周期的跟踪和管理。基于市场和用户反馈数据对产品进行升级或者退出方案。规划年度产品线，制定年度产品策略；\n5.能定期对销售人员，及相关部门进行产品的相关培训。\n任职要求：\n1、理工科，本科及以上学历，擅长excel, PPT等办公软件。\n2. 良好设计审美，会控制成本，懂技术材料工艺，熟悉了解照明行业供应链、销售渠道等\n3.2年以上智能照明、灯具产品开发，或者行业相关经验，时刻跟随行业消费热点，了解行业市场。\n4. 懂得爆款逻辑，关注细节。", "company_track": "全球智能照明与IoT ODM/自有品牌巨无霸", "channel_model": "全球一线品牌ODM/JDM代工 + 国内及跨境C端电商自主照明品类", "flagship_products": "Matter over Thread/Wi-Fi智能灯具、Zigbee 3.0灯泡/传感器、全屋智能光环境与控制器", "design_philosophy": "“光学工艺 + 跨生态标准先行”；凭借千万级月产能与垂直制造壁垒，在Zigbee 3.0和Matter 1.0均抢占全球首批认证先机。", "protocols_ecosystem": "CSA董事会成员；全球首批Matter 1.0 & Zigbee 3.0认证企业，支持 Matter over Thread / Wi-Fi、Apple/Google/Amazon生态", "chip_architecture_clues": "[公开合作实证] 公开与 Nordic Semiconductor（nRF52840用于Matter/Thread/BLE智能灯泡）、Qorvo（Zigbee+BLE多标准照明方案）、Silicon Labs、TI等原厂深度合作。", "supply_chain_model": "厦门/漳州及海外数十万平米高度垂直自建基地（元器件、模具、注塑、SMT、包装全链路自控，月产千万级）。", "pm_prep_focus": "该岗聚焦C端电商照明品类主管：需展示照明材料/光学工艺与成本控制、ID到供应链节点管控以及电商爆款打造逻辑。"}, {"id": "20", "title": "研发产品经理（扫地机器人）", "company": "智星湾科技", "brand_parent": "深圳智星湾科技有限公司", "industry": "通信/网络设备（布局商用清洁机器人）", "funding": "不需要融资", "size": "100-499人", "salary_raw": "40-60K", "salary_min_k": 40, "salary_max_k": 60, "salary_months": 12, "location": "深圳·南山区（深圳湾科技生态园12栋B2703）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（商用扫地机器人整机研发/OEM量产标杆）", "role_type": "高阶整机研发+OEM海外量产PM", "track": "扫地机与家庭机器人", "product_lines": "美国商用大空间扫地机器人（高校/园区/公共场馆7×24h无人值守）", "protocols_tech": "大场景SLAM、动态避障、EVT/DVT/PVT、BOM管控、OEM量产爬坡、FCC/UL认证、OTA", "tags": "扫地机器人、商用、整机", "resp_summary": "规划美国商用扫地机Roadmap与整机规格书；主导EVT/DVT/PVT解决定位/避障/长时稳定性/批量组网；制定可靠性验收标准与OTA迭代；管控OEM全流程、关键物料与FCC/UL认证。", "req_summary": "本科及以上，5年以上商用扫地/智能清洁PM经验；具备EVT-MP完整闭环及0-1商用机器人量产经验；精通SLAM/动态避障/云端批量管控与OEM/ODM模式。", "bonus_summary": "熟悉FCC/UL美国合规、商用云端管理平台及代工厂资源。", "url": "https://www.zhipin.com/job_detail/0dcfad9b7b6288400nN72N26FlNX.html", "full_jd": "岗位职责\n1、产品规划：负责美国商用扫地机器人产品规划及Roadmap，聚焦教堂、高校、企业园区、大型公共空间场景，调研海外客户需求、竞品与前沿技术，完成竞品分析，输出PRD、整机规格书；定义大场景建图、分区清扫、动态避障、无人值守作业等核心能力，管控BOM成本，匹配海外商用定价。\n2、研发项目落地：主导产品从立项、样机开发、可靠性验证到海外量产全流程，对接算法、硬件、云端、海外项目团队，跟进EVT/DVT/PVT各阶段；解决大场景定位、漏扫重扫、人流避障、长时稳定性、批量组网等核心问题，把控项目里程碑，保障满足美国场地7×24小时高频作业交付。\n3、标准制定与版本验收：制定商用产品可靠性、场景测试验收指标体系，开展美国本地真实场景测试复盘，负责固件、算法、云端版本验收，建立可靠性测试规范，保障海外批量交付质量。\n4、迭代优化：搭建海外需求池，制定固件OTA迭代计划；收集美国客户批量使用反馈，优化场景适配、批量管理、长时稳定性、海外网络适配等问题，沉淀标准化场景方案。\n5、协同与卖点输出：联动海外销售、渠道、市场，输出产品手册、场景方案、推广材料，支撑投标项目；兼顾设备耐用与易维护，降低海外售后成本；推进FCC、UL等海外合规及产品本地化适配。\n6、技术预研：跟踪全球商用清洁机器人技术及美国市场趋势，开展核心场景技术预研、成本与风险评估，输出预研报告，储备下一代产品能力。\n7、OEM&量产管理：负责OEM项目全流程，输出管控BOM、图纸、固件、测试大纲等技术资料；管控关键物料选型交期，推进各类合规认证，制定出货检验标准，主导量产爬坡，保障稳定批量交付。\n任职要求\n1、本科及以上，5年及以上商用扫地/智能清洁设备产品经理经验；具备产品EVT‑MP完整项目闭环，有美国高校/园区/公共场馆项目落地、0‑1商用机器人量产经验优先。\n2、精通商用扫地机整机，熟悉大场景SLAM、动态避障、无人值守、云端批量管控；熟悉硬件全研发流程，可独立输出PRD、规格书、验收标准、场景方案；熟悉OEM/ODM模式，掌握关键物料管理、认证、量产爬坡相关工作。\n3、具备海外B端产品思维，理解美国商用场景及批量运维痛点；强跨部门协同、风险预判、项目管控能力，抗压，结果导向。\n4、加分：熟悉FCC/UL等美国合规；了解商用机器人云端管理平台；有海外项目对接、成本优化、代工厂资源者优先。", "company_track": "海外B端商用大空间扫地机器人（美国高校/园区/公共场馆）", "channel_model": "美国B端商用投标与项目交付（注重7×24h长时稳定与低售后运维）", "flagship_products": "商用扫吸清洁机器人（基于工程样机平台级再开发：大场景建图、动态人流避障、云端批量运维）", "design_philosophy": "“工程化可靠性KPI优先（如100h无人工干预时长）”——用真实美国场景数据闭环驱动SLAM与AI-CV避障迭代，降低海外售后成本。", "protocols_ecosystem": "大场景SLAM、AI-CV避障、云端批量组网管控与OTA升级", "chip_architecture_clues": "[行业常规推断] 商用大空间SLAM+动态人流避障需高算力机器人SoC（多核ARM+NPU，如瑞芯微/高通/地平线级别）+ 激光雷达/深度相机融合传感；硬件制造交由专业ODM承揽。", "supply_chain_model": "深圳湾自主把控产品定义/架构/软件/SLAM算法/系统集成 + 专业机器人ODM硬件研发与OEM量产爬坡 + FCC/UL合规。", "pm_prep_focus": "高薪研发PM标杆（40-60K）：考察EVT-MP量产闭环、商用机器人可靠性验收标准制定、OEM全套技术资料管控及FCC/UL海外认证经验。"}, {"id": "21", "title": "高级硬件产品经理", "company": "凯迪仕", "brand_parent": "凯迪仕 Kaadas", "industry": "智能硬件", "funding": "C轮", "size": "1000-9999人", "salary_raw": "35-45K", "salary_min_k": 35, "salary_max_k": 45, "salary_months": 12, "location": "深圳·南山区（创智云城B211）", "experience": "5-10年（JD写6年以上）", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（智能门锁龙头+Matter/HomeKit出海）", "role_type": "门锁全生命周期高阶定义PM", "track": "门锁安防与IPC", "product_lines": "Kaadas 3D人脸/掌静脉智能门锁（K70 Pro Max等）、海外跨境智能锁", "protocols_tech": "Matter、HomeKit、3D结构光/掌静脉生物识别、ID/MD/电子开发、PMP/NPDP", "tags": "智能门锁、C端产品、硬件产品经理、生态", "resp_summary": "负责智能门锁行业/竞品需求转化与技术预研；门锁立项、PRD与成本分析；监控硬件/软件/结构设计测试与试产量产交付；上线数据挖掘与体验优化。", "req_summary": "统招本科，6年以上智能硬件全生命周期管理经验，研发背景出身；懂ID/结构/电子开发流程；有北美/欧洲跨境产品经验及Matter/HomeKit优先。", "bonus_summary": "PMP/NPDP证书；北美/欧洲跨境智能门锁；Matter/HomeKit生态经验。", "url": "https://www.zhipin.com/job_detail/d5d1a989afb6ca120nN709W7F1tR.html", "full_jd": "统招本科，6年及以上智能硬件产品全生命周期管理经验；有海外跨境（北美、欧洲）产品经验，熟悉matter、HomeKit优先。（薪酬具体面谈）\n岗位职责：\n1、深度参与市场需求研究和产品调研，包括行业发展、竞品分析、客户需求等情况进行需求转化，联络外部资源预研新技术，编写市场调研报告、市场需求⽂档；\n2、负责智能门锁产品开发⽴项，制定产品需求⽂档，成本分析等；\n3、负责产品的硬件、软件和结构的设计、开发、测试、试产和量产全流程监控，预知项目风险确保产品按时且保质保量交付；\n4、负责产品上线后的跟踪优化和产品分析，维护产品生命周期管理，制定优化计划并跟进实施；\n5、负责撰写产品说明书、宣传⽂档，市场活动中进行产品讲解、演示；\n6、定期分析产品数据，能够通过行业资讯进行数据挖掘、市场调研等方式挖掘和完善需求，改善用户体验。\n任职要求：\n1.统招本科及以上学历，3年以上产品经理相关工作经验，有PMP、NPDP证书的优先考虑；\n2.研发背景出身，较强的技术理解能力，项目沟通协调能力，对接产品的设计与生产、研发运营、供应链等环节有了解和经验；\n3.了解工业设计、结构设计，电子开发流程，项目管理流程；\n4.具备卓越的逻辑思维能力、分析能力和沟通协作能力；\n5.富有产品敏感度与创新精神、较强的执行能力和资源整合能力。", "company_track": "中国智能门锁行业绝对头部品牌（加速北美欧洲出海）", "channel_model": "国内全渠道+前装工程 + 北美/欧洲跨境电商与海外线下分销", "flagship_products": "K70 Pro Max / K20 Pro Max / P30 Pro Max（3D结构光人脸+掌静脉智能门锁）", "design_philosophy": "“无感生物识别 + 全自动静音锁体 + 极简安全美学”；用深层皮下掌静脉克服指纹磨损/人脸隐私痛点。", "protocols_ecosystem": "Wi-Fi / BLE；兼容国内生态并积极适配 Matter 与 Apple HomeKit 出海标准", "chip_architecture_clues": "[公开资料+行业推断] 与腾讯云PalmAI合作掌静脉算法，集成24GHz车规级微波雷达 + 瑞典FPC指纹 + 3D结构光模组 + [行业常规推断] STM32等低功耗MCU主控驱动全自动锁体。", "supply_chain_model": "深圳/长沙/洛杉矶三大研发中心 + 浙江/珠海大型自有制造基地（模具/SMT/锁体自研垂直整合）。", "pm_prep_focus": "统招本科6年+研发转PM偏好：重点准备全自动锁体结构/电子/软件协同、3D结构光/掌静脉功耗唤醒比、Matter/HomeKit门锁标准。"}, {"id": "22", "title": "AI整机产品经理", "company": "TCL实业", "brand_parent": "TCL实业（机器人业务部 / AiMe）", "industry": "智能硬件", "funding": "不需要融资（大型产业集团）", "size": "10000人以上", "salary_raw": "30-60K·15薪", "salary_min_k": 30, "salary_max_k": 60, "salary_months": 15, "location": "深圳·南山区（TCL科学园国际E城G1）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（家庭AI陪伴与服务机器人）", "role_type": "机器人整机架构与BOM决策PM", "track": "扫地机与家庭机器人", "product_lines": "TCL AiMe 家庭分体式AI陪伴机器人、家用服务机器人整机", "protocols_tech": "主芯片/传感器/电池/语音模组选型、SLAM建图导航避障、EVT/DVT/PVT、BOM降本、CCC/CE安规", "tags": "C端产品、硬件、AI-Native、AI产品、AI陪伴机器人", "resp_summary": "定义家庭机器人形态、SKU及主芯片/传感器/算力/电池等核心规格取舍；定义SLAM移动避障指标与软硬整机验收标准；主导EVT/DVT/PVT到量产及BOM降本。", "req_summary": "3年以上家用机器人/IoT复合经验且完整主导过EVT/DVT/PVT到售后迭代；懂结构/电子/热设计/功耗/嵌入式原理；熟悉SLAM导航、BOM、可靠性测试与安规。", "bonus_summary": "陪伴/扫地/服务机器人或音箱经验；ROS/SLAM/传感器融合；儿童安全设计；ODM与平台化经验。", "url": "https://www.zhipin.com/job_detail/1b31f07a28020c5c0nF_2N29GVJR.html", "full_jd": "岗位归属于TCL实业—机器人业务部\n岗位职责\n1. 整机产品定义\n根据家庭使用场景定义产品形态、核心规格、SKU边界和版本范围，负责传感器、算力、电池、屏幕、⾳频、运动能⼒等关键配置的产品取舍。\n基于整机产品定位与成本⽬标，定义机器人硬件本体的核心规格，包括结构形态、核⼼器件选型（主芯片、传感器、电池、屏幕、语音模组等）、硬件性能指标与功耗要求，在用户体验与成本之间做合理权衡；\n2. 机器人移动能力定义\n定义建图、导航、避障、自动回充、定点移动和人物跟随等能力的用户场景、体验标准和验收指标，平衡性能、成本、功耗及技术成熟度。\n3. 软硬一体产品验收\n建立覆盖硬件、嵌入式、算法、App和云端的完整真机验收标准。\n4. 硬件产品生命周期管理\n参与产品从概念、样机、EVT、DVT、PVT到量产和上市后迭代的全过程，关注可制造性、可靠性、安规、维修性和供应风险。\n5. 成本与产品风险管理\n在用户价值、BOM、算力、传感器、功耗、续航、结构、制造风险和上市时间之间作出产品取舍，提出配置、版本和成本优化建议。\n统筹整机 BOM 成本管控，制定硬件降本迭代路线，协同供应链、硬件研发团队平衡器件性能、采购成本、交付周期，对整机硬件成本达标负责；\n6. 上市后产品迭代\n根据用户反馈、设备日志、退换货、维修和客服数据识别整机问题，推动产品改进、器件调整和版本优先级更新。统筹硬件安规认证（CCC/CE 等）、可靠性测试、环境适应性测试的产品侧工作，确保产品符合消费级电子及儿童类产品的合规与安全要求。\n任职要求\n1. 3 年以上智能硬件、家用机器人、IoT 设备相关产品经验，具备硬件产品 + 端侧系统产品的复合项目经历，有完整产品从方案定义到量产落地的全流程经验；\n2. 完整负责或深度参与过至少一款C端硬件产品从产品定义、样机、EVT/DVT/PVT、量产到上市后迭代。\n3. 理解结构、电子、传感器、电池、功耗、热设计、音频、嵌入式软件等基础原理和技术边界。\n4. 对导航、避障、SLAM、运动控制或机器人传感器体系有基本产品判断。了解嵌入式系统、导航避障、传感器应用的基础技术边界，能够与硬件、嵌入式、算法团队高效同频沟通；\n5. 熟悉BOM、成本、可靠性测试、可制造性、安规认证和硬件变更管理。\n6. 有真实现场故障、质量问题、退换货或售后问题的分析和产品取舍经历。\n加分项\n- 有陪伴机器人、扫地机器人、家用服务机器人或智能音箱经验。\n- 熟悉ROS、SLAM、传感器融合、运动控制或机器人底盘。\n- 有儿童智能硬件、家庭安全和耐用性设计经验。\n- 有ODM/OEM、供应商管理或跨地域研发量产经验，熟悉消费电子供应链与量产全流程；\n- 有多SKU、硬件平台化、成本优化或产品生命周期管理经验。", "company_track": "全球消费电子巨头切入“家庭AI分体式陪伴/陪育机器人”", "channel_model": "TCL全球电视/家电渠道协同 + 2026中旬预售量产推向家庭市场", "flagship_products": "TCL heyAiMe 分体式AI陪伴机器人（情感交互Baby Core + 移动底座Drive Core）", "design_philosophy": "“仿生情感交互 + 分体式多场景形态”；拆出桌面陪伴核心与太空舱移动底座，把儿童陪育与TCL家电控制入口结合。", "protocols_ecosystem": "Living Spark / Living Sense / ProActive Mind 端云协同AI架构 + 联动TCL智慧家电", "chip_architecture_clues": "[公开报道实证] 量产机型搭载 地瓜机器人（Horizon）旭日 5（Sunrise 5）边缘AI计算芯片 + INDEMIND 视觉SLAM与前后双路感知系统 + 多自由度柔性关节。", "supply_chain_model": "TCL实业全球化大显示与精密制造供应链平台 + 星智X-Intelligence工业大模型柔性品控。", "pm_prep_focus": "高薪整机岗（30-60K·15薪）：重点准备传感器/算力/电池/屏幕/运动能力的BOM取舍框架，以及SLAM导航与儿童安规（CCC/CE）真机验收标准。"}, {"id": "23", "title": "智能摄像头产品经理（海外）", "company": "创维数字", "brand_parent": "创维数字 Skyworth Digital", "industry": "通信/网络设备", "funding": "已上市", "size": "1000-9999人", "salary_raw": "20-30K·13薪", "salary_min_k": 20, "salary_max_k": 30, "salary_months": 13, "location": "深圳·南山区（创维大厦2楼）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（Google Home 欧洲智能安防摄像头/门铃）", "role_type": "海外IPC定义+ODM导入PM", "track": "门锁安防与IPC", "product_lines": "Google Home兼容室内外IPC、可视门铃（对标Nest Cam/Eufy/Ring/Arlo）、泛光灯摄像头", "protocols_tech": "Google Home App、Matter、Wi-Fi、BLE、ISP图像夜视、AI检测、ODM导入", "tags": "智能门铃、C端产品、智能家居、出海智能硬件、AI产品、Google Home、智能摄像头", "resp_summary": "负责Google Home智能摄像头/门铃从定义、ODM导入到量产全流程；评审ID/MD/CMF与包装；验证画质/夜视/Wi-Fi/AI检测及App体验闭环；赋能海外销售。", "req_summary": "本科及以上，3年以上消费电子经验（IPC/智能门铃/Google Home/Matter/ODM优先）；懂画质夜视传输与AI检测；英语听说读写流利可对接海外团队。", "bonus_summary": "Google Home、Eufy、Ring、Arlo、Matter经验；ODM/OEM项目管理。", "url": "https://www.zhipin.com/job_detail/bb1fca6205e148030nx83dS_EFJQ.html", "full_jd": "岗位职责\n1.负责 Google Home 智能摄像头产品从产品定义、ODM导入到量产上市的全流程产品管理，\n产品形态类似 Google Nest Cam、Nest Doorbell、Eufy、Ring、Arlo 等产品。\n2.负责产品需求定义、产品规格确认、项目进度跟踪，以及样机和量产版本确认。\n3.协调、评审并确认产品 ID / MD设计、CMF、包装及说明书等相关内容。\n4.负责产品功能及用户体验验证，包括图像质量、夜视、视频传输、Wi-Fi连接、移动侦测、AI检测、通知及 Google Home App 等相关体验，并推动问题闭环。\n5.提炼产品核心卖点、产品规格及差异化优势，为销售和市场团队提供产品资料及培训⽀持。\n6.协调 ODM、研发、设计、⾤购、质量及销售等团队，推动产品按计划上市。\n7.与软硬件研发团队紧密协作，推动产品需求落地及产品持续优化。\n任职要求\n1.本科及以上学历，3年以上消费电⼦相关产品经验。\n2.有智能摄像头、智能门铃、安防监控、智能家居或 IoT 产品经验优先。\n3.熟悉消费类摄像头行业，对市场发展、产品演进及行业技术趋势有⼀定了解。\n4.有 Google Home、Eufy、Ring、Arlo、Matter、Wi-Fi、Bluetooth 等相关产品经验者优先。\n5.有 ODM/OEM 产品开发或项目管理经验优先。\n6.l熟悉消费电子产品从设计、开发、测试到量产的基本流程。\n7.对摄像头产品的图像质量、夜视、视频传输、网络连接及 AI 检测等功能有一定理解。\n8.具备较强的产品体验意识、项目推动能力和跨部门沟通能力。\n9.具备良好的英语听说读写能力，能够与海外团队及供应商进行工作交流。", "company_track": "运营商硬件巨头携 Google Home 生态全面发力海外消费级智能安防", "channel_model": "与Google签署Smart Home战略合作，以创维自有品牌打入欧洲14国 + 全球ODM", "flagship_products": "Google Home 兼容智能门铃、室内外摄像头、泛光灯摄像头、极黑光双目IPC、Gemini音箱", "design_philosophy": "“运营商级百万台良率品控 + 生态标准原生对齐”；用极黑光夜视与端侧AI人车识别对标 Ring / Arlo / Eufy。", "protocols_ecosystem": "深度适配 Google Home 生态、Matter、Wi-Fi、Bluetooth 与 Gemini AI 赋能", "chip_architecture_clues": "[公开报道+行业推断] 极黑光系列搭载高算力旗舰AI ISP芯片支持全彩夜视与人车识别；Google Home门铃/IPC[行业常规推断]采用低功耗视频SoC（如君正/星宸/海思安防平台）+ Wi-Fi/BLE模组。", "supply_chain_model": "创维集团全球大规模制造基地与运营商严苛品控体系 + 一站式ODM/OEM定制交付。", "pm_prep_focus": "对标Nest/Eufy/Ring：重点打磨IPC图像画质、夜视调校、P2P首屏连接速度、Google Home App联动体验与英文ODM协作能力。"}, {"id": "24", "title": "硬件产品经理", "company": "追觅科技", "brand_parent": "追觅科技 Dreame", "industry": "家用电器", "funding": "C轮", "size": "1000-9999人", "salary_raw": "20-40K", "salary_min_k": 20, "salary_max_k": 40, "salary_months": 12, "location": "深圳·南山区（永新汇-2号楼15层）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（智能清洁与个护家电龙头）", "role_type": "家电硬件创新与开发PM", "track": "扫地机与家庭机器人", "product_lines": "扫地机器人、洗地机、无线吸尘器、高速吹风机等智能清洁/个护硬件", "protocols_tech": "市场趋势分析、供应商技术协同、设计开发流程与质量交付", "tags": "智能家居、家用电器、硬件产品定义", "resp_summary": "研究市场趋势识别客户需求支持产品创新；对接供应商保障需求落地；解决开发过程技术难题与监控交付质量；协同市场销售制定上市与优化策略。", "req_summary": "出色市场分析与项目管理能力；深入理解产品设计与开发流程并能处理技术问题；强沟通协调、多任务抗压及创新思维。", "bonus_summary": "智能清洁/个护家电行业经验。", "url": "https://www.zhipin.com/job_detail/e1890758ef9f9c6003J_0tq_E1tT.html", "full_jd": "岗位职责:\n1.深入研究市场趋势，识别并分析客户需求，为产品方向和创新提供决策支持。\n2.与供应商建立和维护良好的合作关系，通过有效沟通确保产品需求得到满足。\n3.协同团队成员，确保产品设计、开发流程的顺畅进行，解决开发过程中的技术难题。\n4.监控产品开发进度，确保产品按时交付且符合质量标准。\n5.与市场和销售团队紧密合作，制定产品上市策略，收集反馈以推动产品的持续优化。\n任职要求：\n1.具备出色的市场分析和项目管理能力，能够准确把握产品需求。\n2.优秀的沟通能力和团队协作精神，能够有效地与团队成员和其他部门沟通协作。\n3.具有较强的组织和协调能力，能够在多任务环境中保持工作效率。\n4.对产品设计和开发流程有深入理解，能够处理开发过程中的技术问题。\n5.具有创新思维，能够提出新的产品改进建议，推动产品的不断创新和优化。", "company_track": "高速数字马达驱动的全球智能清洁与个护家电巨擘", "channel_model": "全球高端全渠道（国内外电商+欧洲/北美/日韩线下旗舰店与经销）", "flagship_products": "仿生机械臂扫地机器人、洗地机、无线吸尘器、高速吹风机、智能割草机器人", "design_philosophy": "“底层高速马达突破 + 仿生机械结构微创新（如外扩机械臂贴边清扫）”；靠核心技术降维迭代。", "protocols_ecosystem": "Wi-Fi + BLE快连 + Dreamehome App生态与Matter/语音助手兼容", "chip_architecture_clues": "[公开报道实证] 扫地机广泛采用 全志科技 MR系列主控 + 地平线/地瓜机器人BPU / 瑞芯微方案，并孵化生态芯片企业“芯际穿越”发布“天穹”系列SoC；核心自研10万转+高速BLDC马达，副MCU/驱动采用峰岹/中微半导/GD32等。", "supply_chain_model": "自研高速马达与核心零部件 + 高度国产化珠三角/长三角激光雷达、光学与半导体供应链。", "pm_prep_focus": "突出快速迭代与市场痛点转化能力：如何与研发/供应商联动攻克结构与技术卡点，确保高频新品如期高质量上市。"}, {"id": "25", "title": "产品经理", "company": "杉川机器人", "brand_parent": "杉川机器人 3irobotix（控股iRobot）", "industry": "智能硬件/消费电子", "funding": "不需要融资", "size": "1000-9999人", "salary_raw": "25-50K·14薪", "salary_min_k": 25, "salary_max_k": 50, "salary_months": 14, "location": "深圳·光明区（杉川集团产业园1号门）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（全球扫地机器人ODM/自主品牌龙头）", "role_type": "扫地机器人整机规格与ODM客户PM", "track": "扫地机与家庭机器人", "product_lines": "扫地机器人整机及基站（含自研激光雷达/3D视觉避障方案）", "protocols_tech": "扫地机整机规格定义、产品线配置、PRD与开发审核、国内外大客户对接", "tags": "消费电子、硬件产品、产品定义", "resp_summary": "扫地机市场洞察、竞品与用户研究，输出产品定义与竞争策略；全生命周期PRD输出与质量进度审核；制定产品线规格风格；对接国内外品牌客户。", "req_summary": "本科及以上，5年以上消费电子PM经验且至少主导过2款硬件全周期；出色商业提炼与表达；创新突破与资源整合推动力。", "bonus_summary": "扫地机器人整机或ODM大客户经验。", "url": "https://www.zhipin.com/job_detail/0cf91642111731280nx93Ni1GFNX.html", "full_jd": "岗位职责：\n1、负责智能硬件（主要为扫地机器人）市场洞察，竞品分析，用户研究等，输出产品定义，产品路线，核心卖点与竞争策略等；\n2、负责智能硬件全生命周期管理，输出开发需求⽂档，跟进需求进度、质量，完成产品按时保质交付；\n3、制定产品、产品线规格、配置、功能、风格等，并据此监控后续产品开发过程，对产品实现过程进⾏审核把关；\n4、对接国内外品牌客户需求，维护客户关系，承担团队产品基础⼯作、临时任务执行。\n任职要求:\n1、本科及以上学历，5年以上消费电子产品经理经验，⾄少2款硬件产品全周期主导经验；\n2、具备商业/产品思维、优秀的洞察和表达提炼能力，准确把握交流重点，并能通过口头或书面的形式表达自己主要的观点；\n3、开拓创新不因循守旧，敢于提出新方案，寻求突破能接受并采用新的思想、方法或技术；\n4、优秀的资源整合、协调推动能力，擅长调动资源解决问题，目标感强。", "company_track": "全球扫地机器人顶级 ODM 巨头（并控股老牌巨头 iRobot）", "channel_model": "B2B服务 GE/伊莱克斯/飞利浦/Shark/惠而浦/小米/海尔/Anker + 控股iRobot直通欧美品牌", "flagship_products": "全栈ODM扫地机器人整机与全能基站、自研激光雷达模组", "design_philosophy": "“全栈垂直自研（雷达+风机+齿轮箱+基站）+ 百万级跨国交付”；以极强工程与制造成本优势成为全球大牌首选底座。", "protocols_ecosystem": "激光雷达SLAM + 3D结构光/dToF双目避障 + 客户定制生态协议（含Matter/Alexa/米家）", "chip_architecture_clues": "[公开资料实证] 具备激光雷达自研产线，公开与 奥比中光 合作 dToF/双目3D视觉避障方案；[行业常规推断] 主控采用全志/瑞芯微/恒玄/地平线等主流芯片配合深度定制固件。", "supply_chain_model": "中国+越南全球制造网络（员工超7000人、年产数百万台），涵盖SMT、模具、注塑、超声波焊接及雷达自研产线。", "pm_prep_focus": "需具备5年以上消费电子/扫地机全周期定义及ODM大客户需求对接能力，能用清晰商业逻辑把控整机规格与实现过程。"}, {"id": "26", "title": "产品经理", "company": "徕芬科技", "brand_parent": "徕芬科技 Laifen", "industry": "智能硬件/消费电子", "funding": "B轮", "size": "1000-9999人", "salary_raw": "35-65K·14薪", "salary_min_k": 35, "salary_max_k": 65, "salary_months": 14, "location": "深圳·南山区（前海嘉里中心T7栋13楼）", "experience": "5-10年（JD写6年以上）", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（个护巨头向新一代端侧AI硬件延伸）", "role_type": "端侧AI硬件0-1战略与器件选型PM", "track": "端侧AI与工具穿戴", "product_lines": "新一代端侧AI创新硬件、高速吹风机/扫振电动牙刷/直线剃须刀生态", "protocols_tech": "主控/显示/影像/电池/声学选型、端云AI功耗时延权衡、BOM分解、EVT/DVT/PVT", "tags": "C端产品", "resp_summary": "制定新一代创新硬件路线图与商业策略；多重硬约束下完成功能取舍与PRD；联合芯片/光学/结构/算法团队评估器件选型与端云AI边界；分解BOM目标推进EVT/DVT/PVT上市。", "req_summary": "本科及以上理工科优先，6年以上消费电子经验（穿戴/影像/AI硬件优先），主导过0-1量产；系统掌握主控/显示/影像/电池/声学选型逻辑；研发转PM优先。", "bonus_summary": "穿戴类、影像类或AI硬件经验；研发背景转产品；虚拟项目组领导力。", "url": "https://www.zhipin.com/job_detail/78b934f5a19d68ca0nJ_29u-FVpV.html", "full_jd": "岗位职责：\n1、产品战略与规划：负责公司新一代创新硬件产品的整体规划与路线图制定，主导产品定义、目标人群与核心场景洞察，对产品的商业成功负责；\n2、产品定义与取舍：在形态、重量、续航、成本等多重硬约束下完成功能优先级排序与⽅案取舍，输出⾼质量 PRD 并跟进研发、测试、量产全流程；\n3、技术⽅案评估：与芯片、光学、结构、算法等团队联合评估关键技术路线与核心器件选型，在技术不确定性中做出清晰决策，把控⽅案风险；\n4、AI 能力产品化：定义端侧与云端 AI 能力的边界与体验标准，推动 AI 功能在功耗、时延、隐私等约束下落地为用户可感知的价值；\n5、成本与供应链协同：主导 BOM 成本目标的制定与分解，参与核心物料供应商的技术评估与商务协同；\n6、全流程交付：协调硬件、软件、算法、ID、品质、供应链等跨职能团队，推进从立项、EVT/DVT/PVT 到量产上市的关键节点交付；\n7、市场洞察：持续跟踪全球消费电子与 AI 硬件行业动态，输出差异化竞争策略、定价与上市节奏建议；\n任职要求：\n1、学历背景：本科及以上学历，理工科（电子、光学、计算机、自动化等）背景优先；\n2、经验要求：6 年以上消费电子产品经理经验，至少主导过 1 款智能硬件产品从 0 到 1 定义并量产上市的全流程；有穿戴类、影像类或 AI 硬件产品经验者优先；\n3、技术理解：对消费电子核心器件（主控平台、显示、影像、电池、声学等）的技术趋势与选型逻辑有系统性认知，能与资深工程师平等对话；有研发背景转产品者优先；\n4、产品方法论：具备成熟的用户场景洞察与需求拆解能力，擅长在资源与技术约束下做取舍，有成功的产品定义案例可复盘；\n5、商业敏感：能通过市场数据、用户数据与成本数据驱动决策，对定价、渠道与生命周期管理有实战经验；\n6、领导力与协同：具备强跨团队推动力，能独立带产品线或虚拟项目组；能在信息不完备时快速决策并承担结果。", "company_track": "高速电机技术普惠标杆向新一代端侧AI消费硬件跃迁", "channel_model": "国内爆款电商+DTC独立站+全球线下商超（当前正探索新一代AI创新硬件）", "flagship_products": "高速无刷吹风机、扫振一体电动牙刷、直线往复式剃须刀、智能化妆镜及在研AI新硬件", "design_philosophy": "“极简ID工业美学 + 底层电机与算法死磕”；用11万转自研BLDC打破高价垄断，并向端侧AI新形态拓展。", "protocols_ecosystem": "高速闭环温控/伺服算法 + 蓝牙App联动，新一代规划聚焦端云AI协同", "chip_architecture_clues": "[公开报道实证] 自研10.5-11万转BLDC电机与直线电机，电动牙刷引入 思远半导体 低功耗高精度电源管理方案；新一代AI硬件岗明确要求精通 主控/显示/影像/电池/声学器件选型与端云AI功耗权衡。", "supply_chain_model": "东莞自建工厂与SMT/电机产线（吹风机规模化降本成功，但在牙刷等新品类曾经历自建产线固定成本分摊考验，正转向更严谨的BOM与ROI管控）。", "pm_prep_focus": "顶级高薪岗（35-65K·14薪）：重点展示理工/研发背景的器件选型功底、端侧AI功耗/时延权衡，以及强约束下做减法的能力。"}, {"id": "27", "title": "储能产品经理", "company": "本质智连", "brand_parent": "深圳市本质智连科技有限公司", "industry": "智能硬件/消费电子", "funding": "天使轮", "size": "20-99人", "salary_raw": "20-30K", "salary_min_k": 20, "salary_max_k": 30, "salary_months": 12, "location": "深圳·福田区（福保物流大厦4楼D01室）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（户用储能与家庭能源管理方案）", "role_type": "户用/工商储能系统方案PM", "track": "家庭储能与充电能源", "product_lines": "户用储能系统、工商业储能系统、光储逆变器（PCS/BMS/EMS集成）", "protocols_tech": "PCS/BMS/EMS、锂电池、MODBUS TCP/RTU、CAN、UL/IEC/GB认证、英语流利", "tags": "逆变器、光伏、储能、产品经理", "resp_summary": "研究国内外储能政策电价及户用/工商储能痛点，规划路标；撰写PRD主导储能系统定义、测试认证与量产上市；协同研发供应链交付并支持大客户技术交流。", "req_summary": "统招本科（电气/电力电子/新能源优先），3年以上储能PM或5年以上光伏逆变器经验；熟悉PCS/BMS/EMS、MODBUS/CAN及UL/IEC标准；英语听说读写流利（必备）。", "bonus_summary": "0-1储能上市成功经验；法语、阿拉伯语加分。", "url": "https://www.zhipin.com/job_detail/ffee65ef4f399bf60nF83dm4F1BT.html", "full_jd": "岗位职责：\n1、市场洞察与产品规划\n1.1负责储能相关产品的产品规划，包括市场定位、产品路标、技术路线等\n1.2定期开展市场调研和竞品分析，跟踪行业发展趋势及政策变化，了解市场需求变化，为产品规划提供数据支持\n1.3深入分析工商业储能、户⽤储能等不同应⽤场景的客户需求与痛点，输出具有竞争⼒的产品解决方案\n1.4跟踪解读国内外储能政策、补贴及电价机制，预判市场趋势\n2、产品定义与全生命周期管理\n2.1撰写产品需求⽂档（PRD），定义产品规格与核心特性，明确功能需求、技术边界及成本控制目标\n2.2负责产品从概念设计、开发、测试、认证到量产上市的全生命周期管理\n2.3主导储能系统的产品定义与技术方案制定\n2.4协同研发、供应链、生产及质量团队，确保产品按计划开发、测试、量产和交付\n3、跨部门协作与项目推进\n3.1协调研发、供应链、销售、市场等多部门资源，推动产品实施落地\n3.2跟进项目进度，统筹跨部门资源，确保产品按时高质量交付\n3.3组织产品各阶段评审，管理项目风险，制定风险对策\n4、商业化支持与产品迭代\n4.1为销售团队和客户提供技术支持，协助开发销售工具，组织产品培训\n4.2参与关键客户和重大项目的技术交流，精准传递产品价值主张\n4.3收集并分析市场反馈和产品运行数据，驱动产品的持续迭代与优化\n任职要求：\n1、统招全日制本科及以上学历，电气工程、电力电子、新能源科学与工程、储能科学与工程、自动化等相关专业优先\n2、3年以上储能行业产品经理经验，或5年以上储能系统、光伏、逆变器等相关电力电子产品经验\n3、熟悉锂电池、PCS、BMS、EMS等核心部件及系统集成\n4、有成功主导产品从0到1上市的全过程经验者优先\n5、熟悉储能电站一二次系统，了解储能PCS及电力设备\n6、熟悉典型通信协议（如MODBUS TCP/IP、MODBUS RTU、CAN等）\n7、熟悉国内外储能标准与认证体系（如UL、IEC、GB等）\n8、语言\t：英语听说读写流利（必备）；法语、阿拉伯语为加分项\n9、综合能力：\n1）具备敏锐的市场洞察力和分析能力，能够准确把握市场需求和竞争态势\n2）具备优秀的跨部门沟通协调能力与项目管理能力，能独立主导复杂项目\n3）具备较强的学习能力和创新意识，能够持续跟踪行业前沿技术和发展趋势", "company_track": "深圳新能源储能与光储逆变器“产品+供应链”出海团队", "channel_model": "海外B2B/渠道客户（欧美/中东/非洲等户用及工商业储能市场）", "flagship_products": "户用储能系统、工商业储能系统、光储逆变器（PCS/BMS/EMS集成方案）", "design_philosophy": "围绕各国电价机制、补贴政策与电网规范做精准系统集成，强调电力电子安全性与高性价比交付。", "protocols_ecosystem": "MODBUS TCP/IP、MODBUS RTU、CAN 总线 + 储能云端EMS监控", "chip_architecture_clues": "[行业常规推断] 依托深圳成熟三电供应链（IGBT/MOSFET功率器件 + DSP/MCU控制芯片 + BMS采集AFE芯片），核心重点在于PCS逆变拓扑与BMS/EMS安全集成。", "supply_chain_model": "福田保税区团队依托珠三角功率半导体、电芯与储能ODM生态闭环，完成从工业设计、PCBA到CE/UL认证交付。", "pm_prep_focus": "硬核电力电子/新能源背景岗：必须懂锂电/PCS/BMS/EMS、MODBUS/CAN协议、UL/IEC并网安规，且英文听说读写流利。"}, {"id": "28", "title": "iot智能硬件产品经理", "company": "深圳哈贝比智能科技", "brand_parent": "深圳哈贝比智能科技有限公司", "industry": "智能硬件/消费电子", "funding": "未融资", "size": "500-999人", "salary_raw": "10-15K", "salary_min_k": 10, "salary_max_k": 15, "salary_months": 12, "location": "深圳·南山区（深圳市数字技术园B2栋4A）", "experience": "1-3年", "exp_bucket": "1-3年", "education": "本科", "smart_home_relevance": "强相关（母婴看护/家庭安防IoT与四大生态接入）", "role_type": "标准IoT软硬协同入门/成长PM", "track": "门锁安防与IPC", "product_lines": "母婴婴儿监视器（Baby Monitor）、家庭安防IPC、环境监测与夜灯等泛家居智能硬件", "protocols_tech": "Wi-Fi、BLE、Zigbee、Matter、4G/Cat.1、EVT/DVT/PVT、配网成功率/在线率、涂鸦/米家/HomeKit", "tags": "IoT智能硬件、涂鸦/米家/HomeKit/Matter", "resp_summary": "负责IoT智能硬件及配套App/云端产品规划；输出PRD、原型与状态机逻辑；统筹ID/结构/电子/固件/App推进EVT/DVT/PVT；用配网成功率与在线率驱动迭代。", "req_summary": "本科及以上（计算机/电子/自动化/工业设计优先），1-3年IoT硬件PM经验；熟悉ID/模具/试产流程及Wi-Fi/BLE/Zigbee/Matter/Cat.1；熟练Axure/Figma。", "bonus_summary": "涂鸦/米家/HomeKit/Matter生态接入及智能家居/安防/穿戴经验；AIoT语音或视觉落地经验。", "url": "https://www.zhipin.com/job_detail/9618abe38a2c9a4b0n152NW7FFFY.html", "full_jd": "岗位职责：\n1. 产品规划与定义：负责公司 IoT 智能硬件产品线（及配套 App/云端生态）的需求调研、市场分析与竞品拆解，完成产品全生命周期的规划与功能定义。\n2. 需求输出与设计：撰写高质量的产品需求文档（PRD）、交互原型（Axure/Figma）及业务流程图，明确硬件规格、固件逻辑、⽆线通信协议及移动端交互规范。\n3. 跨部门项⽬推进：统筹协调 ID/MD 结构、电⼦硬件、嵌入式固件、App 软件及云平台研发团队，把控 EVT/DVT/PVT 各阶段试产节点与供应链打样进度，确保产品按期高质量落地。\n4. 体验闭环与迭代：制定产品测试验收标准，主导内测与⽤户反馈收集，基于设备在线率、配网成功率、活跃度等核心数据驱动软硬件版本持续迭代。\n任职要求：\n1. 经验背景：本科及以上学历，计算机、电子工程、自动化、工业设计或相关专业优先；1-3年及以上 IoT / 智能硬件产品经理经验，有从 0 到 1 完整硬件量产落地经验者优先。\n2. 业务与技术理解：熟悉智能硬件开发流程（ID、结构、电子、模具、试产到量产）；了解主流物联网通信技术（如 Wi-Fi、BLE 蓝牙、Zigbee、Matter、4G/Cat.1 等）及常见传感器应用场景。\n3. 产品基本功：具备出色的逻辑思维与文档编写能力，熟练使用 Axure、Figma、XMind 等工具，能独立输出清晰的软硬件交互方案与状态机逻辑。\n4. 沟通与抗压：具备较强的跨团队沟通协调能力与项目推动力，能有效对齐硬件工程师与软件开发团队的语言，结果导向，适应快节奏研发环境。\n加分项：\n1.熟悉主流 IoT 云平台生态（如涂鸦智能、米家、HomeKit、Matter 生态接入）或有智能家居、智能穿戴、车载/安防类硬件经验。\n 2.具备一定的 AIoT 产品设计经验（如端侧语音交互、视觉识别或大模型硬件落地）。", "company_track": "深圳多品类母婴看护与家庭安防IoT硬件出海/铺货团队", "channel_model": "跨境电商（亚马逊/独立站）多SKU高性价比铺货", "flagship_products": "母婴婴儿监视器（Baby Monitor）、家用安防IPC、环境监测与小夜灯", "design_philosophy": "紧跟AI+母婴安防升级（哭声检测/电子围栏），快速整合华强北与珠三角公模/半定制方案推向市场。", "protocols_ecosystem": "Wi-Fi / BLE / Zigbee / Matter / 4G Cat.1；对接涂鸦、米家、HomeKit等主流平台", "chip_architecture_clues": "[行业常规推断] 母婴监视器与性价比IPC多采用2.4GHz无线传输或涂鸦/君正/安凯微视频方案 + 标准Wi-Fi/BLE模组。", "supply_chain_model": "依托深圳南山/宝安成熟ID/MD/公模与IoT方案供应链快速多品类试错与量产。", "pm_prep_focus": "1-3年标准入门练兵岗（10-15K）：重点展示硬件状态机PRD、Axure/Figma原型、EVT/DVT/PVT基础流程与设备在线率/配网成功率数据意识。"}, {"id": "29", "title": "AI 智能硬件产品经理", "company": "北京米物科技", "brand_parent": "北京米物科技（MIIIW / neoseek / 小米生态链）", "industry": "智能硬件/消费电子", "funding": "B轮", "size": "100-499人", "salary_raw": "20-25K", "salary_min_k": 20, "salary_max_k": 25, "salary_months": 12, "location": "深圳·南山区（烯创科技大厦A座702B）", "experience": "1-3年", "exp_bucket": "1-3年", "education": "本科", "smart_home_relevance": "拓展相关（小米生态链深圳AI充能与端侧AI硬件）", "role_type": "端侧AI/Agent新形态硬件PM", "track": "端侧AI与工具穿戴", "product_lines": "AI智能充能硬件、MIIIW/neoseek办公外设及端侧AI/具身智能新硬件", "protocols_tech": "大模型、AI Agent、Function Calling、RAG、端侧推理、PRD与原型", "tags": "AI智能硬件、端侧AI、Agent、具身智能", "resp_summary": "负责AI智能硬件0-1全周期产品定义、原型与上线迭代；协同研发/测试/市场解决项目卡点；把AI Agent、端侧大模型与具身智能融入硬件产品设计。", "req_summary": "本科及以上，有智能/消费硬件实战经验；深度探索端侧AI/Agent/具身智能，熟悉大模型/Function Calling/RAG/端侧推理并与算法研发顺畅对话；强自驱推动力。", "bonus_summary": "用AI工具赋能产品设计工作流。", "url": "https://www.zhipin.com/job_detail/7a5ec00b331324690nx90tm0F1BS.html", "full_jd": "岗位职责：\n1、负责 AI 智能硬件产品从 0 到 1 全周期产品工作，包含需求洞察、用户研究、产品定义、方案设计、原型输出、版本规划、上线迭代与复盘；\n2、协同研发、测试、市场团队，推动需求落地、跨部门对齐，高效解决项⽬卡点，保障产品按期落地；\n3、紧跟 AI Agent、端侧⼤模型、具⾝智能等前沿技术，善于使用各类 AI 工具辅助产品⼯作，把 AI 能力融入产品设计；\n4、持续跟踪竞品、行业动态，沉淀产品方法论，持续优化产品体验，打造差异化的端侧 AI 硬件产品。\n1、本科及以上学历，有智能硬件 / 消费硬件产品经理实战经验；\n2、热爱产品工作，好奇心强，对新技术、新场景敏感，愿意持续探索端侧 AI、Agent、具身智能方向；\n3、具备优秀的用户洞察能力，擅长穿透表层诉求，抓住用户底层需求，不局限于功能堆砌；\n自驱力强，拥有出色推动力，能主动推进跨团队协作，敢于扛事、高效推进复杂项目；\n4、熟悉 AI 相关技术概念（大模型、Agent、Function Calling、RAG、端侧推理等），懂得用好 AI 工具赋能产品工作，能够和算法、Agent 研发顺畅沟通；\n5、具备良好逻辑、文档能力、原型能力，能够独立输出 PRD、产品方案、 roadmap；", "company_track": "小米生态链核心企业从“外设/充能”向“端侧AI与具身智能硬件”探索", "channel_model": "小米生态链渠道 + 自有品牌 MIIIW / neoseek 全球化电商渠道", "flagship_products": "澎湃秒充能量柱移动电源、GaN快充（AI安心屏/智能控温）、键鼠外设及深圳新设AI硬件线", "design_philosophy": "“小米生态链极简设计 + 电动汽车级安全标准 + AI Agent交互探索”；将传统充电/桌面硬件融入屏幕反馈与AI推理。", "protocols_ecosystem": "小米澎湃秒充协议 + 探索大模型/Agent/Function Calling/RAG 端侧融合", "chip_architecture_clues": "[公开报道实证] 充电产品深度适配小米澎湃秒充协议芯片与PMIC配合AI控温算法；深圳研发中心专门承接大湾区快充芯片与AI新硬件转化。", "supply_chain_model": "北京总部+南京+深圳三大研发中心（技术人才占比>65%），依托大湾区电子元器件与生态链制造基地。", "pm_prep_focus": "偏AI思维与执行力的成长岗（20-25K）：准备用AI工具（Function Calling/RAG/Agent）提升硬件交互体验的Demo或概念方案。"}, {"id": "30", "title": "产品经理（智能家居）双休", "company": "艾姆诗", "brand_parent": "深圳市艾姆诗电商股份有限公司", "industry": "电子商务（跨境大厂）", "funding": "不需要融资（Pre-IPO轮融资）", "size": "500-999人", "salary_raw": "20-28K", "salary_min_k": 20, "salary_max_k": 28, "salary_months": 12, "location": "深圳·龙华区（港之龙商务中心H栋）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "大专", "smart_home_relevance": "强相关（欧美跨境智能床与智能家居精品开发）", "role_type": "跨境精品0-1选品与供应链开发PM", "track": "智能家电与大件家居", "product_lines": "智能电动床/睡眠家居、商用厨家与跨境智能家居大件", "protocols_tech": "欧美市场分析、0-1精品开发流程、卖点与包装评估、供应商池开发与商业谈判", "tags": "C端产品、商用厨家、智能床、市场调研", "resp_summary": "市场/用户/竞品调研与规划；统筹产品定义与实现落地；提炼卖点与包装评估；管理升级调价与停产周期；丰富供应商资源池协同海外上市。", "req_summary": "大专及以上，5年以上精品开发经验且主导过多款爆品从0到1成功开发；熟悉欧美市场分析与商业谈判技巧。", "bonus_summary": "智能床、大件家居跨境爆品成功经验。", "url": "https://www.zhipin.com/job_detail/30e99fecf8b20a2e0n1-09W5EFdY.html", "full_jd": "职责：\n1、负责公司产品规划、市场调研、用户调研、竞品研究，并输出相关报告；\n2、负责公司产品实现，根据合理的产品开发流程，统筹产品定义与实现，确保产品符合规划和定义要求；\n3、负责产品卖点提炼、产品资料初稿，并评估包装设计效果工作；\n4、负责产品生命周期管理，把握产品发展节点，定期完成产品升级、价格调整、停产等管理工作；\n5、负责公司产品上市⼯作，协助企划部门完成营销⽅案、市场资料以及销售⽬标；\n6、协助公司丰富产品供应商资源池，为产品实现拓宽选择机会。\n任职资格\n1、专科及以上学历\n2、5年以上精品开发经验，多主导多款爆品从0到1的成功开发，有创新思维；\n3、具有较强的沟通能力和应变能力，具备⼀定的商业谈判技巧；\n4、熟悉欧美市场分析，用户需求分析，竞争分析，有成功打造爆品经验。", "company_track": "深圳老牌跨境B2C大厂重仓高客单价“智能床/智能家居”精品出海", "channel_model": "Amazon/Aliexpress/独立站 + 全球海外仓大件履约", "flagship_products": "海外智能电动床、智能睡眠家居、商用厨家精品", "design_philosophy": "以跨境大数据选品与海外仓履约能力为基础，切入高毛利、高客单价的大件智能家居蓝海。", "protocols_ecosystem": "大件电动推杆/传感控制与基础无线App遥控，偏重机械可靠性与跨境包装运输防护", "chip_architecture_clues": "[行业常规推断] 智能电动床通常采用低功耗直流推杆电机驱动控制盒 + BLE无线遥控接收模组 + 可选睡眠传感模块。", "supply_chain_model": "AI数字化选品与SRM供应商系统 + 国内大件家居工厂资源池 + 国内外合作海外仓一件代发与售后。", "pm_prep_focus": "跨境精品开发岗（20-28K）：不唯大厂唯爆品经验，重点突出5年以上欧美精品0-1爆品实操业绩、包装降本与供应商谈判能力。"}, {"id": "31", "title": "智能家居软件产品经理（央企，稳定）", "company": "中海科技", "brand_parent": "深圳海智创科技（中海地产央企旗下 / 小海智家）", "industry": "计算机软件（央企智慧人居）", "funding": "不需要融资", "size": "100-499人", "salary_raw": "25-50K·13薪", "salary_min_k": 25, "salary_max_k": 50, "salary_months": 13, "location": "深圳·罗湖区（中海慧智大厦25楼）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（央企1+3+5+N全屋智能核心平台）", "role_type": "全屋智能中控OS与多生态平台PM", "track": "全屋智能与电工照明", "product_lines": "小海智家APP、15.6寸智慧中控屏、小海同学语音助手、照明/安防/遮晾/暖通/影音五大系统", "protocols_tech": "Matter、Zigbee、Wi-Fi 6、蓝牙Mesh、边缘计算/云边端协同、API规范、BIM+IoT", "tags": "智能家居、物联网产品、商业产品", "resp_summary": "制定小海智家APP/智慧中控屏/语音助手路线图；整合照明/安防/遮晾/暖通/影音方案；设计PRD与Matter兼容性标准；把控云边端协同及生态API接入与指标优化。", "req_summary": "本科及以上（计算机/电子/设计），5年以上智能软硬件经验且3年以上智能家居PM经历；熟悉Zigbee/Wi-Fi 6/BLE Mesh/边缘计算/AI；主导过智能家居APP或中控系统0-1。", "bonus_summary": "语音交互、场景化自动环境调节设计及阿里云/腾讯云/生态标准对接经验。", "url": "https://www.zhipin.com/job_detail/4be725a84a09c4220nd42tW6E1JV.html", "full_jd": "薪资具体面议\n一、核心职责\n（一）产品战略规划\n1、基于公司「1+3+5+N」智能化战略（智慧⼈居平台 + 3 ⼤⼊口 + 5 大解决方案 + N ⽣态合作），制定智能家居软件产品中长期路线图，涵盖小海智家 APP、家庭智慧中控屏、小海同学语音助手等核心产品的迭代方向。\n2、深度整合智慧照明、安防、遮晾、暖通环境、影音五大解决方案，推动软件与硬件的无缝协同，打造「安全、便捷、健康、舒适、愉悦、关怀」六位一体的用户体验体系。\n（二）需求洞察与产品设计\n1、主导用户场景调研，提炼家庭安防、环境控制、健康监测等核心需求，结合 2025 年智能家居行业趋势（如 AI 深度应用、云边端协同、绿色节能），设计符合市场竞争力的功能模块。\n2、运用 Axure/Figma 等工具输出高保真原型，编写 PRD 文档，明确交互逻辑、数据流向及与第三方设备的兼容性标准（如 Matter 协议支持）。\n（三）跨部门协作与项目落地\n1、协调研发、测试、硬件、运营等团队，推动产品从立项到量产的全流程管理，确保按时交付。重点把控云端计算中心与边缘计算中心的协同效率，优化本地中控屏的响应速度与多设备联动稳定性。\n2、与生态合作伙伴（如小度、家电品牌）对接，制定 API 接口规范，实现第三方设备的快速接入与统一管理。\n（四）市场与竞争分析\n1、跟踪行业动态，定期输出竞品分析报告，针对小米、华为等生态巨头的产品策略提出差异化建议。关注政策法规变化（如数据安全法、智能家居行业标准），确保产品合规性。\n2、参与制定产品定价策略与推广方案，通过用户教育、体验营销等方式提升「小海智家」品牌认知度。\n（五）数据驱动与持续优化\n1、建立产品关键指标体系（如用户活跃度、设备连接成功率、故障率），通过大数据分析识别体验痛点，驱动功能迭代。例如优化语音助手的语义理解准确率，提升用户对「小海同学」的依赖度。\n2、推动 A/B 测试机制，验证新功能的市场接受度，确保每版更新均符合用户真实需求。\n二、任职要求\n（一）专业背景\n1、本科及以上学历，计算机科学、电子工程、设计等相关专业，5 年以上智能硬件 / 软件产品经验，3 年以上智能家居领域产品管理经历。\n2、熟悉物联网技术架构（如 Zigbee、Wi-Fi 6、蓝牙 Mesh），了解边缘计算、AI 算法在智能家居中的应用场景。\n（二）核心能力\n1、技术理解：能与研发团队高效沟通，清晰阐述软件架构设计需求，对数据库、API 接口开发有基本认知。\n2、用户思维：具备敏锐的需求捕捉能力，擅长将技术语言转化为用户可感知的价值点，例如通过「回家模式」场景整合多设备联动。\n3、项目管理：熟练运用 Jira/Confluence 等工具，有带领跨职能团队完成复杂项目的成功案例。\n4、生态整合：有与硬件厂商、云服务平台（如阿里云、腾讯云）合作的经验，熟悉智能家居行业标准制定流程。\n（三）经验与成果\n1、主导过至少 1 款智能家居 APP 或中控系统的全生命周期管理，从 0 到 1 落地产品者优先。\n2、有语音交互、场景化解决方案设计经验者加分，例如设计过基于用户行为的自动环境调节逻辑。", "company_track": "央企地产“好房子”战略下的全屋智慧空间OS与中控硬件底座", "channel_model": "中海全国精装地产前装标配 + 领潮供应链B2B集采输出", "flagship_products": "15.6寸自研全高清智慧中控屏、海智创HomeOS、小海智家APP、AI管家“小海同学”、全屋体检BIM+IoT", "design_philosophy": "“1+3+5+N” + 行业首创 BIM+IoT 融合（中控屏可一键溯源房屋材质型号并报修）；打破地产精装各品牌App割裂痛点。", "protocols_ecosystem": "Matter、Zigbee、Wi-Fi 6、蓝牙Mesh、KNX跨协议统一接入（小度/小米/华为等生态协同）", "chip_architecture_clues": "[公开报道+行业推断] 15.6寸大屏中控与海慧空间云脑融合边缘计算与端侧大模型；早期曾协同涂鸦IoT底座并持续自研；[行业常规推断] 大屏中控主机多用多核ARM带NPU SoC（如RK3568/RK3588级别）+ 多协议网关模组。", "supply_chain_model": "依托中海“领潮供应链”链长地位实施同台实测、封样集采与联合研发，倒逼上游智能硬件厂标准化交付。", "pm_prep_focus": "央企平台高薪岗（25-50K·13薪）：重点准备大型智能家居APP/中控OS从0到1架构经验、多协议Matter网关兼容逻辑及云边端协同稳定性指标。"}, {"id": "32", "title": "产品经理（阳台储/家储）", "company": "华宝新能", "brand_parent": "华宝新能（Jackery 电小二）", "industry": "新能源（家庭绿电/光储）", "funding": "已上市", "size": "1000-9999人", "salary_raw": "25-40K·14薪", "salary_min_k": 25, "salary_max_k": 40, "salary_months": 14, "location": "深圳·龙华区（嘉安达大厦19F）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（欧美DIY阳台光储与家庭绿电硬件）", "role_type": "全球家储单品定义与商业操盘PM", "track": "家庭储能与充电能源", "product_lines": "Jackery Navi / HomePower Ultra / SolarVault阳台储能、Smile屋顶绿电系统", "protocols_tech": "户用/阳台储能、MRD/PRD、成本目标控制、欧美日市场、VOC迭代、流畅英语", "tags": "阳台储能、家庭储能、智能硬件", "resp_summary": "主导市场/竞品/可行性分析输出MRD；撰写PRD定义规格与成本目标推动研发交付；制定单产品线定位与价格策略；提炼卖点协同上市并以VOC驱动迭代。", "req_summary": "本科及以上，5年以上智能硬件PM经验（熟悉储能产品优先）；具备定义到上市全流程成功记录；强经营与营销意识；流畅英文口语及书面沟通及熟悉欧美日优先。", "bonus_summary": "储能行业经验；欧美日市场及流畅英文。", "url": "https://www.zhipin.com/job_detail/414f0d22d5985c630nZ53tu4FVNV.html", "full_jd": "工作职责\n1.主导市场分析：通过市场调研、用户研究、竞争动态分析、技术和商业可行性评估，制定产品策略与输出MRD和产品规划。\n2.产品定义与交付：撰写产品需求书，定义产品规格，协助开发团队完成产品交付，确保功能、品质、时间和成本目标达成，整合设计、研发、市场资源，推动产品实施落地。\n3.产品策略规划：负责单产品线的产品规划，包括不限于产品定位，市场定位，产品策略，价格策略等。\n4.参与上市过程，协助市场和渠道策划营销活动，提炼输出产品卖点和使⽤场景，撰写产品培训、FAQ等核⼼材料并传递给营销与服务团队，⽀持客户服务，达成用户满意度和销售目标。\n5.需求分析与管理：收集和挖掘需求，通过VOC、定性定量调研等⽅式进行用户洞察，跟踪上线产品市场和用户侧的反馈，需求分层分级管理，并不断进行产品迭代与优化。\n任职资格\n1.5年以上智能硬件产品经理经验，本科及以上学历，熟悉储能行业和储能产品经验优先。\n2.流畅的英文口语及书面沟通水平优先，熟悉欧美日市场优先。\n3.具备较强的市场和经营意识，能够带领业务团队实现财务、市场成功。\n4.具有出色地完成从产品定义到上市的全过程、并在市场上取得成功的记录。\n5.具备一定的营销技能、良好的团队合作沟通能力。", "company_track": "全球便携储能龙头全力拓展“欧美阳台光储与家庭绿电生态”", "channel_model": "M2C全球直销（独立站/Amazon/线下零售）覆盖欧美日核心家庭能源市场", "flagship_products": "Jackery Navi / HomePower Ultra / SolarVault 3 阳台光储系统、Smile屋顶光伏瓦、光充户外电源", "design_philosophy": "“免打孔、几分钟即插即用”DIY家庭绿电，帮欧美家庭绕开高昂电工安装费，并通过AI动态电价算法实现峰谷套利。", "protocols_ecosystem": "Wi-Fi/BLE App能源监控 + 动态电价AI调度算法 + 并网EMS联动", "chip_architecture_clues": "[公开报道实证] 自研自产新型 **氮化镓（GaN）逆变器** 提升效率缩小体积，自研高精度电芯监测与能量均衡 **BMS**；[行业常规推断] 核心采用高算力电力电子DSP/MCU实现双向MPPT与毫秒级并离网切换。", "supply_chain_model": "M2C纵向一体化自有智造基地，SolarVault系列已通过德国VDE、法国EN 50549严苛欧洲并网认证。", "pm_prep_focus": "新能源家储PM（25-40K·14薪）：重点展现欧美日户用能源用户洞察、MRD/PRD商业测算、流畅英文沟通与上市全流程操盘战绩。"}, {"id": "33", "title": "产品GTM", "company": "石头科技", "brand_parent": "石头科技 Roborock", "industry": "智能硬件", "funding": "已上市", "size": "1000-9999人", "salary_raw": "20-40K·16薪", "salary_min_k": 20, "salary_max_k": 40, "salary_months": 16, "location": "深圳·南山区（南山智园D1栋/A5栋）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（扫地机器人头部上市品牌GTM操盘）", "role_type": "硬件全生命周期上市GTM操盘手", "track": "扫地机与家庭机器人", "product_lines": "石头智能扫地机器人（G系列/V系列/P系列）、智能洗地机与洗烘一体机", "protocols_tech": "新品上市GTM操盘、区域渠道拆解、库龄周转、跨端（国内+海外）商业闭环", "tags": "品牌策划经验、制造业经验、需要出差", "resp_summary": "主导新品从立项、准备、上市到退市清尾的GTM全流程管理；拆解区域渠道销量目标并对销售额与库存健康度负责；收集竞品情报拉通产品/MKT/供应链/财经。", "req_summary": "5年以上智能硬件/消费电子产品操盘或销售成功经验；必须具备单一机型或系列从发布到上市的成功操盘案例；熟悉线上线下渠道与大促节奏。", "bonus_summary": "国内+海外跨端操盘经验；强数据驱动与跨部门统筹力。", "url": "https://www.zhipin.com/job_detail/1c58d9b13aa424fd0nF63N25GFFR.html", "full_jd": "岗位职责：\n1、项目管理与跨部门协同：主导新品上市全流程管理，拉通产品、MKT、项目、供应链、客服等部门，把控项目进度，协调资源确保各环节按时交付（如产品上架、库存准备、营销素材输出等），组织内部评审会，拉齐相关方对策略的理解和执⾏标准。\n2、新品销售策略制定与执⾏：输出并落地新品上市GTM操盘⽅案，推动操盘策略拆到区域与渠道，对销量/销售额/库存健康度负责，定期评估市场表现，并以数据为驱动持续推进问题解决，确保上市销售目标达成。\n3、产品生命周期管理：负责产品从⽴项、准备到上市、稳定销售及清尾的生命周期项目管理，预测/要货协同、库龄与周转监控、退市清尾策略与执行闭环，开展复盘和经验总结。\n4、竞争情报收集与分析：持续关注竞争对手动态，分析其市场策略、产品特点定位及价格体系，输出竞争情报报告。提出差异化竞争优势建议，帮助公司在市场中占据有利地位。\n5、跨部门沟通与协作：拉通产品/MKT/渠道零售/供应链交付/财经，确保信息畅通，积极发挥桥梁作用，推动各部门之间的协同配合，确保GTM项目的顺利实施。\n任职资格：\n1、5年以上智能硬件/消费电子相关产品操盘或销售成功经验；\n2、必须具备单一机型或系列产品从发布到上市的成功操盘经验;\n3、熟悉线下渠道分销体系与线上电商大促节奏，有跨端（国内+海外）操盘经验加分；\n4、结果导向，执行力强，具备较强的沟通协调能力和项目管理能力；\n5、有较强的自我驱动力，为人正直、责任心强", "company_track": "全球高端扫地机器人与智能清洁电器领军品牌", "channel_model": "国内外全渠道（Amazon/独立站/国内电商/全球线下大连锁）", "flagship_products": "石头 G20S / V20 / P10S Pro（星阵领航3D ToF固态激光雷达+机械臂）、洗地机、分子筛洗烘一体机", "design_philosophy": "“工程化感知极限突破”；率先用嵌入式双光源3D ToF固态激光雷达替代传统顶部凸起“小蘑菇”，降低机身高度同时提升AI避障精度。", "protocols_ecosystem": "Wi-Fi + BLE快连 + Roborock App + Matter / RRmind GPT 语音大模型联动", "chip_architecture_clues": "[公开实证] 主控深度绑定 **全志科技 Allwinner MR813 / MR527**（CPU+NPU支撑RR-mason算法）；旗舰采用 **艾为电子** 矩阵灯效驱动/音频PA + **圣邦微 SGM41570** PMIC + **欣旺达** 电池及ST/GD32/峰岹电机方案。", "supply_chain_model": "极高国产化率芯片与固态雷达供应链 + 强自研算法壁垒 + 精细化存储芯片（DRAM/Flash）周期备货管控。", "pm_prep_focus": "深圳GTM岗（20-40K·16薪）：核心考察单一爆款机型从发布、区域渠道分销、大促节奏、库存周转到退市清尾的完整操盘战绩。"}, {"id": "34", "title": "硬件产品经理-个护&小家电", "company": "传音控股", "brand_parent": "传音控股 Transsion（Oraimo / Syinix）", "industry": "通信/网络设备", "funding": "已上市", "size": "10000人以上", "salary_raw": "25-40K", "salary_min_k": 25, "salary_max_k": 40, "salary_months": 12, "location": "深圳·南山区（传音大厦27F）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "强相关（新兴市场出海智能小家电与个护）", "role_type": "自研+ODM混合模式出海品类PM", "track": "智能家电与大件家居", "product_lines": "Oraimo/Syinix个护小家电、智能清洁电器、充电与穿戴生态", "protocols_tech": "自研定义+ODM选品混合模式、软硬件协同、供应链成本与商务评估、英语工作语言", "tags": "个护、小家电、ODM、海外市场", "resp_summary": "运用自研+ODM混合模式管理产品线全生命周期；主导自研创新产品定义与ODM选品规格/成本谈判；统筹研发设计及外部ODM交付并基于海外反馈迭代。", "req_summary": "本科及以上，5年以上穿戴/充电/家电/个护规划经验；兼具自研定义与ODM选品落地经验；深谙硬件研发、供应链与成本结构；多方项目管理能力强。", "bonus_summary": "英语可作为工作语言。", "url": "https://www.zhipin.com/job_detail/c0e0b3142b07509b0nVy3927F1tY.html", "full_jd": "1、负责产品线的全生命周期管理，根据业务需求灵活运用自研+ODM混合模式，平衡创新自主性与上市效率。\n2、主导⾃研产品的定义与规划，从⽤户洞察、技术评估、功能定义到软硬件协同设计，推动差异化创新产品的落地。\n3、负责ODM产品的选品评估与⽅案导入，与供应商深度沟通技术规格、成本优化与交付节奏，确保产品竞争力。\n4、统筹市场调研与竞争分析，制定产品线策略与Roadmap，明确不同模式下产品的定位与分⼯。\n5、协同内部研发、设计、供应链及外部ODM厂商，确保项目节奏可控、资源匹配、交付质量达标。\n6、跟踪产品上市后数据与用户反馈，推动自研产品迭代优化及ODM产品的选型调整。\n7、参与供应商资源筛选与管理，建立长期稳定的合作关系，提升供应链响应效率。\n任职资格\n1、本科及以上学历，5年以上穿戴类/充电类/家电类/个护类产品规划经验。\n2、具备自研产品定义经验和ODM选品落地经验，熟悉两种模式的运作逻辑与协同方式。\n3、对硬件研发流程、供应链管理及成本结构有较深理解，能有效评估技术方案与商务条件。\n4、具备出色的市场洞察力与用户思维，能独立完成从调研、定义到上市的全链路工作。\n5、优秀的跨部门沟通与项目推动能力，能同时管理多个内外部合作方。\n6、英语可作为工作语言者优先，能适应海外市场业务沟通需求。", "company_track": "新兴市场手机之王复制“小米生态链”式个护与小家电扩张", "channel_model": "非洲/南亚/东南亚/拉美深厚线下经销网 + Oraimo/Syinix独立品牌 + Carlcare数千售后网点", "flagship_products": "Oraimo 3C/TWS/吸尘器等清洁个护硬件、Syinix 电视/白电/厨房小家电", "design_philosophy": "“深度本地化微创新 + 极致性价比”；针对新兴市场电网不稳设计宽电压、针对炎热气候强化散热与便携续航。", "protocols_ecosystem": "BLE/Wi-Fi基础互联与Oraimo生态App协同", "chip_architecture_clues": "[行业常规推断] 采用高性价比成熟BLE/音频/MCU方案，依托中国成熟方案商快速完成本地化硬件改款与宽电压电源适配。", "supply_chain_model": "“深圳产品定义 + 珠三角ODM/OEM集采 + 非洲/南亚/孟加拉等本地组装工厂”抗关税与物流成本。", "pm_prep_focus": "自研+ODM混合模式PM（25-40K）：面试需讲透什么时候该做差异化自研定义、什么时候用ODM快速卡位抢市场，以及英文海外沟通能力。"}, {"id": "35", "title": "高级产品经理-SKG", "company": "SKG", "brand_parent": "SKG（未来穿戴健康科技）", "industry": "智能硬件", "funding": "不需要融资", "size": "500-999人", "salary_raw": "60-90K·16薪", "salary_min_k": 60, "salary_max_k": 90, "salary_months": 16, "location": "深圳·南山区（未来穿戴健康科技股份有限公司）", "experience": "10年以上（JD写5年以上）", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（智能戒指健康监测软硬一体闭环）", "role_type": "端云健康算法产品化专家PM", "track": "宠物与健康穿戴/个护", "product_lines": "SKG 智能戒指（女性健康/睡眠/HRV监测）、智能穿戴健康生态", "protocols_tech": "PPG/NTC/IMU生理采集、端云能力分工、功耗/精度/隐私权衡、固件+App闭环", "tags": "C端产品、医疗产品", "resp_summary": "负责智能戒指女性健康方向规划；定义生理数据产品化与健康行动闭环；协同算法/固件/App/医学团队在预测精度、功耗与隐私间权衡并构建纠错数据闭环。", "req_summary": "本科及以上，5年以上C端经验含2年以上健康App/可穿戴软硬一体经验；主导过0-1上线；擅长埋点对照实验与算法/医学跨专业规则转化。", "bonus_summary": "智能戒指/手表手环经验；健康订阅会员商业化；AI健康助手；海外多语言产品经验。", "url": "https://www.zhipin.com/job_detail/e6bc529a732d32420nBy29W8FVRT.html", "full_jd": "岗位职责\n1、负责智能戒指女性健康方向的产品规划与版本路线设计，围绕生理数据采集、经期预测、周期节律与健康改善输出产品⽅案\n2、定义戒指⽣理数据在⼥性健康场景下的产品化应用，推动经期记录与预测、周期洞察、易孕期提示等功能在 App 端落地\n3、设计从数据到洞察、建议与⾏动的健康关怀闭环，把周期、睡眠、压力与恢复信号转化为用户看得懂的健康解读与改善建议\n4、与女性健康医学团队协作，明确各功能的适用边界、用户告知方式与表述规范\n5、协同算法、固件、App 与设计团队，确定端侧与云端的能力分工，在预测准确性、功耗与隐私约束之间做出取舍\n6、建立使用数据、预测纠错与用户反馈的分析闭环，输出迭代方案并推动落地\n7、跟进竞品与用户研究，输出女性健康场景的需求洞察与差异化产品策略\n8、落实健康数据的隐私保护要求，参与数据采集、存储与使用方案的评审\n2、任职要求\n1、本科及以上学历，专业不限\n2、5 年以上消费级产品经理经验，其中 2 年以上健康类 App、健康穿戴或软硬件一体产品经验\n3、主导过至少 1 款健康类 App 或可穿戴产品从 0 到 1 的规划与上线，能说明首版功能的取舍与上线结果\n4、有数据驱动的产品迭代经历，能定义指标口径并用埋点、用户访谈或对照实验定位体验问题\n5、有与算法、医学或研究团队协作的经历，能把专业结论转化为用户语言与产品规则\n3、加分项\n1、有女性健康、经期记录、备孕或围绝经期类产品（App 或可穿戴）的产品经验\n2、有智能戒指、手表、手环等可穿戴健康数据产品的经验\n3、有付费会员、订阅或健康服务商业化的产品经验\n4、有个性化推荐、健康评分或 AI 助手在健康场景落地的经验\n5、有海外产品或多语言版本的产品经验\n加分项\n有以下行业经验：智能硬件/消费电子·医疗器械·电子/硬件开发", "company_track": "智能舒缓穿戴龙头向“智能戒指/健康监测穿戴”高阶转型", "channel_model": "国内电商+线下礼品与门店+海外健康穿戴市场", "flagship_products": "SKG 智能戒指（女性健康/经期/睡眠/HRV）、智能颈腰按摩仪、健康穿戴手表手环", "design_philosophy": "“从被动物理舒缓走向24小时无感主动健康监测与行动闭环”；以戒指微型化无感佩戴捕捉睡眠与体温节律。", "protocols_ecosystem": "超低功耗BLE + 端云健康算法分工 + 医疗级数据隐私合规", "chip_architecture_clues": "[公开战略+行业推断] 智能戒指内部需在2-3mm空间内集成 PPG光学心率血氧传感器 + 高精度NTC测温 + IMU运动传感器 + 超低功耗蓝牙MCU（如Nordic系列级别）+ 20mAh级异形微型电池与PMIC，外加钛金属/IPX8灌封。", "supply_chain_model": "广东智能化制造基地（精密SMT+总装）深度绑定微型传感器、异形电池与6-9号多尺码精密模具供应商。", "pm_prep_focus": "顶薪级健康穿戴PM（60-90K·16薪）：重点展现软硬一体健康闭环设计、用埋点/对照实验优化算法准确率，以及端云算力/功耗/隐私三者权衡。"}, {"id": "36", "title": "产品经理（AI眼镜 双休）", "company": "闪极科技", "brand_parent": "闪极科技 SHARGE", "industry": "智能硬件/消费电子", "funding": "A轮", "size": "100-499人", "salary_raw": "25-50K·13薪", "salary_min_k": 25, "salary_max_k": 50, "salary_months": 13, "location": "深圳·龙华区（数字创新中心C栋1401）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（AI拍摄眼镜与系统级OS产品代表）", "role_type": "AI穿戴系统级软件产品PM", "track": "端侧AI与工具穿戴", "product_lines": "闪极 AI「拍拍镜」A1 / Loom OS 录眸系统", "protocols_tech": "XR/AI眼镜系统级软件、Loom OS、多项目研发验收与资源整合", "tags": "C端产品、AI产品、AI眼镜", "resp_summary": "负责AI眼镜系统级软件产品规划与定义；跟踪研发质量、协调测试并管理验收发布；研究行业竞争整合资源保障标准化管控与生命周期成功。", "req_summary": "本科及以上，5年以上软件PM经验及多项目协调经验；了解XR应用场景并有0-1设计经验；出色逻辑表达与产品敏锐度。", "bonus_summary": "系统级软件产品定义经验；软件交互与UI设计经验。", "url": "https://www.zhipin.com/job_detail/d8b24170d4bfdcb60nFy2d2_GVdR.html", "full_jd": "高级产品经理\n岗位职责\n1、负责公司软件产品规划和定义；\n2、跟踪软件产品的研发进展、监控质量，协调产品测试，管理产品验收和发布；\n3、挖掘客户需求、分析行业及竞争，提升产品的竞争力；\n4、行业资源整合，完成产品可⾏性分析、产品标准化管控、产品⽣命周期管理，为产品成功负责；\n任职要求\n1. 本科以上学历，5年以上软件产品经理经验，具备开展多个产品项⽬并进行管理协调的经验\n2. 了解XR行业应⽤场景，有相关产品从零到一设计经验\n3. 对产品有很强的敏锐度，思维活跃，能够快速识别新问题并得出解决方案\n4. 具备出色的书面和口头沟通能力，逻辑清晰，能够很好的表达产品理念及其设计\n5. 有系统级软件产品定义经验优先\n6. 有软件交互设计和UI设计经验优先", "company_track": "极客快充品牌跨界切入“国民级AI拍摄眼镜”赛道", "channel_model": "国内爆款首发+海外子品牌loomos众筹出海", "flagship_products": "闪极 AI「拍拍镜」A1、Loom OS 录眸系统、极客透明移动电源系列", "design_philosophy": "“999元国民级AI眼镜普惠 + 经典眼镜佩戴美学”；联手LOHO解决亚洲人脸型与近视配镜痛点，主打第一人称无感记录。", "protocols_ecosystem": "Loom OS + 接入云天励飞/讯飞/千问/GPT-4o等多大模型 + Wi-Fi/BLE手机同步", "chip_architecture_clues": "[公开拆解实证] 搭载 **紫光展锐 W517**（4核2.0GHz低功耗穿戴芯片）+ **索尼 16MP** 超广角摄像头 + **佰维存储** 2GB+32GB + **国芯微 GX8002** 低功耗语音唤醒 + **AAC瑞声** 0920扬声器 + 艾为功放 + 歌尔阵列麦 + LOHO镜架。", "supply_chain_model": "极致跨界生态组装：芯片/存储/声学/光学全用国产与一线头部方案，把AI眼镜BOM打入千元内。", "pm_prep_focus": "系统级软件PM（25-50K·13薪）：重点准备XR/AI穿戴OS交互定义、端云录音/拍照传输流稳定性及多团队研发质量验收经验。"}, {"id": "37", "title": "产品经理", "company": "breo倍轻松", "brand_parent": "倍轻松 breo（科创板上市）", "industry": "智能硬件", "funding": "已上市", "size": "1000-9999人", "salary_raw": "15-23K", "salary_min_k": 15, "salary_max_k": 23, "salary_months": 12, "location": "深圳·南山区（海信南方大厦19楼）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（上市健康按摩智能硬件）", "role_type": "消费健康硬件常规规划PM", "track": "宠物与健康穿戴/个护", "product_lines": "眼/头/颈部便携智能按摩器、智能明火无烟艾灸盒（姜小竹等）", "protocols_tech": "需求洞察、产品规划文档、硬软协同开发推动、上线数据分析", "tags": "C端产品、电商产品", "resp_summary": "跟踪市场动态做需求与竞品分析；输出产品规划方案与文档；协调研发/设计/运营推动开发迭代；关注全生命周期体验并基于上线数据优化策略。", "req_summary": "良好逻辑思维、信息整理与跨团队沟通推进力；对用户需求敏感具备市场洞察力；基础数据分析能力与强执行力。", "bonus_summary": "消费电子或健康个护电商硬件经验。", "url": "https://www.zhipin.com/job_detail/75b33a2a32c3d46f0nNz0tq0EFVQ.html", "full_jd": "岗位职责:\n1. 跟踪行业市场动态，开展用户需求与竞品分析；\n2. 参与产品规划与设计，输出产品方案及文档；\n3. 协调研发、设计、运营等团队，推动产品开发与迭代；\n4. 关注产品全⽣命周期管理，优化产品功能与⽤户体验；\n5. 分析产品上线后数据表现，提出改进策略与建议。\n任职要求：\n1. 具备良好的逻辑思维与信息整理能⼒；\n2. 沟通协作能力强，能够有效推进跨团队合作；\n3. 对用户需求敏感，具备较强的市场洞察⼒；\n4. 工作细致负责，有较强执行力和结果导向意识；\n5. 熟练掌握常用办公软件，具备基础数据分析能力。", "company_track": "科创板上市便携智能健康按摩硬件开创者", "channel_model": "国内机场高铁高端专柜 + 天猫京东电商 + 海外跨境", "flagship_products": "眼部/头部/颈部仿人手按摩器、智能无烟艾灸盒（姜小竹系列）", "design_philosophy": "“中医经络理论 + 仿人手揉捏机械结构 + 智能温控”；将传统养生体验便携化、消费电子化。", "protocols_ecosystem": "基础BLE/App联动控制，核心聚焦物理按摩手感与温控安全", "chip_architecture_clues": "[行业常规推断] 集成通用MCU、NTC感温探头与精准温控电路、静音微型电机驱动芯片及锂电保护方案。", "supply_chain_model": "珠三角精密微型电机、硅胶/亲肤面料与电子PCBA协同代工及自有品控体系。", "pm_prep_focus": "稳健型上市消费硬件PM（15-23K）：强调跨部门协作推动力、电商用户口碑复盘与产品生命周期维护。"}, {"id": "38", "title": "软件产品经理（智能硬件 / IoT 方向）", "company": "NexBlue", "brand_parent": "NexBlue（云帆源景 / 香港科学园深圳分园）", "industry": "其他新能源（欧洲户用智能充电桩）", "funding": "A轮", "size": "20-99人", "salary_raw": "25-40K·13薪", "salary_min_k": 25, "salary_max_k": 40, "salary_months": 13, "location": "深圳·宝安区（航城智谷·中城未来产业园7栋308）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（欧洲家庭能源HEMS与智能充电桩IoT）", "role_type": "出海IoT配网/云边端全英文PM", "track": "家庭储能与充电能源", "product_lines": "NexBlue Edge/Delta 欧洲家用/社区交流充电桩、安装商工具与云管理平台", "protocols_tech": "Wi-Fi/BLE/4G配网、OCPP、ISO 15118 (Plug & Charge)、负载均衡、OTA、弱网异常处理", "tags": "B端产品、充电桩、社区产品、商业产品、物联网产品、新能源、储能", "resp_summary": "规划欧洲智能充电桩用户App/安装商工具/云平台；设计配网(Wi-Fi/BLE/4G)、负载均衡、功率反馈与OTA跨端流程及弱网/断网/超时异常方案；全英文对接海外客户。", "req_summary": "1-5年软件/设备平台PM经验；理解设备端/固件/App/云平台数据流；能够独立全英文参会、演示与写文档；善用AI工具辅助研究原型并具备核实判断力。", "bonus_summary": "充电桩/储能/逆变器/IoT配置与OTA经验；了解OCPP、ISO 15118、Plug & Charge。", "url": "https://www.zhipin.com/job_detail/fbbd04d4df1a739b0nxy2dy7GFJU.html", "full_jd": "（该岗位涉及全英文面试）\n岗位职责：\n1、负责公司面向欧洲市场的智能充电桩配套软件产品规划与设计，覆盖用户 App、安装商⼯具及云平台；通过海外客户、安装商、销售及售后团队沟通，结合⽤户反馈、服务⼯单和设备数据，理解业务场景，识别并梳理产品需求。\n2、负责产品功能规划、业务流程及交互方案设计，覆盖设备安装、安装商登记、设备配网（Wi-Fi / 蓝⽛ / 4G）、账号与设备绑定、相序及负载均衡配置、远程控制、设备状态与功率反馈、故障提示、OTA 升级等场景；梳理产品信息架构、业务规则及权限管理，兼顾多用户共用、异常操作等实际使用场景。\n3、与硬件、固件及研发团队协作，梳理设备配网、远程控制、状态反馈、故障提示、OTA 升级等跨端业务流程，明确设备端、App 与云平台之间的分工、接口及数据流转方式；推动弱网、断网、操作超时、升级失败等异常场景的处理方案落地。\n4、输出 PRD、业务流程图、交互原型及功能说明，明确产品功能、业务规则、异常处理流程、跨端协作方式及验收标准。\n5、参与需求评审、版本规划、研发跟进、测试验收及产品发布，协调解决项目过程中的问题，结合用户反馈和产品数据持续优化产品体验。\n6、运用 AI 工具辅助市场研究、需求分析、产品方案推演、原型设计及文档整理，能够判断和核实 AI 输出内容，并将其有效应用于实际工作。\n任职要求：\n1、1–5 年软件产品经理相关经验，有 App、Web 或设备管理平台产品经验；完整参与过至少一个产品模块从需求分析到上线交付的全过程，具备独立负责产品模块的能力。\n2、具备较强的需求分析、业务流程梳理及产品设计能力，能够将用户需求转化为清晰、可执行的产品方案；有复杂业务逻辑、权限管理及异常场景设计经验。\n3、了解设备端、固件、App、云平台之间的分工及数据流转方式，能够与硬件及研发团队讨论技术可行性和具体实现方式，推动跨端产品方案落地。\n4、能够独立使用英语参与海外客户会议、需求沟通、产品方案讨论及产品演示；具备英文技术资料阅读、邮件沟通及产品文档撰写能力。\n5、有实际使用 AI 工具辅助需求分析、产品设计、原型制作及文档整理的经验，具备信息核实和结果判断能力。\n加分项：\n有交流充电桩、储能、逆变器、能源管理或其他 IoT 智能硬件产品经验。\n有设备配置与配网、远程控制、设备状态管理、OTA 升级等相关产品设计经验。\n有海外客户沟通、售前支持或海外市场产品开发经验。\n了解 OCPP、ISO 15118、Plug & Charge 等充电协议，或熟悉欧美市场产品特点。", "company_track": "面向北欧/欧洲高端户用与社区能源生态的智能充电桩IoT黑马", "channel_model": "欧洲本地安装商与电力能源运营后台（如Monta）直连，深耕北欧/英国/荷兰", "flagship_products": "NexBlue Edge / Delta 交流智能充电桩、安装商配置App、云端动态负载均衡平台", "design_philosophy": "“硬件预设V2X能力 + 欧洲家庭能源管理系统（HEMS）深度协同”；通过电价低谷与光伏联动帮欧洲家庭省电费。", "protocols_ecosystem": "OCPP 1.6J/2.0.1、ISO 15118-2（Plug & Charge 即插即充 / V2X）、Wi-Fi / BLE / 4G / Ethernet", "chip_architecture_clues": "[公开技术报道+行业推断] 搭载支持复杂ISO 15118硬件加密协议栈与CE/EMC车规级标准的工业/车规级主控芯片及多模通信模组（4G/Wi-Fi/BLE/以太网）。", "supply_chain_model": "大疆/字节/滴滴背景团队在深圳宝安主导软硬件研发 + 大湾区电力电子供应链制造 + 欧洲实地联调。", "pm_prep_focus": "全英文IoT软件PM（25-40K·13薪）：核心准备设备配网(Wi-Fi/BLE/4G)、弱网/断网/OTA失败异常流设计及流利全英文技术演示。"}, {"id": "39", "title": "产品经理（安防 / IoT/AI 硬件方向，跨境）", "company": "启晋网络", "brand_parent": "深圳启晋网络科技有限公司", "industry": "电子商务（跨境硬件出海）", "funding": "不需要融资", "size": "100-499人", "salary_raw": "20-30K", "salary_min_k": 20, "salary_max_k": 30, "salary_months": 12, "location": "深圳·南山区（创智云城A7栋2101）", "experience": "3-5年", "exp_bucket": "3-5年", "education": "本科", "smart_home_relevance": "强相关（跨境安防监控/IPC/AIoT千万级爆品操盘）", "role_type": "跨境安防AIoT供应链共研爆品PM", "track": "门锁安防与IPC", "product_lines": "海外安防监控摄像头、户外IoT硬件、智能音视频与AI穿戴", "protocols_tech": "MRD/PRD、BOM成本比价、供应商新品共研、AI安防落地、亚马逊/独立站千万级操盘", "tags": "电商产品、AI产品", "resp_summary": "海外市场调研制定年度Roadmap与产品组合；输出MRD/PRD联动供应商完成ID与硬件定义；跟踪IoT/AI/安防方案开展供应商共研比价；提炼卖点支撑跨境推广并扛营收。", "req_summary": "本科及以上理工科优先，英语四级流畅读技术资料；3年以上消费电子/IoT经验（安防/AI/音视频落地案例优先）；过往品类销售额千万级及以上；懂BOM成本与比价。", "bonus_summary": "海外安防监控/摄像头/户外IoT、AI智能硬件、语音或音频蓝牙耳机经验。", "url": "https://www.zhipin.com/job_detail/e2059b4132a78e620nxy3du5E1dQ.html", "full_jd": "岗位职责\n1. 市场调研与产品规划：负责海外市场调研，挖掘用户需求、跟踪消费趋势、竞品动态；输出市场分析，制定产品年度 Roadmap、产品组合与新品开发节奏。\n2. 产品定义与立项：独立输出 MRD、PRD，完成产品定位、功能方案、定价、⽬标⼈群定义；联动供应商完成 ID、硬件功能定义，匹配海外市场及品牌要求。\n3. 供应链协同 & 前瞻研创：跟踪 IoT、AI、安防⾏业新技术、新方案；对接上游供应商，开展新品共研、方案评估，在性能、成本之间寻找最优⽅案。\n4. 上市落地与营销赋能：提炼产品核心卖点，输出产品培训文档，配合运营、销售制定上市方案；参与产品素材、详情页策划，支撑跨境推广。\n5. 产品全生命周期管理：持续收集用户反馈、销售数据，驱动产品迭代优化；根据市场表现，规划迭代、清库及退市策略，对产品营收负责。\n 任职要求\n1. 学历 & 背景：本科及以上，理工科优先，英语四级，可流畅阅读英文技术 / 市场资料；**3 年及以上消费电子、智能硬件、IoT 产品经理经验，有安防监控、AI 硬件类产品经验优先**；熟悉亚马逊、独立站等跨境海外市场，有智能家居、音视频硬件成功落地案例。\n2. 项目经验：有爆款产品操盘经验，过往负责品类销售额千万级及以上，可提供项目数据佐证。\n3. 专业能力\n   - 具备海外市场洞察能力，可通过数据挖掘机会，独立完成从调研到产品落地的完整闭环；\n   - 熟悉硬件 BOM 结构，具备成本评估、方案比价能力，把控产品盈利空间；\n   - 理解 AI 在 IoT、安防硬件的落地应用，能借助 AI 工具开展市场分析、需求研判，提升产品规划效率。\n4. 软素质：跨方沟通协调能力强，可对接供应商、研发、运营、销售；逻辑强，擅长挖掘真实用户需求；强结果导向，对产品市场业绩负责。\n5. 加分项\n 海外安防监控、摄像头、户外 IoT 硬件产品经验\n AI 智能硬件、语音智能产品经验\n 音频 / 蓝牙耳机产品经验", "company_track": "深圳南山跨境安防监控与AIoT消费硬件千万级爆品卖家", "channel_model": "Amazon + 独立站跨境DTC出海", "flagship_products": "海外安防监控摄像头、户外IoT设备、智能音视频与AI穿戴", "design_philosophy": "围绕亚马逊与独立站真实用户痛点，联合上游安防方案商微创新共研，追求高毛利千万级爆品转化。", "protocols_ecosystem": "Wi-Fi / 4G低功耗安防监控 + 涂鸦/自研云视频方案", "chip_architecture_clues": "[行业常规推断] 依托深圳安防成熟生态（君正T31/T41、富瀚微、海思等IPC方案+标准镜头模组与公模/私模微调）。", "supply_chain_model": "南山创智云城跨境团队 + 上游供应链共研比价 + 跨境海外仓履约。", "pm_prep_focus": "跨境实战PM（20-30K）：重点晒出过往千万级销售额品类数据、BOM比价压价案例及对AI安防监控痛点的洞察。"}, {"id": "40", "title": "智能硬件产品经理-智能工具类", "company": "科睿控股", "brand_parent": "科睿控股（深圳分公司 / 科睿云仓出海）", "industry": "电子商务（跨境品牌出海）", "funding": "未融资", "size": "100-499人", "salary_raw": "25-30K·13薪", "salary_min_k": 25, "salary_max_k": 30, "salary_months": 13, "location": "深圳·龙岗区（天安云谷一期北区3栋D座1702A）", "experience": "5-10年", "exp_bucket": "5-10年+", "education": "本科", "smart_home_relevance": "拓展相关（对标Anker/HOTO的居家智能工具/传感平台）", "role_type": "硬核工程背景平台化硬件PM", "track": "端侧AI与工具穿戴", "product_lines": "智能工具、锂电通用平台、热成像与AIoT传感硬件（对标Anker/Fanttik/HOTO）", "protocols_tech": "原理图/PCB/MCU、通用电池与主控平台、IoT连接、ODM/OEM改板、CE/FCC/RoHS、硬件拆解", "tags": "原理图/PCB、MCU升级、智能工具、跨境爆品", "resp_summary": "调研欧美市场规划通用电池/主控/IoT连接平台路线；输出覆盖硬件/固件/结构/BOM的PRD；推进ODM开模改板至量产及CE/FCC前置合规；跟踪评价迭代并预研AI传感器。", "req_summary": "本科及以上电子/自动化/计算机优先，5年经验（含电动工具/锂电/AIoT传感/热成像/清洁机器人至少两类）；懂原理图/PCB/MCU；主导过2次以上芯片/算法/结构/IoT技术升级；能拆解还原硬件。", "bonus_summary": "Anker/大疆/绿联/Fanttik/HOTO/石头/追觅背景；AI视觉或热成像经验；电子/嵌入式工程基础。", "url": "https://www.zhipin.com/job_detail/d784e6ac33dccd8b0nx929-6FlRW.html", "full_jd": "核心工作职责\n1.市场与品类规划\n深度调研北美、欧洲等海外及跨境市场，跟踪安克、绿联、Fanttik、HOTO等工具品牌及AI硬件、热成像、综合性智能硬件的赛道动态，输出品类机会与立项报告；\n挖掘亚马逊、TikTok⽤户痛点与评价数据，结合供应链技术成熟度，定义产品差异化卖点与ROI模型；\n规划产品矩阵与技术平台路线：从单⼯具产品逐步延伸⾄通用电池生态、通⽤主控平台、IoT连接能力，支撑多品类复用；\n2.产品定义与需求输出\n具备硬件平台型思维；\n输出完整PRD与技术规格书，覆盖硬件性能、嵌入式固件、交互逻辑、外观结构、BOM成本全维度；\n针对AI功能、传感功能、软件联动部分，可独立输出需求定义与验收标准，能和研发端对齐技术边界；\n精准定义不同价位段产品的性能取舍，平衡成本、体验与上市周期；\n3.研发与供应链全流程管理\n熟悉OEM/ODM，对接外部工厂与内部市场，推进方案选型、开模改板、样机调试、试产量产全流程，管控产品上线节奏；\n牵头解决硬件、固件、结构交叉问题，推动技术方案落地与成本优化；\n前置评估CE、FCC、RoHS等海外合规与专利风险，保障产品可顺利上架全球平台；\n4.上市与迭代\n输出平台Listing卖点、内容素材核心信息，配合运营打造爆款；\n跟踪上线后销售、评价、退货数据，输出软硬件迭代方案，快速响应市场反馈；\n预研AI传感器、热成像、机器人等前沿品类，输出技术预研报告与落地路径；\n任职要求\n1.本科及以上学历，电子工程、自动化、计算机、电子科学、机械电子等相关专业优先；\n2.5年消费级智能硬件产品经理经验，有电动工具、锂电产品、AIoT传感、红外热成像、家用机器人/清洁电器其中至少两类经验；\n3.具备软硬件系统思维：理解嵌入式固件、MCU方案、APP/云连接的基本逻辑，能和研发工程师同频对话，不只是纯外观/结构产品思维；\n4.熟悉硬件产品开发全流程，有供应商ODM/OEM供应链对接经验，具备BOM成本管控与项目管理能力；\n5.过往经历至少主导2次以上的技术升级：比如MCU芯片、算法层面、结构优化层面、硬件布局选型、IOT链接方向；\n6.能看懂原理图，熟悉PCB布局和主流芯片规格；\n7.了解跨境电商规则与海外认证体系，有亚马逊、TikTok平台硬件产品经验优先；\n8.逻辑清晰，数据导向，能在快节奏中平衡产品体验、成本与上市速度。\n9.具备较好的动手能力，能做产品拆解并还原；\n加分项\n有安克、大疆、绿联、Fanttik、HOTO、傲基、石头科技、追觅等同类跨境/智能硬件品牌工作经验；\n有AI视觉、嵌入式智能硬件产品、热成像等规划经验；\n具备电子/嵌入式工程基础，能看懂原理图与基本固件逻辑；", "company_track": "跨境供应链大厂发力对标 Anker / Fanttik / HOTO 的硬核智能工具平台", "channel_model": "北美/欧洲亚马逊、TikTok + 科睿云仓全球海外仓网络", "flagship_products": "锂电智能工具、红外热成像仪、AIoT传感与清洁/工具硬件矩阵", "design_philosophy": "“单品走向通用电池生态与通用主控IoT平台化”；用跨品类复用降低研发与认证边际成本。", "protocols_ecosystem": "IoT蓝牙/Wi-Fi连接、热成像/AI传感联动、通用锂电平台管理", "chip_architecture_clues": "[JD硬核技术要求] 明确要求能看懂原理图、熟悉PCB布局与主流MCU芯片规格，主导过MCU芯片或IoT链接升级；[行业常规推断] 涉及锂电BMS、红外热成像模组与通用MCU平台。", "supply_chain_model": "杭州数字化跨境供应链+海外仓底座 + 深圳天安云谷硬核研发PM对接珠三角ODM/OEM开模改板量产。", "pm_prep_focus": "工程背景PM宝藏岗（25-30K·13薪）：重点准备2次以上主导MCU/算法/结构/IoT技术升级的复盘，展示看懂原理图与动手拆解还原能力。"}], "competency_matrix": [{"dimension": "PRD、软硬协同规格书与系统架构", "frequency": "37 / 40 份JD", "priority": "P0 基础硬门槛", "typical_requirement": "独立撰写MRD/PRD、整机规格书与异常场景逻辑（断网/低电/配网失败/强电单零火/OTA失败），熟练Axure/Figma/draw.io，协调固件/APP/云端/结构。", "representative_companies": "全样本通用（尤其Anker、TCL实业、中海科技、WYZE、NexBlue、科睿控股）", "prep_action": "准备1份脱敏《软硬一体PRD+整机规格书样本》（含按键/LED状态机、BLE/Wi-Fi/4G配网异常流、断网本地兜底、OTA回滚及验收标准）。"}, {"dimension": "硬件全流程管理 (EVT/DVT/PVT & OEM/ODM)", "frequency": "31 / 40 份JD", "priority": "P0 核心分水岭", "typical_requirement": "主导0-1立项、ID/MD、样机试制、EVT/DVT/PVT验证到MP量产爬坡；高薪岗强调整机平台化、ODM/OEM强管控、良率及售后质量闭环。", "representative_companies": "TCL实业、WYZE、智星湾、凯迪仕、Anker、杉川、创维数字、传音、徕芬", "prep_action": "梳理1个完整量产项目的EVT→DVT→PVT→MP复盘（准出标准、安规/结构/射频踩坑、ODM对接资料清单及售后退货问题闭环）。"}, {"dimension": "BOM成本核算、核心器件选型与商业算账", "frequency": "27 / 40 份JD", "priority": "P0 核心硬门槛", "typical_requirement": "掌握整机BOM分布，深度参与SoC/MCU/模组/CMOS/雷达/电池/声学选型与比价谈判；平衡定价、MOQ、库存周转、毛利率与GMV。", "representative_companies": "TCL实业、徕芬科技、WYZE、乐动、Anker、欧瑞博、石头、启晋、科睿", "prep_action": "手写1份标准BOM反推表（零售价→出厂价→SoC/无线/传感器/电池/结构模具摊销/认证摊销→毛利），并掌握原理图/PCB基础及多供防断供策略。"}, {"dimension": "智能家居协议与互联生态 (Matter/Zigbee/Thread/能源)", "frequency": "18 / 40 份JD", "priority": "P0 行业区分度", "typical_requirement": "熟悉Wi-Fi 6/BLE Mesh/Zigbee/Thread/Matter/HomeKit/Google Home/涂鸦/米家；新能源与强电类需懂OCPP、ISO 15118、MODBUS/CAN及单零火。", "representative_companies": "中海科技、Anker、凯迪仕、创维数字、欧瑞博、绿联、酷宅、松诺、NexBlue、本质智连", "prep_action": "熟背《协议与芯片选型作战卡》：Nordic nRF52840 vs Silicon Labs EFR32MG21 vs ESP32-C3/C6 vs Beken BK7231，能讲清Matter Bridge与强电/能源协议。"}, {"dimension": "出海安规认证与英语/跨境GTM商业闭环", "frequency": "25 / 40 份JD", "priority": "P1 深圳高频刚需", "typical_requirement": "熟悉UL/CE/FCC/IEC/EMC/RoHS/3C认证周期；英语流利（NexBlue/亿联/本质智连/WYZE/创维/华宝要求全英文参会或文档）；懂Amazon/海外渠道GTM操盘。", "representative_companies": "Anker、华宝新能、石头科技、创维数字、NexBlue、本质智连、凯迪仕、WYZE、传音", "prep_action": "整理海外认证周期与红线清单（FCC ID/CE-RED/UL强电/VDE并网/Matter认证），并准备1份全英文产品One-Pager与商业定位陈述。"}, {"dimension": "AI视觉/语音/SLAM传感器与端云算力边界", "frequency": "18 / 40 份JD", "priority": "P1 高薪溢价项", "typical_requirement": "懂IPC（T31/T41）、CV掌静脉/3D人脸识别、激光雷达SLAM建图/避障、端云大模型/Agent/RAG及健康穿戴生理算法，在功耗、精度、时延与隐私间权衡。", "representative_companies": "TCL实业、SKG、闪极、乐动、智星湾、追觅、WYZE、凌度、米物、创维数字", "prep_action": "重点攻克3个专题：① IPC视觉链（Sensor+ISP+T31/T41+NPU）；② 清洁/陪伴机器人（全志MR527/旭日5+DTOF雷达SLAM）；③ 端云AI功耗/时延/隐私取舍。"}, {"dimension": "ID/MD/CMF审美、电工结构与硬件拆解习惯", "frequency": "16 / 40 份JD", "priority": "P1 进阶区分度", "typical_requirement": "评审ID/MD/CMF工艺与人机工程（如86盒/欧美Gira电工框、基座面板解耦、眼镜/戒指微缩结构）；能看懂原理图并长期主动拆解全球优秀硬件。", "representative_companies": "Anker、科睿控股、腾展科技、创维数字、立达信、9am TECH、长曜创新", "prep_action": "利用FCC ID内照库建个人《竞品硬件拆解库》，重点拆解：欧瑞博MixPad（高低压双板）、Wyze Cam v4（君正T41+多供Sensor）、闪极A1（W517+索尼16MP）。"}], "chip_categories": [{"category": "智能开关 / 门锁 / 照明 / Matter 节点", "companies": ["Anker(eufy)", "凯迪仕", "立达信", "松诺(SONOFF)", "酷宅", "涂鸦"], "verified": [{"chip": "Nordic nRF52840", "note": "eufy E30 Matter锁、立达信Matter/Thread灯泡（Arm TrustZone安全）"}, {"chip": "乐鑫 ESP32-C3 / C6", "note": "SONOFF/酷宅主力（C6单芯片支持Wi-Fi 6+BLE+Zigbee/Thread/Matter）"}, {"chip": "Silicon Labs EFR32MG21", "note": "欧瑞博MixPad、SONOFF Zigbee网关/产品主力"}, {"chip": "博通集成 BK7231", "note": "涂鸦低成本Wi-Fi+BLE模组主力"}, {"chip": "凯迪仕门锁方案", "note": "腾讯云PalmAI掌静脉+24GHz微波雷达+FPC指纹+STM32级MCU"}], "insight": "电池门锁/传感器必选nRF52840/EFR32超低功耗芯片；常电开关可用ESP32/BK7231；Anker采用“20年不变UL/CE强电基座+可换欧美面板”解耦架构。"}, {"category": "墙面中控屏 & 家庭 AI 中枢", "companies": ["欧瑞博", "绿联科技", "中海科技"], "verified": [{"chip": "Rockchip RK3326 + EFR32MG21", "note": "欧瑞博MixPad D1（FCC ID: 2AWF7-V70X），四核Cortex-A35+Zigbee 3.0"}, {"chip": "Intel N100 / Ryzen R2514 / Core Ultra 7 255H", "note": "绿联NAS家族主控+Aquantia AQC113万兆网卡"}, {"chip": "后摩智能 M50 / NVIDIA Jetson Thor", "note": "绿联HomeAgent HA100 Pro本地AI中枢（存算一体NPU）"}, {"chip": "15.6寸中控 + BIM+IoT OS", "note": "中海科技“1+3+5+N”空间云脑与全屋体检系统"}], "insight": "MixPad采用高低压分板隔离（强电继电器板+低压Linux屏控板排针插接）；绿联/中海代表“本地隐私存储+端侧大模型中枢”新趋势。"}, {"category": "消费级 IPC 摄像头 & 带摄硬件", "companies": ["WYZE", "创维数字", "涂鸦智能", "凌度", "乐木骆", "绿联"], "verified": [{"chip": "北京君正 Ingenic T20 → T31 → T41NQ", "note": "WYZE Cam v3/v4（T41NQ含1.2T NPU）、涂鸦IPC公版"}, {"chip": "安凯微 Anyka AK3918EN080", "note": "Petlibro Granary摄像头喂食器（FCC ID: 2A3DE-PLAF203）"}, {"chip": "高拓讯达 ATBM6062", "note": "WYZE Cam v4 Wi-Fi+BLE模组；混用思特威/格科微/OV CMOS"}, {"chip": "海思 / 联咏 / 安霸 + 索尼 STARVIS", "note": "凌度行车记录仪及安防影像方案"}], "insight": "WYZE靠“Sensor Lottery多供防断供”把BOM压至20-30美元并启用Secure Boot；Petlibro用独立MCU保证断网照常投喂。"}, {"category": "扫地机 / 陪伴 / 割草机器人", "companies": ["石头科技", "追觅科技", "杉川机器人", "乐动机器人", "TCL实业", "智星湾", "长曜创新"], "verified": [{"chip": "全志科技 MR813 / MR527", "note": "石头V20/G20S/P10S Pro与追觅主力（CPU+NPU支撑RR-mason）"}, {"chip": "地瓜机器人 旭日5 (Sunrise 5)", "note": "TCL heyAiMe分体式陪伴机器人量产机+INDEMIND视觉SLAM"}, {"chip": "天穹 SoC / 瑞芯微 RK系列", "note": "追觅孵化“芯际穿越”自研芯片探索；行业主流RK方案"}, {"chip": "乐动 Mini DTOF / 奥比中光 dToF", "note": "乐动年出货72万台供科沃斯/石头/云鲸；杉川自研雷达产线"}], "insight": "导航感知从外置旋转LDS向嵌入式3D ToF固态雷达与RGB AI避障演进；户外割草机用360°三目纯视觉SLAM+ToF摆脱RTK遮挡痛点。"}, {"category": "家庭储能 / 阳台光储 / 智能充电桩", "companies": ["华宝新能", "NexBlue", "本质智连"], "verified": [{"chip": "自研氮化镓 (GaN) 逆变器 + BMS", "note": "华宝新能Jackery Navi/SolarVault阳台光储，过德国VDE/法国EN 50549"}, {"chip": "OCPP 1.6J/2.0.1 + ISO 15118-2", "note": "NexBlue欧洲智能充电桩（Plug & Charge即插即充/V2X/动态负载均衡）"}, {"chip": "PCS / BMS / EMS + MODBUS / CAN", "note": "本质智连户用与工商业储能系统集成（UL/IEC安规）"}], "insight": "欧洲阳台光储（即插即用免电工）与动态电价HEMS充电桩爆发，核心壁垒在于功率半导体/GaN逆变与欧美并网安规认证。"}, {"category": "AI 眼镜 / 智能戒指 / 个护电机", "companies": ["闪极科技", "SKG", "徕芬科技", "米物科技", "倍轻松"], "verified": [{"chip": "紫光展锐 W517 + 索尼 16MP", "note": "闪极A1拍拍镜（佰维2G+32G+国芯微GX8002+AAC瑞声0920扬声器）"}, {"chip": "PPG + NTC + IMU + 超低功耗BLE MCU", "note": "SKG智能戒指微型化方案（20mAh异形电池+钛金属IPX8灌封）"}, {"chip": "11万转BLDC + 思远半导体PMIC", "note": "徕芬高速吹风机/扫振牙刷；米物适配小米澎湃秒充协议"}], "insight": "闪极证明国产穿戴SoC+一线声学光学可将AI拍摄眼镜打入999元；徕芬经验提示PM：重资产自建工厂仅在千万级大单品有效。"}], "prep_checklist": [{"week": "第1周", "title": "制作1页纸《智能家居芯片与协议作战卡》", "detail": "对比 Nordic nRF52840 / Silicon Labs EFR32MG21 / 乐鑫 ESP32-C3&C6 / 博通 BK7231 / 君正 T31&T41 / 全志 MR527 的功耗、带宽、生态与成本带。"}, {"week": "第1周", "title": "用 FCC ID 完成 2 份无损硬件拆解报告", "detail": "查阅欧瑞博 MixPad D1（2AWF7-V70X）高低压分板设计、Petlibro（2A3DE-PLAF203）双MCU断网兜底、Wyze Cam v4 多供 CMOS 策略。"}, {"week": "第2周", "title": "输出 1 份标准化《软硬一体 PRD 样本》", "detail": "覆盖物理按键/LED状态机、BLE/Wi-Fi配网异常流、弱网/断网本地执行兜底、固件OTA双分区回滚与真机验收标准。"}, {"week": "第2周", "title": "手写 1 份《整机 BOM 成本反推测算表》", "detail": "从零售价反推目标出厂价，拆解电子料（SoC/模组/Sensor/电源）+ 结构料（模具摊销）+ 海外认证摊销（UL/CE/FCC/Matter）+ 毛利红线。"}, {"week": "第3周", "title": "打磨 EVT / DVT / PVT & ODM 管控复盘", "detail": "梳理每阶段准出标准、安规/射频/结构公差踩坑解决经过，以及对接 ODM 厂的技术文档清单与试产良率爬坡手段。"}, {"week": "第4周", "title": "准备 3 个量化 STAR 面试故事 + 英文 One-Pager", "detail": "涵盖：① 技术-成本-体验三角权衡；② 量产救火闭环；③ 设备埋点/Amazon VOC 驱动迭代，并备1份全英文产品定位演讲稿。"}]}</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('appData').textContent);
+  const records = DATA.records;
+  const recordMap = new Map(records.map(r => [r.id, r]));
+
+  // 1. Dark mode toggle (two-state per dark-mode-toggle guide)
+  const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const themeBtn = document.getElementById('themeToggle');
+  const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function currentRenderedDark() {
+    const c = metaScheme.content;
+    if (c === 'dark') return true;
+    if (c === 'light') return false;
+    return systemDark();
+  }
+  themeBtn.addEventListener('click', () => {
+    const target = currentRenderedDark() ? 'light' : 'dark';
+    const sys = systemDark() ? 'dark' : 'light';
+    if (target === sys) {
+      try { localStorage.removeItem('color-scheme'); } catch (e) {}
+      metaScheme.content = 'light dark';
+    } else {
+      try { localStorage.setItem('color-scheme', target); } catch (e) {}
+      metaScheme.content = target;
+    }
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'color-scheme') {
+      metaScheme.content = e.newValue ?? 'light dark';
+    }
+  });
+
+  // 2. Tabs with focusgroup + fallback keyboard navigation + hidden="until-found" beforematch
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function activateTab(tab, moveFocus = false) {
+    const targetId = tab.id.replace('tab-', 'panel-');
+    tabs.forEach(t => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      t.toggleAttribute('focusgroupstart', active);
+    });
+    panels.forEach(p => {
+      const show = p.id === targetId;
+      if (show) {
+        p.removeAttribute('hidden');
+        p.setAttribute('tabindex', '0');
+      } else {
+        p.setAttribute('hidden', 'until-found');
+        p.removeAttribute('tabindex');
+      }
+    });
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+    if (moveFocus) tab.focus();
+  }
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('focus', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activateTab(tabs[(idx + 1) % tabs.length], true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activateTab(tabs[0], true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activateTab(tabs[tabs.length - 1], true);
+      }
+    });
+  });
+  panels.forEach(p => {
+    p.addEventListener('beforematch', () => {
+      const t = document.getElementById(p.getAttribute('aria-labelledby'));
+      if (t) activateTab(t);
+    });
+  });
+
+  // 3. Charts: Track distribution & Skill frequency
+  const trackCounts = new Map();
+  records.forEach(r => {
+    const cur = trackCounts.get(r.track) || { count: 0, maxSum: 0 };
+    cur.count += 1;
+    cur.maxSum += Number(r.salary_max_k || 0);
+    trackCounts.set(r.track, cur);
+  });
+  const trackList = Array.from(trackCounts.entries())
+    .map(([name, v]) => ({ name, count: v.count, avgMax: Math.round(v.maxSum / v.count) }))
+    .sort((a, b) => b.count - a.count || b.avgMax - a.avgMax);
+
+  const fTrackSelect = document.getElementById('fTrack');
+  trackList.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.name;
+    opt.textContent = `${t.name} (${t.count})`;
+    fTrackSelect.appendChild(opt);
+  });
+
+  const maxTrackCount = Math.max(...trackList.map(t => t.count), 1);
+  const trackChartEl = document.getElementById('trackChart');
+  trackList.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bar-btn';
+    btn.textContent = t.name;
+    btn.title = `点击筛选：${t.name}`;
+    btn.addEventListener('click', () => {
+      fTrackSelect.value = fTrackSelect.value === t.name ? '' : t.name;
+      applyFilters();
+      document.querySelectorAll('#trackChart .bar-btn').forEach(b => b.classList.toggle('active', b.textContent === fTrackSelect.value));
+    });
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    fill.style.width = `${(t.count / maxTrackCount) * 100}%`;
+    track.appendChild(fill);
+    const metric = document.createElement('div');
+    metric.className = 'bar-metric';
+    metric.textContent = `${t.count}家 · 均顶${t.avgMax}K`;
+    row.append(btn, track, metric);
+    trackChartEl.appendChild(row);
+  });
+
+  const skillKeywords = [
+    { label: 'PRD / 规格书', pattern: /PRD|规格书/i, query: 'PRD' },
+    { label: 'EVT / DVT / PVT', pattern: /EVT|DVT|PVT/i, query: 'EVT' },
+    { label: 'BOM 成本核算', pattern: /BOM/i, query: 'BOM' },
+    { label: 'ODM / OEM 管理', pattern: /ODM|OEM/i, query: 'ODM' },
+    { label: 'Wi-Fi / BLE 无线', pattern: /Wi-Fi|WiFi|蓝牙|BLE/i, query: 'Wi-Fi' },
+    { label: 'Matter / Zigbee / Thread', pattern: /Matter|Zigbee|Thread/i, query: 'Matter' },
+    { label: 'CE / FCC / UL 认证', pattern: /(CE|FCC|UL|3C|VDE|IEC)/i, query: 'FCC' },
+    { label: '端侧 AI / SLAM / CV', pattern: /大模型|Agent|AI|SLAM|视觉|君正|全志/i, query: 'AI' },
+  ];
+  const skillStats = skillKeywords.map(sk => ({
+    ...sk,
+    count: records.filter(r => sk.pattern.test(r.full_jd + ' ' + r.protocols_tech + ' ' + r.chip_architecture_clues)).length
+  })).sort((a, b) => b.count - a.count);
+
+  const skillChartEl = document.getElementById('skillChart');
+  skillStats.forEach(sk => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bar-btn';
+    btn.textContent = sk.label;
+    btn.addEventListener('click', () => {
+      qSearch.value = qSearch.value === sk.query ? '' : sk.query;
+      applyFilters();
+    });
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill alt';
+    fill.style.width = `${(sk.count / records.length) * 100}%`;
+    track.appendChild(fill);
+    const metric = document.createElement('div');
+    metric.className = 'bar-metric';
+    metric.textContent = `${sk.count}/40 (${Math.round((sk.count / records.length) * 100)}%)`;
+    row.append(btn, track, metric);
+    skillChartEl.appendChild(row);
+  });
+
+  // 4. Populate Table cleanly (keep existing <tr> nodes in tbody for sorting!)
+  const tbody = document.getElementById('jobsTbody');
+  const table = document.getElementById('jobsTable');
+  const sortStatus = document.getElementById('sortStatus');
+
+  function makeCell(text, dataVal) {
+    const td = document.createElement('td');
+    if (dataVal !== undefined) td.dataset.value = String(dataVal);
+    td.textContent = text;
+    return td;
+  }
+
+  records.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.id = r.id;
+
+    // Col 0: row header <th>
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.dataset.value = r.company;
+    const compDiv = document.createElement('div');
+    compDiv.textContent = `${r.id}. ${r.company}`;
+    const brandDiv = document.createElement('div');
+    brandDiv.className = 'sub-line';
+    brandDiv.textContent = `${r.funding} · ${r.size}`;
+    th.append(compDiv, brandDiv);
+
+    // Col 1: Title + Role type
+    const tdTitle = document.createElement('td');
+    tdTitle.dataset.value = r.title;
+    const tDiv = document.createElement('div');
+    tDiv.style.fontWeight = '600';
+    tDiv.textContent = r.title;
+    const rtDiv = document.createElement('div');
+    rtDiv.className = 'sub-line';
+    rtDiv.textContent = r.role_type;
+    tdTitle.append(tDiv, rtDiv);
+
+    // Col 2: Salary (numeric sort by salary_max_k)
+    const tdSalary = document.createElement('td');
+    tdSalary.dataset.value = String(r.salary_max_k);
+    const sSpan = document.createElement('span');
+    sSpan.className = 'salary-text';
+    sSpan.textContent = r.salary_raw;
+    const locDiv = document.createElement('div');
+    locDiv.className = 'sub-line';
+    locDiv.textContent = r.location.split('（')[0];
+    tdSalary.append(sSpan, locDiv);
+
+    // Col 3: Exp / Edu
+    const tdExp = document.createElement('td');
+    tdExp.dataset.value = r.exp_bucket;
+    tdExp.textContent = r.experience.split('（')[0];
+    const eduDiv = document.createElement('div');
+    eduDiv.className = 'sub-line';
+    eduDiv.textContent = r.education.split('（')[0];
+    tdExp.appendChild(eduDiv);
+
+    // Col 4: Track + relevance badge
+    const tdTrack = document.createElement('td');
+    tdTrack.dataset.value = r.track;
+    const p1 = document.createElement('span');
+    p1.className = 'pill pill-accent';
+    p1.textContent = r.track;
+    const relDiv = document.createElement('div');
+    relDiv.className = 'sub-line';
+    relDiv.textContent = r.smart_home_relevance.split('（')[0];
+    tdTrack.append(p1, relDiv);
+
+    // Col 5: Products & Chip clues
+    const tdClues = document.createElement('td');
+    const prod = document.createElement('div');
+    prod.className = 'clamp-2';
+    prod.style.fontWeight = '500';
+    prod.textContent = r.flagship_products || r.product_lines;
+    const chip = document.createElement('div');
+    chip.className = 'sub-line clamp-2';
+    chip.textContent = r.chip_architecture_clues || r.protocols_tech;
+    tdClues.append(prod, chip);
+
+    // Col 6: Action button
+    const tdAct = document.createElement('td');
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'btn';
+    openBtn.textContent = '详情 & JD';
+    openBtn.addEventListener('click', () => openDetailModal(r.id));
+    tdAct.appendChild(openBtn);
+
+    tr.append(th, tdTitle, tdSalary, tdExp, tdTrack, tdClues, tdAct);
+    tbody.appendChild(tr);
+  });
+
+  // 5. Filtering
+  const qSearch = document.getElementById('qSearch');
+  const fExp = document.getElementById('fExp');
+  const fSalary = document.getElementById('fSalary');
+  const fRel = document.getElementById('fRel');
+  const matchCountEl = document.getElementById('matchCount');
+
+  function applyFilters() {
+    const q = qSearch.value.trim().toLowerCase();
+    const trk = fTrackSelect.value;
+    const exp = fExp.value;
+    const minTop = Number(fSalary.value || 0);
+    const rel = fRel.value;
+    let shown = 0;
+
+    for (const tr of tbody.rows) {
+      const r = recordMap.get(tr.dataset.id);
+      const hay = [
+        r.company, r.brand_parent, r.title, r.track, r.product_lines,
+        r.flagship_products, r.protocols_tech, r.protocols_ecosystem,
+        r.chip_architecture_clues, r.supply_chain_model, r.full_jd
+      ].join(' ').toLowerCase();
+
+      const okQ = !q || hay.includes(q);
+      const okTrk = !trk || r.track === trk;
+      const okExp = !exp || r.exp_bucket === exp;
+      const okSal = !minTop || Number(r.salary_max_k) >= minTop;
+      const okRel = !rel || (rel === '相关'
+        ? r.smart_home_relevance.startsWith('相关')
+        : r.smart_home_relevance.startsWith(rel));
+
+      const visible = okQ && okTrk && okExp && okSal && okRel;
+      tr.classList.toggle('row-hidden', !visible);
+      if (visible) shown += 1;
+    }
+    matchCountEl.textContent = `当前显示 ${shown} / ${records.length} 个岗位`;
+  }
+
+  [qSearch, fTrackSelect, fExp, fSalary, fRel].forEach(el => {
+    el.addEventListener('input', applyFilters);
+    el.addEventListener('change', applyFilters);
+  });
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    qSearch.value = '';
+    fTrackSelect.value = '';
+    fExp.value = '';
+    fSalary.value = '0';
+    fRel.value = '';
+    document.querySelectorAll('#trackChart .bar-btn').forEach(b => b.classList.remove('active'));
+    applyFilters();
+  });
+
+  // 6. Sortable table (per sortable-table guide: command/--sort + fallback, Intl.Collator, moveBefore fallback)
+  const collator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
+  function sortRows(rows, index, type, direction) {
+    const factor = direction === 'ascending' ? 1 : -1;
+    const val = (row) => {
+      const cell = row.cells[index];
+      return cell.dataset.value ?? cell.textContent.trim();
+    };
+    return rows.sort((a, b) => {
+      const va = val(a);
+      const vb = val(b);
+      if (type === 'number') return factor * (Number(va) - Number(vb));
+      return factor * collator.compare(va, vb);
+    });
+  }
+  function reorderRows(orderedRows) {
+    for (const row of orderedRows) {
+      if (typeof tbody.moveBefore === 'function') {
+        tbody.moveBefore(row, null);
+      } else {
+        tbody.appendChild(row);
+      }
+    }
+  }
+  function sortBy(button) {
+    const th = button.closest('th');
+    const direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+    for (const header of table.tHead.rows[0].cells) header.removeAttribute('aria-sort');
+    th.setAttribute('aria-sort', direction);
+    const rows = sortRows([...tbody.rows], th.cellIndex, th.dataset.type || 'string', direction);
+    if (typeof table.startViewTransition === 'function') {
+      table.startViewTransition(() => reorderRows(rows));
+    } else {
+      reorderRows(rows);
+    }
+    sortStatus.textContent = `已按 ${button.textContent.trim()} ${direction === 'ascending' ? '升序' : '降序'}排列 ${rows.length} 行`;
+  }
+  table.addEventListener('command', (event) => {
+    if (event.command === '--sort') sortBy(event.source);
+  });
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    for (const button of table.tHead.querySelectorAll('button[command="--sort"]')) {
+      button.addEventListener('click', () => sortBy(button));
+    }
+  }
+
+  // 7. Chip Architecture Tab
+  const chipCardsEl = document.getElementById('chipCards');
+  DATA.chip_categories.forEach(cat => {
+    const box = document.createElement('article');
+    box.className = 'card';
+    box.style.boxShadow = 'none';
+    const title = document.createElement('h3');
+    title.style.margin = '0 0 6px';
+    title.style.fontSize = '1rem';
+    title.textContent = cat.category;
+
+    const tagRow = document.createElement('div');
+    tagRow.className = 'tag-row';
+    cat.companies.forEach(cname => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-btn';
+      btn.textContent = cname;
+      btn.addEventListener('click', () => {
+        const clean = cname.split('(')[0];
+        activateTab(document.getElementById('tab-overview'));
+        qSearch.value = clean;
+        applyFilters();
+      });
+      tagRow.appendChild(btn);
+    });
+
+    const list = document.createElement('div');
+    list.className = 'chip-list';
+    cat.verified.forEach(v => {
+      const item = document.createElement('div');
+      item.className = 'chip-item';
+      const nm = document.createElement('div');
+      nm.className = 'chip-name';
+      nm.textContent = v.chip;
+      const nt = document.createElement('div');
+      nt.style.color = 'var(--ink2)';
+      nt.style.marginTop = '2px';
+      nt.textContent = v.note;
+      item.append(nm, nt);
+      list.appendChild(item);
+    });
+
+    const insight = document.createElement('div');
+    insight.style.fontSize = '0.82rem';
+    insight.style.color = 'var(--ink2)';
+    insight.textContent = 'PM 决策启示：' + cat.insight;
+
+    box.append(title, tagRow, list, insight);
+    chipCardsEl.appendChild(box);
+  });
+
+  // 8. Competency & 4-Week Prep Tab
+  const compCardsEl = document.getElementById('compCards');
+  DATA.competency_matrix.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'chip-item';
+    const top = document.createElement('div');
+    top.style.display = 'flex';
+    top.style.justifyContent = 'space-between';
+    top.style.gap = '8px';
+    top.style.flexWrap = 'wrap';
+    const nm = document.createElement('strong');
+    nm.textContent = c.dimension;
+    const badge = document.createElement('span');
+    badge.className = c.priority.startsWith('P0') ? 'pill pill-accent' : 'pill pill-warn';
+    badge.textContent = `${c.frequency} · ${c.priority}`;
+    top.append(nm, badge);
+
+    const req = document.createElement('div');
+    req.style.marginTop = '6px';
+    req.style.color = 'var(--ink2)';
+    req.textContent = c.typical_requirement;
+
+    const act = document.createElement('div');
+    act.style.marginTop = '6px';
+    act.style.color = 'var(--accent)';
+    act.style.fontWeight = '500';
+    act.textContent = '备战产出：' + c.prep_action;
+
+    item.append(top, req, act);
+    compCardsEl.appendChild(item);
+  });
+
+  const PREP_KEY = 'sz-hw-pm-prep-v1';
+  let savedPrep = {};
+  try { savedPrep = JSON.parse(localStorage.getItem(PREP_KEY) || '{}'); } catch (e) {}
+  const prepListEl = document.getElementById('prepList');
+  const prepProgressEl = document.getElementById('prepProgress');
+
+  function updatePrepCount() {
+    const total = DATA.prep_checklist.length;
+    const done = Object.values(savedPrep).filter(Boolean).length;
+    prepProgressEl.textContent = `已完成 ${done} / ${total} 项（自动保存在本地）`;
+  }
+
+  DATA.prep_checklist.forEach((p, idx) => {
+    const key = `step-${idx}`;
+    const row = document.createElement('label');
+    row.className = 'prep-item';
+    if (savedPrep[key]) row.classList.add('done');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!savedPrep[key];
+    cb.addEventListener('change', () => {
+      savedPrep[key] = cb.checked;
+      row.classList.toggle('done', cb.checked);
+      try { localStorage.setItem(PREP_KEY, JSON.stringify(savedPrep)); } catch (e) {}
+      updatePrepCount();
+    });
+
+    const content = document.createElement('div');
+    const head = document.createElement('div');
+    head.className = 'prep-title';
+    head.style.fontWeight = '700';
+    head.textContent = `[${p.week}] ${p.title}`;
+    const desc = document.createElement('div');
+    desc.style.fontSize = '0.82rem';
+    desc.style.color = 'var(--ink2)';
+    desc.style.marginTop = '3px';
+    desc.textContent = p.detail;
+    content.append(head, desc);
+
+    row.append(cb, content);
+    prepListEl.appendChild(row);
+  });
+  updatePrepCount();
+
+  // 9. Detail Modal (<dialog closedby="any"> + Safari light-dismiss fallback)
+  const dialog = document.getElementById('detailDialog');
+  const dlgBadges = document.getElementById('dlgBadges');
+  const dlgTitle = document.getElementById('dlgTitle');
+  const dlgSub = document.getElementById('dlgSub');
+  const dlgBossUrl = document.getElementById('dlgBossUrl');
+  const dlgGrid = document.getElementById('dlgGrid');
+  const dlgJd = document.getElementById('dlgJd');
+  const copyJdBtn = document.getElementById('copyJdBtn');
+
+  document.getElementById('dlgClose').addEventListener('click', () => dialog.close());
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const isDialogContent = (
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width
+      );
+      if (!isDialogContent) dialog.close();
+    });
+  }
+
+  function addDlgBox(title, body) {
+    const box = document.createElement('div');
+    box.className = 'dlg-box';
+    const h = document.createElement('h4');
+    h.textContent = title;
+    const p = document.createElement('div');
+    p.textContent = body || '—';
+    box.append(h, p);
+    dlgGrid.appendChild(box);
+  }
+
+  function openDetailModal(id) {
+    const r = recordMap.get(id);
+    if (!r) return;
+    dlgBadges.innerHTML = '';
+    [
+      { text: r.salary_raw, cls: 'pill-accent' },
+      { text: r.track, cls: 'pill-blue' },
+      { text: r.smart_home_relevance, cls: 'pill-warn' },
+    ].forEach(b => {
+      const span = document.createElement('span');
+      span.className = `pill ${b.cls}`;
+      span.textContent = b.text;
+      dlgBadges.appendChild(span);
+    });
+    dlgTitle.textContent = `${r.id}. ${r.title} — ${r.company}`;
+    dlgSub.textContent = `${r.brand_parent} ｜ ${r.industry} · ${r.funding} · ${r.size} ｜ ${r.location} ｜ ${r.experience} · ${r.education}`;
+    dlgBossUrl.href = r.url;
+
+    dlgGrid.innerHTML = '';
+    addDlgBox('代表产品与赛道定位', `${r.company_track}
+代表产品：${r.flagship_products || r.product_lines}`);
+    addDlgBox('产品设计理念与差异化', r.design_philosophy);
+    addDlgBox('芯片与硬件架构线索（含公开/推断标注）', r.chip_architecture_clues);
+    addDlgBox('通信协议与生态接入', r.protocols_ecosystem || r.protocols_tech);
+    addDlgBox('供应链与制造模式', `${r.supply_chain_model}
+渠道模式：${r.channel_model}`);
+    addDlgBox('PM 备战关注点', r.pm_prep_focus);
+
+    dlgJd.textContent = r.full_jd;
+    copyJdBtn.textContent = '复制 JD 原文';
+    dialog.showModal();
+  }
+
+  copyJdBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(dlgJd.textContent);
+      copyJdBtn.textContent = '已复制 ✓';
+    } catch (e) {
+      copyJdBtn.textContent = '请手动选中复制';
+    }
+  });
+})();
+</script>
+</body>
+</html>
