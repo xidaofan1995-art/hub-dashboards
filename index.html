@@ -180,6 +180,112 @@ h1 { margin: 10px 0 8px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.15;
 }
 body.manage .hide-hint { display: block; }
 
+/* 4-in-1 Aggregated Workbench Quick Strip */
+.hub-quick {
+  margin-top: 22px;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+.hub-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hub-quick-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.hub-quick-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+.hub-quick-sub {
+  font-size: 12px;
+  color: var(--ink3);
+}
+.hub-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.hub-quick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--bg) 55%, var(--panel));
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.hub-quick-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  box-shadow: var(--shadow);
+}
+.hub-quick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hub-quick-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.hub-quick-count {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hub-quick-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.hub-quick-go {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 980px) {
+  .hub-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .hub-quick { margin-top: 16px; padding: 12px; border-radius: 16px; }
+  .hub-quick-grid { gap: 8px; }
+  .hub-quick-card { padding: 10px 10px; border-radius: 12px; }
+  .hub-quick-name { font-size: 12.5px; }
+  .hub-quick-desc { font-size: 11px; }
+}
+
 section { margin-top: 44px; }
 .sec-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 17px; }
 .sec-h h2 { margin: 0; font-size: clamp(21px, 2.8vw, 27px); line-height: 1.28; }
@@ -339,6 +445,50 @@ body.manage .hide-x { display: grid; place-items: center; }
       <circle cx="106" cy="164" r="3" fill="#2563eb"/>
     </svg>
   </header>
+
+  <nav class="hub-quick" aria-label="聚合工作台入口">
+    <div class="hub-quick-head">
+      <div class="hub-quick-title">
+        <span>聚合工作台入口</span>
+        <span class="hub-quick-pill">4 大合集 · Tab 切换</span>
+      </div>
+      <span class="hub-quick-sub">一站式顶部 Tab 切换同类看板，同时保留下方全部独立子路径</span>
+    </div>
+    <div class="hub-quick-grid">
+      <a class="hub-quick-card" href="hw-research-hub/">
+        <div class="hub-quick-top">
+          <span class="hub-quick-name">智能硬件研究与产品库合集</span>
+          <span class="hub-quick-count">7 合 1</span>
+        </div>
+        <p class="hub-quick-desc">全屋 PM、路线图、产品库 300、TRIZ、970 场景、交付件与阳萌</p>
+        <span class="hub-quick-go">进入工作台 →</span>
+      </a>
+      <a class="hub-quick-card" href="hw-learning-hub/">
+        <div class="hub-quick-top">
+          <span class="hub-quick-name">智能硬件 PM 学习库</span>
+          <span class="hub-quick-count">3 合 1</span>
+        </div>
+        <p class="hub-quick-desc">22 章 720 题题库、14 领域知识体系与 PM 知识花园直达</p>
+        <span class="hub-quick-go">进入工作台 →</span>
+      </a>
+      <a class="hub-quick-card" href="overseas-automation-hub/">
+        <div class="hub-quick-top">
+          <span class="hub-quick-name">出海自动化与简报</span>
+          <span class="hub-quick-count">2 合 1</span>
+        </div>
+        <p class="hub-quick-desc">出海自动化工作台与每日出海简报同屏一键切换</p>
+        <span class="hub-quick-go">进入工作台 →</span>
+      </a>
+      <a class="hub-quick-card" href="overseas-topics-hub/">
+        <div class="hub-quick-top">
+          <span class="hub-quick-name">出海专题与产业带合集</span>
+          <span class="hub-quick-count">7 合 1</span>
+        </div>
+        <p class="hub-quick-desc">紧固件、外贸格局、AI 全流程、价值主张、义乌、吉州窑与总索引</p>
+        <span class="hub-quick-go">进入工作台 →</span>
+      </a>
+    </div>
+  </nav>
 
   <section>
     <div class="sec-h"><h2>制造业出海</h2><span>市场 · 流水线 · 工具</span></div>

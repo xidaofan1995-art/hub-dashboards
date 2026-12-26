@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f9ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09111e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,12 16,30 4,12' fill='%232563eb'/%3E%3Cpolygon points='16,2 28,12 16,15' fill='%2367e8f9'/%3E%3C/svg%3E">
+<title>出海自动化与简报 · Hub Dashboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/hub-tabs.css">
+</head>
+<body>
+<div id="hub-root"></div>
+<noscript>
+  <main style="max-width:720px;margin:32px auto;padding:0 16px;font-family:sans-serif">
+    <h1>出海自动化与简报（2 合 1）</h1>
+    <p>需要启用 JavaScript 以使用顶部 Tab 聚合工作台，您也可以直接打开以下看板：</p>
+    <ul>
+      <li><a href="../overseas-automation-workbench/">出海自动化工作台</a></li>
+      <li><a href="../daily-briefing/">每日出海简报</a></li>
+    </ul>
+  </main>
+</noscript>
+<script id="hub-config" type="application/json">
+{
+  "title": "出海自动化与简报",
+  "badge": "2 合 1",
+  "homeHref": "../index.html",
+  "tabs": [
+    {
+      "key": "workbench",
+      "label": "出海自动化工作台",
+      "url": "../overseas-automation-workbench/"
+    },
+    {
+      "key": "briefing",
+      "label": "每日出海简报",
+      "url": "../daily-briefing/"
+    }
+  ]
+}
+</script>
+<script src="../shared/hub-tabs.js" defer></script>
+</body>
+</html>
