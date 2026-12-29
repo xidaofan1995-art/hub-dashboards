@@ -1,0 +1,6 @@
+# Personal selection data belongs in the private workspace only.
+/sellersprite-us/data/
+/sellersprite-us/scripts/
+/sellersprite-us/app.js
+/sellersprite-us/styles.css
+/sellersprite-us/*.zip
