@@ -20,60 +20,21 @@
           <span>返回看板中心</span>
         </a>
         <div class="topbar-meta">
-          <span class="meta-pill">Simon AI OS · 14 域知识架构</span>
+          <span class="meta-pill">Simon AI OS · 知识中心</span>
           <span class="meta-pill num-tabular">2026-12-27 基准</span>
         </div>
       </div>
     </nav>
 
     <main class="wrap">
-      <header class="hero-card">
-        <div class="hero-main">
-          <div class="eyebrow">
-            <svg class="icon-md" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
-              <line x1="8" y1="3.5" x2="8" y2="20.5" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="11.5" y1="9" x2="17.5" y2="9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="11.5" y1="13" x2="16.5" y2="13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="11.5" y1="17" x2="15" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            <span>AUTHORITATIVE KNOWLEDGE ARCHITECTURE · 书架图鉴 &amp; AI 工作流总线</span>
-          </div>
-          <h1 class="hero-title">14 域权威知识体系总看板</h1>
-          <p class="hero-sub">
-            以国际权威标准手册为锚点、以「最多 2 主干 + 1 外挂」为并发约束，打通 5 条真实实践业务线、6 段 AI 工作流下钻与一键可复制 Prompt 反哺闭环。
-          </p>
-          <div class="hero-kpis" aria-label="核心统计">
-            <div class="kpi-chip"><strong class="num-tabular">14</strong><span>权威知识域（A4 / B5 / C5）</span></div>
-            <div class="kpi-chip"><strong class="num-tabular">5</strong><span>绑定实践业务主线</span></div>
-            <div class="kpi-chip"><strong class="num-tabular">8</strong><span>法规与考纲关键时间节点</span></div>
-            <div class="kpi-chip"><strong class="num-tabular">28</strong><span>即用型 AI 工作流与反哺 Prompt</span></div>
-          </div>
-        </div>
-
-        <aside class="hero-legend" aria-label="五组编辑语义分色与并发规则">
-          <div class="legend-title">五组深稳编辑语义分色</div>
-          <ul class="legend-list">
-            <li><span class="swatch swatch-cobalt" aria-hidden="true"></span><span><strong>深钴蓝</strong> · A 层主干 / 系统与产品</span></li>
-            <li><span class="swatch swatch-teal" aria-hidden="true"></span><span><strong>深墨青</strong> · 硬件工程与质量（NPI/APQP）</span></li>
-            <li><span class="swatch swatch-amber" aria-hidden="true"></span><span><strong>古铜琥珀</strong> · 商业、供应链与贸易风控</span></li>
-            <li><span class="swatch swatch-indigo" aria-hidden="true"></span><span><strong>深靛蓝</strong> · AI 架构、自动化与可视化</span></li>
-            <li><span class="swatch swatch-slate" aria-hidden="true"></span><span><strong>石板炭灰</strong> · 法规合规、调研伦理与 UX</span></li>
-          </ul>
-          <div class="rule-callout">
-            <strong>并发调用宪章：</strong>单次任务最多挂载 <strong>2 个主干 + 1 个外挂</strong>，拒绝大而全堆砌。
-          </div>
-        </aside>
-      </header>
-
-      <!-- 区块 1：五大绑定实践业务工作流路由器 -->
+    <header class="intro"><h1>14 域知识体系</h1>
+    <label><input id="searchInput" class="text-input" type="search" aria-label="搜索知识库" placeholder="搜索领域、标准或交付物，例如 AQL"></label></header>
       <section class="panel-section" id="secRouter" aria-labelledby="routerHeading">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">BLOCK 01 · TOP WORKFLOW ROUTER</span>
-            <h2 id="routerHeading">五大绑定实践业务工作流路由器</h2>
+<h2 id="routerHeading">按业务场景选方法</h2>
           </div>
-          <p class="sec-desc">点击任意业务线，下方 14 域书架立即高亮对应的「主干 + 外挂」并解锁组合工作流一键 Prompt。</p>
+<p class="sec-desc">先选场景，再按任务复杂度组合方法。只查资料可直接搜索。</p>
         </div>
 
         <div class="workflow-grid" id="workflowGrid" role="list"></div>
@@ -84,18 +45,19 @@
               <div class="router-banner-title-row">
                 <span class="router-active-code" id="routerActiveCode">W1</span>
                 <h3 class="router-active-name" id="routerActiveName"></h3>
-                <span class="neutral-pill" id="routerActivePriority"></span>
               </div>
-              <p class="router-active-rule" id="routerActiveRule"></p>
+<div class="mode-row"><label>任务模式 <select class="select-input" id="mode"><option value="light">轻量 · 单项分析</option><option value="standard">标准 · 正式交付</option><option value="deep">深度 · 跨领域评审</option></select></label>
+<label id="focusBox">优先使用 <select class="select-input" id="focusMethod"></select></label>
+<label id="extraBox" hidden>补充领域 <select class="select-input" id="extraMethod"></select></label></div>
               <div class="router-match-tags" id="routerMatchTags"></div>
             </div>
             <div class="router-banner-actions">
-              <button class="btn-primary" id="copyCompositeBtn" type="button">复制组合工作流 Prompt</button>
+              <button class="btn-primary" id="copyCompositeBtn" type="button">复制任务提示词</button>
               <button class="btn-ghost" id="clearRouterBtn" type="button">清除高亮</button>
             </div>
           </div>
           <details class="prompt-preview-details">
-            <summary>查看完整组合工作流 Prompt 文本</summary>
+            <summary>预览任务提示词</summary>
             <pre class="prompt-code" id="routerCompositePrompt"></pre>
           </details>
         </div>
@@ -103,30 +65,13 @@
 
       <!-- 筛选与检索工具栏 -->
       <section class="filter-bar" aria-label="书架筛选与搜索">
-        <div class="filter-pills" id="tierFilterGroup" role="group" aria-label="按层级与优先级筛选">
+        <div class="filter-pills" id="tierFilterGroup" role="group" aria-label="按层级筛选">
           <button class="filter-pill is-active" type="button" data-tier="all">全部 <span class="num-tabular">14</span></button>
-          <button class="filter-pill" type="button" data-tier="A">A 层主干 <span class="num-tabular">4</span></button>
-          <button class="filter-pill" type="button" data-tier="B">B 层骨架 <span class="num-tabular">5</span></button>
-          <button class="filter-pill" type="button" data-tier="C">C 层按需 <span class="num-tabular">5</span></button>
-          <button class="filter-pill" type="button" data-tier="priority">P1-P2 优先队列</button>
+          <button class="filter-pill" type="button" data-tier="A">核心主干 <span class="num-tabular">4</span></button>
+          <button class="filter-pill" type="button" data-tier="B">专业方法 <span class="num-tabular">5</span></button>
+          <button class="filter-pill" type="button" data-tier="C">按需组合 <span class="num-tabular">5</span></button>
         </div>
         <div class="filter-controls">
-          <label class="sr-only" for="statusFilter">按演进状态筛选</label>
-          <select class="select-input" id="statusFilter">
-            <option value="all">全部演进状态</option>
-            <option value="第一阶段已收官">第一阶段已收官</option>
-            <option value="第二阶段推进中">第二阶段推进中</option>
-            <option value="已实战调用">已实战调用</option>
-            <option value="待解锁">待解锁</option>
-          </select>
-          <label class="sr-only" for="searchInput">关键词搜索</label>
-          <div class="search-box">
-            <svg class="icon-sm search-icon" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
-              <line x1="13.4" y1="13.4" x2="17" y2="17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <input class="text-input" id="searchInput" type="search" placeholder="搜索领域、标准版本、机构、模板（如 CRA、PMP、A1）">
-          </div>
           <span class="result-counter num-tabular" id="resultCounter" role="status">显示 14 / 14 域</span>
         </div>
       </section>
@@ -135,10 +80,9 @@
       <section class="bookshelf-section" id="secBookshelf" aria-labelledby="bookshelfHeading">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">BLOCK 02 · 14-DOMAIN BOOKSHELF GALLERY</span>
-            <h2 id="bookshelfHeading">14 域权威知识体系书架图鉴</h2>
+<h2 id="bookshelfHeading">知识书架</h2>
           </div>
-          <p class="sec-desc">按 A / B / C 三层分组展示全部官方权威标准；点击任意书卡展开 6 段 AI 工作流框架或一键复制专属 Prompt。</p>
+<p class="sec-desc">打开书卡查原文和示例。书卡上的提示词只使用该领域。</p>
         </div>
 
         <div id="bookshelfRoot"></div>
@@ -148,19 +92,17 @@
         </div>
       </section>
 
-      <!-- 区块 3：关键法规时间轴 + Notebook 迁移与反哺台账 -->
       <section class="panel-section" id="secTimelineLedger" aria-labelledby="timelineHeading">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker">BLOCK 03 · REGULATORY TIMELINE &amp; FEEDBACK LEDGER</span>
-            <h2 id="timelineHeading">关键法规与标准时间轴（2024.3–2027.12）及反哺台账</h2>
+<h2 id="timelineHeading">法规、标准与实践</h2>
           </div>
-          <p class="sec-desc">点击任意时间节点直达对应知识域工作流；同步追踪实战资产沉淀、「超级学神」Notebook 三批导入与 4 步反哺闭环。</p>
+<p class="sec-desc">选择日期查看来源。时间轴为资料基准，不代表已核验最新规定。</p>
         </div>
 
         <div class="timeline-block">
           <div class="sub-head">
-            <h3>8 大法规 / 考纲 / 标准演进节点</h3>
+<h3>关键日期</h3>
             <span class="neutral-pill num-tabular">2024.3 — 2027.12</span>
           </div>
           <div class="timeline-grid" id="timelineGrid"></div>
@@ -169,8 +111,7 @@
         <div class="ledger-layout">
           <div class="ledger-card">
             <div class="sub-head">
-              <h3>已沉淀实战资产与推进中清单</h3>
-              <span class="neutral-pill">A1–A4 · B1–B4 · 外挂 · C1/PMP</span>
+<h3>项目示例</h3>
             </div>
             <div class="asset-list" id="settledAssetList"></div>
           </div>
@@ -178,16 +119,7 @@
           <div class="ledger-side">
             <div class="ledger-card">
               <div class="sub-head">
-                <h3>「超级学神」Notebook 分 3 批迁移待办</h3>
-                <span class="neutral-pill">外部正文导入</span>
-              </div>
-              <div class="batch-list" id="notebookBatchList"></div>
-            </div>
-
-            <div class="ledger-card">
-              <div class="sub-head">
-                <h3>4 步运行反哺闭环规则</h3>
-                <span class="neutral-pill">00_inbox → 02 台账</span>
+<h3>如何复盘</h3>
               </div>
               <ol class="loop-list" id="feedbackLoopList"></ol>
             </div>
@@ -196,7 +128,6 @@
       </section>
 
       <footer class="page-footer">
-        <p><strong>14 域权威知识体系总看板</strong> · 托管于 Hub Dashboards（<code>boards.hevoyage.cn/knowledge-architecture/</code>）· 纯内置高清 SVG 书封，零外链 CDN，支持 <code>?domain=1..14</code> 深链接直达。</p>
         <p>资料声明：各标准正文与认证细则以机构官网为准；法规合规（如 EU CRA / RED / FCC / FTO）在产品量产与出海前须经持牌实验室与专业顾问复核。</p>
       </footer>
     </main>

@@ -24,7 +24,6 @@
   const state = {
     activeWorkflowId: null,
     tierFilter: "all",
-    statusFilter: "all",
     searchQuery: "",
     activeDomainId: null
   };
@@ -34,15 +33,12 @@
   const routerBanner = document.getElementById("routerBanner");
   const routerActiveCode = document.getElementById("routerActiveCode");
   const routerActiveName = document.getElementById("routerActiveName");
-  const routerActivePriority = document.getElementById("routerActivePriority");
-  const routerActiveRule = document.getElementById("routerActiveRule");
   const routerMatchTags = document.getElementById("routerMatchTags");
   const routerCompositePrompt = document.getElementById("routerCompositePrompt");
   const copyCompositeBtn = document.getElementById("copyCompositeBtn");
   const clearRouterBtn = document.getElementById("clearRouterBtn");
 
   const tierFilterGroup = document.getElementById("tierFilterGroup");
-  const statusFilter = document.getElementById("statusFilter");
   const searchInput = document.getElementById("searchInput");
   const resultCounter = document.getElementById("resultCounter");
   const bookshelfRoot = document.getElementById("bookshelfRoot");
@@ -51,7 +47,6 @@
 
   const timelineGrid = document.getElementById("timelineGrid");
   const settledAssetList = document.getElementById("settledAssetList");
-  const notebookBatchList = document.getElementById("notebookBatchList");
   const feedbackLoopList = document.getElementById("feedbackLoopList");
 
   const domainDialog = document.getElementById("domainDialog");
@@ -135,29 +130,39 @@
     }) || null;
   }
 
+  const mode = document.getElementById('mode');
+  const focusMethod = document.getElementById('focusMethod');
+  const extraMethod = document.getElementById('extraMethod');
+  function selected(wf) {
+    if (mode.value === 'light') return [Number(focusMethod.value)];
+    return mode.value === 'deep' ? [...wf.primaryIds, Number(extraMethod.value)] : wf.primaryIds;
+  }
+  function route(wf) {
+    const options = ids => ids.map(id => `<option value="${id}">${escapeHtml(domainMap.get(id).name)}</option>`).join('');
+    if (routerBanner.dataset.workflow !== wf.id) {
+      focusMethod.innerHTML = options([...wf.primaryIds, ...wf.pluginIds]);
+      extraMethod.innerHTML = options(wf.pluginIds);
+      routerBanner.dataset.workflow = wf.id;
+      mode.value = 'light';
+    }
+    document.getElementById('focusBox').hidden = mode.value !== 'light';
+    document.getElementById('extraBox').hidden = mode.value !== 'deep';
+    const methods = selected(wf).map(id => domainMap.get(id));
+    routerMatchTags.innerHTML = methods.map(d => `<button class="neutral-pill" type="button" data-open-domain="${d.id}">${escapeHtml(d.name)} ↗</button>`).join('');
+    const task = {light:'只回答当前问题，给出一条建议和最关键的依据。',standard:'给出一份可直接使用的交付草稿，列明验收条件。',deep:'比较可选方案的风险与取舍，给出建议、验证步骤及需人工决策的事项。'}[mode.value];
+    routerCompositePrompt.textContent = [`${wf.name}：[填写问题、现有证据及限制]`, ...methods.map(d => `${d.coverTitle}：${d.name}。参考输出：${d.workflowMount.mvd}。`),task,'只选与问题相关的输出，区分事实和假设，标明来源和待核实项。不得代替审批。'].join('\n');
+  }
+  for (const el of [mode,focusMethod,extraMethod]) el.addEventListener('change',()=>{route(getActiveWorkflow());renderBookshelf()});
   function getWorkflowMatchRole(domainId) {
-    const wf = getActiveWorkflow();
-    if (!wf) return null;
-    const pIdx = wf.primaryIds.indexOf(domainId);
-    if (pIdx !== -1) {
-      return { kind: "primary", label: "主干 #" + (pIdx + 1) };
-    }
-    if (wf.pluginIds.indexOf(domainId) !== -1) {
-      return { kind: "plugin", label: "外挂 · 二选一" };
-    }
-    return null;
+    const wf=getActiveWorkflow();
+    if(!wf) return null;
+    const pos=selected(wf).indexOf(domainId);
+    if(pos<0) return null;
+    return pos===2 ? {kind:'plugin',label:'补充'} : {kind:'primary',label:'主干'};
   }
 
   function domainMatchesFilters(domain) {
-    if (state.tierFilter === "priority") {
-      if (!domain.priorityQueue) return false;
-    } else if (state.tierFilter !== "all" && domain.tier !== state.tierFilter) {
-      return false;
-    }
-
-    if (state.statusFilter !== "all" && domain.status !== state.statusFilter) {
-      return false;
-    }
+    if(state.tierFilter !== "all" && domain.tier !== state.tierFilter) return false;
 
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return true;
@@ -172,7 +177,7 @@
       domain.officialVersion,
       domain.agencies.join(" "),
       domain.status,
-      domain.statusDetail,
+      domain.workflowMount.mvd, domain.workflowMount.triggers.join(" "),
       domain.boundProjects.join(" "),
       domain.assets.map(function (a) { return a.code + " " + a.name; }).join(" "),
       domain.keyDates.map(function (k) { return k.date + " " + k.label; }).join(" ")
@@ -185,28 +190,11 @@
   function renderWorkflowRouter() {
     const html = DATA.WORKFLOWS.map(function (wf) {
       const isActive = wf.id === state.activeWorkflowId;
-      const primaryText = wf.primaryIds.map(function (id) {
-        const d = domainMap.get(id);
-        return "方向 " + id + " " + d.coverTitle;
-      }).join(" + ");
-      const pluginText = wf.pluginIds.map(function (id) {
-        const d = domainMap.get(id);
-        return "方向 " + id + " " + d.coverTitle;
-      }).join(" / ");
-
       return (
         '<button type="button" class="workflow-card' + (isActive ? " is-active" : "") + '" ' +
         'data-sem="' + wf.semantic + '" data-wf-id="' + wf.id + '" aria-pressed="' + (isActive ? "true" : "false") + '">' +
-        '<div class="wf-top">' +
-        '<span class="wf-code num-tabular">' + escapeHtml(wf.code) + "</span>" +
-        '<span class="neutral-pill">' + escapeHtml(wf.priority) + "</span>" +
-        "</div>" +
         '<h3 class="wf-name">' + escapeHtml(wf.name) + "</h3>" +
         '<p class="wf-tagline">' + escapeHtml(wf.tagline) + "</p>" +
-        '<div class="wf-mapping">' +
-        '<div class="wf-map-line"><strong>主干：</strong>' + escapeHtml(primaryText) + "</div>" +
-        '<div class="wf-map-line"><strong>外挂：</strong>' + escapeHtml(pluginText) + "</div>" +
-        "</div>" +
         "</button>"
       );
     }).join("");
@@ -216,6 +204,10 @@
     const active = getActiveWorkflow();
     if (!active) {
       routerBanner.hidden = true;
+      routerMatchTags.replaceChildren();
+      routerCompositePrompt.textContent = '';
+      routerBanner.querySelector('details').open = false;
+      delete routerBanner.dataset.workflow;
       return;
     }
 
@@ -223,28 +215,7 @@
     routerBanner.setAttribute("data-sem", active.semantic);
     routerActiveCode.textContent = active.code;
     routerActiveName.textContent = active.name;
-    routerActivePriority.textContent = active.priority;
-    routerActiveRule.textContent = active.ruleNote;
-    routerCompositePrompt.textContent = active.compositePrompt;
-
-    const tags = [];
-    active.primaryIds.forEach(function (id, idx) {
-      const d = domainMap.get(id);
-      tags.push(
-        '<button type="button" class="neutral-pill" data-open-domain="' + id + '">' +
-        "主干 #" + (idx + 1) + " · 方向 " + id + "：" + escapeHtml(d.name) +
-        "</button>"
-      );
-    });
-    active.pluginIds.forEach(function (id) {
-      const d = domainMap.get(id);
-      tags.push(
-        '<button type="button" class="neutral-pill" data-open-domain="' + id + '">' +
-        "外挂候选 · 方向 " + id + "：" + escapeHtml(d.name) +
-        "</button>"
-      );
-    });
-    routerMatchTags.innerHTML = tags.join("");
+    route(active);
   }
 
   /* 2. 渲染 14 域书架图鉴 */
@@ -263,7 +234,7 @@
       const cardsHtml = visibleDomains.map(function (d) {
         const match = getWorkflowMatchRole(d.id);
         let cardStateCls = "";
-        if (activeWf) {
+        if (activeWf && !state.searchQuery) {
           if (match && match.kind === "primary") {
             cardStateCls = " is-match-primary";
           } else if (match && match.kind === "plugin") {
@@ -278,17 +249,8 @@
             escapeHtml(match.label) + "</span>"
           : "";
 
-        const projectPills = d.boundProjects.map(function (p) {
-          return '<span class="neutral-pill">' + escapeHtml(p) + "</span>";
-        }).join("");
 
-        const datePills = d.keyDates.map(function (k) {
-          return '<span class="neutral-pill num-tabular">节点 ' + escapeHtml(k.date) + "</span>";
-        }).join("");
 
-        const p1Pill = d.id === 4
-          ? '<span class="neutral-pill">P1 升级核心主干</span>'
-          : "";
 
         return (
           '<article class="book-card' + cardStateCls + '" data-sem="' + d.semantic + '" data-domain-id="' + d.id + '">' +
@@ -300,18 +262,15 @@
           '<span class="domain-index num-tabular">方向 ' + (d.id < 10 ? "0" + d.id : d.id) + "</span>" +
           '<span class="neutral-pill">' + escapeHtml(d.tier + " 层") + "</span>" +
           '<span class="neutral-pill">' + escapeHtml(d.status) + "</span>" +
-          p1Pill +
           matchBadgeHtml +
           "</div>" +
           '<button type="button" class="book-title-btn" data-open-domain="' + d.id + '">' +
           '<h4 class="book-title">' + escapeHtml(d.name) + "</h4>" +
           "</button>" +
-          '<p class="book-version">' + escapeHtml(d.officialVersion) + "</p>" +
-          '<p class="book-status-detail">' + escapeHtml(d.agencies.join(" / ")) + " · " + escapeHtml(d.statusDetail) + "</p>" +
-          '<div class="book-tags">' + projectPills + datePills + "</div>" +
+          '<p class="book-version">' + escapeHtml(d.coverTitle + ' · ' + d.agencies.join(' / ')) + '</p>' +
           '<div class="book-actions">' +
-          '<button type="button" class="btn-ghost" data-copy-domain-prompt="' + d.id + '">复制 AI Prompt</button>' +
-          '<button type="button" class="btn-secondary" data-open-domain="' + d.id + '">展开工作流框架 →</button>' +
+          '<button type="button" class="btn-ghost" data-copy-domain-prompt="' + d.id + '">复制提示词</button>' +
+          '<button type="button" class="btn-secondary" data-open-domain="' + d.id + '">查看方法 →</button>' +
           "</div>" +
           "</div>" +
           "</article>"
@@ -337,7 +296,6 @@
     emptyState.hidden = totalVisible !== 0;
   }
 
-  /* 3. 渲染法规时间轴与 Notebook / 反哺台账 */
   function renderTimelineAndLedger() {
     timelineGrid.innerHTML = DATA.TIMELINE.map(function (item) {
       const d = domainMap.get(item.domainId);
@@ -366,19 +324,6 @@
         "</div>" +
         '<p class="asset-desc">' + escapeHtml(a.desc) + "</p>" +
         '<div class="book-tags">' + links + "</div>" +
-        "</div>"
-      );
-    }).join("");
-
-    notebookBatchList.innerHTML = DATA.LEDGER.notebookBatches.map(function (b) {
-      return (
-        '<div class="batch-row">' +
-        '<div class="batch-row-top">' +
-        "<strong>" + escapeHtml(b.batch) + "</strong>" +
-        '<span class="neutral-pill">' + escapeHtml(b.status) + "</span>" +
-        "</div>" +
-        '<p class="batch-domains">' + escapeHtml(b.domains) + "</p>" +
-        '<p class="batch-note">' + escapeHtml(b.note) + "</p>" +
         "</div>"
       );
     }).join("");
@@ -472,10 +417,9 @@
       '<h1 id="dialogTitle" class="dialog-main-title">' + escapeHtml(domain.name) + "</h1>" +
       '<p class="dialog-en-title">' + escapeHtml(domain.enName) + "</p>" +
       '<dl class="meta-kv-list">' +
-      '<div class="meta-kv-row"><dt>官方版本</dt><dd>' + escapeHtml(domain.officialVersion) + "</dd></div>" +
+      '<div class="meta-kv-row"><dt>收录版本</dt><dd>' + escapeHtml(domain.officialVersion) + "</dd></div>" +
       '<div class="meta-kv-row"><dt>维护机构</dt><dd>' + escapeHtml(domain.agencies.join(" / ")) + "</dd></div>" +
-      '<div class="meta-kv-row"><dt>演进状态</dt><dd>' + escapeHtml(domain.status + "（" + domain.statusDetail + "）") + "</dd></div>" +
-      '<div class="meta-kv-row"><dt>学习与考证</dt><dd>' + escapeHtml(domain.certAdvice) + "</dd></div>" +
+      '<div class="meta-kv-row"><dt>资料状态</dt><dd>' + escapeHtml(domain.status + "（" + domain.statusDetail + "）") + "</dd></div>" +
       "</dl>" +
       '<div class="official-links">' + officialLinksHtml + "</div>" +
       keyDatesHtml +
@@ -485,14 +429,13 @@
 
       /* ② AI 工作流挂载位 */
       '<section class="drill-section">' +
-      '<div class="drill-head"><span class="drill-num num-tabular">2</span><h2>AI 工作流挂载位（何时调用）</h2></div>' +
+      '<div class="drill-head"><span class="drill-num num-tabular">2</span><h2>何时使用</h2></div>' +
       '<div class="mount-grid">' +
       '<div class="mount-box"><h3>核心触发场景</h3><ul>' +
       domain.workflowMount.triggers.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") +
       "</ul></div>" +
-      '<div class="mount-box"><h3>绑定项目与并发限制</h3>' +
+      '<div class="mount-box"><h3>适用场景</h3>' +
       "<p><strong>绑定业务：</strong>" + escapeHtml(domain.boundProjects.join("；")) + "</p>" +
-      "<p><strong>并发规则：</strong>" + escapeHtml(domain.workflowMount.concurrency) + "</p>" +
       "</div>" +
       '<div class="mount-box"><h3>上游输入（Upstream Inputs）</h3><p>' + escapeHtml(domain.workflowMount.upstream) + "</p></div>" +
       '<div class="mount-box"><h3>最小可执行输出物（MVD）</h3><p>' + escapeHtml(domain.workflowMount.mvd) + "</p></div>" +
@@ -501,41 +444,39 @@
 
       /* ③ 按工作流步骤编排的知识点 */
       '<section class="drill-section">' +
-      '<div class="drill-head"><span class="drill-num num-tabular">3</span><h2>按工作流步骤编排的知识点（Workflow Steps）</h2></div>' +
+      '<div class="drill-head"><span class="drill-num num-tabular">3</span><h2>操作步骤</h2></div>' +
       '<div class="steps-grid">' + stepsHtml + "</div>" +
       "</section>" +
 
       /* ④ 面向 AI 的双提示词模板 */
       '<section class="drill-section">' +
-      '<div class="drill-head"><span class="drill-num num-tabular">4</span><h2>面向 AI 的双提示词模板（一键复制）</h2></div>' +
+      '<div class="drill-head"><span class="drill-num num-tabular">4</span><h2>任务与复盘</h2></div>' +
       '<div class="prompt-pair">' +
       '<div class="prompt-card">' +
       '<div class="prompt-card-head">' +
-      "<h3>【工作流生成 Prompt】启动任务与产出一手交付件</h3>" +
-      '<button type="button" class="btn-primary" data-copy-modal-prompt="generate">复制工作流生成 Prompt</button>' +
+      "<h3>生成交付草稿</h3>" +
+      '<button type="button" class="btn-primary" data-copy-modal-prompt="generate">复制任务提示词</button>' +
       "</div>" +
       '<pre class="prompt-code">' + escapeHtml(domain.prompts.generate) + "</pre>" +
       "</div>" +
       '<div class="prompt-card">' +
       '<div class="prompt-card-head">' +
-      "<h3>【实战反哺 Prompt】沉淀偏差至 00_inbox 与 02 反哺台账</h3>" +
-      '<button type="button" class="btn-secondary" data-copy-modal-prompt="feedback">复制实战反哺 Prompt</button>' +
+      "<h3>项目复盘</h3>" +
+      '<button type="button" class="btn-secondary" data-copy-modal-prompt="feedback">复制复盘提示词</button>' +
       "</div>" +
       '<pre class="prompt-code">' + escapeHtml(domain.prompts.feedback) + "</pre>" +
       "</div>" +
       "</div>" +
       "</section>" +
 
-      /* ⑤ 关联实战模板与待导入正文清单 */
       '<section class="drill-section">' +
-      '<div class="drill-head"><span class="drill-num num-tabular">5</span><h2>关联实战模板与待导入正文清单</h2></div>' +
+      '<div class="drill-head"><span class="drill-num num-tabular">5</span><h2>交付物示例</h2></div>' +
       '<div class="drill-asset-list">' + assetsHtml + "</div>" +
-      '<p class="notebook-note"><strong>「超级学神」Notebook 迁移批次：</strong>' + escapeHtml(domain.notebookBatch) + "</p>" +
       "</section>" +
 
-      /* ⑥ 版本演进与运行反哺记录 */
+      /* ⑥ 版本复核 */
       '<section class="drill-section">' +
-      '<div class="drill-head"><span class="drill-num num-tabular">6</span><h2>版本演进与运行反哺记录</h2></div>' +
+      '<div class="drill-head"><span class="drill-num num-tabular">6</span><h2>版本复核</h2></div>' +
       '<div class="changelog-list">' + changelogHtml + "</div>" +
       "</section>";
 
@@ -599,7 +540,7 @@
   copyCompositeBtn.addEventListener("click", function () {
     const wf = getActiveWorkflow();
     if (!wf) return;
-    copyText(wf.compositePrompt, copyCompositeBtn, "已复制「" + wf.name + "」组合工作流 Prompt");
+    copyText(routerCompositePrompt.textContent,copyCompositeBtn,"已复制任务提示词");
   });
 
   tierFilterGroup.addEventListener("click", function (e) {
@@ -612,21 +553,16 @@
     renderBookshelf();
   });
 
-  statusFilter.addEventListener("change", function () {
-    state.statusFilter = statusFilter.value;
-    renderBookshelf();
-  });
-
   searchInput.addEventListener("input", function () {
     state.searchQuery = searchInput.value;
+    document.getElementById('secRouter').hidden = !!state.searchQuery.trim();
     renderBookshelf();
   });
 
   resetFiltersBtn.addEventListener("click", function () {
     state.tierFilter = "all";
-    state.statusFilter = "all";
     state.searchQuery = "";
-    statusFilter.value = "all";
+    document.getElementById('secRouter').hidden=false;
     searchInput.value = "";
     Array.prototype.forEach.call(tierFilterGroup.querySelectorAll(".filter-pill"), function (el) {
       el.classList.toggle("is-active", el.getAttribute("data-tier") === "all");
@@ -641,7 +577,7 @@
       const id = Number(copyCardBtn.getAttribute("data-copy-domain-prompt"));
       const d = domainMap.get(id);
       if (d) {
-        copyText(d.prompts.generate, copyCardBtn, "已复制方向 " + d.id + "「工作流生成 Prompt」");
+        copyText(d.prompts.generate, copyCardBtn, "已复制方向 " + d.id + "「任务提示词」");
       }
       return;
     }
@@ -651,7 +587,7 @@
       const kind = copyModalBtn.getAttribute("data-copy-modal-prompt");
       const d = domainMap.get(state.activeDomainId);
       if (d && d.prompts[kind]) {
-        const label = kind === "generate" ? "工作流生成 Prompt" : "实战反哺 Prompt";
+        const label = kind === "generate" ? "任务提示词" : "复盘提示词";
         copyText(d.prompts[kind], copyModalBtn, "已复制方向 " + d.id + "「" + label + "」");
       }
       return;
