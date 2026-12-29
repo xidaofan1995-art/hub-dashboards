@@ -1,0 +1,81 @@
+{
+  "total": 1710,
+  "categories": [
+    {
+      "name": "其他",
+      "count": 424
+    },
+    {
+      "name": "笔类收纳",
+      "count": 309
+    },
+    {
+      "name": "文件夹",
+      "count": 283
+    },
+    {
+      "name": "书写夹板",
+      "count": 208
+    },
+    {
+      "name": "活页收纳袋",
+      "count": 106
+    },
+    {
+      "name": "卡片保护",
+      "count": 103
+    },
+    {
+      "name": "文具",
+      "count": 87
+    },
+    {
+      "name": "热转印材料",
+      "count": 81
+    },
+    {
+      "name": "会议夹与活页本",
+      "count": 63
+    },
+    {
+      "name": "名片收纳",
+      "count": 33
+    },
+    {
+      "name": "圣诞用品",
+      "count": 13
+    }
+  ],
+  "chunks": [
+    {
+      "index": 0,
+      "file": "brands/sooez/catalog/cat-chunk-00.json",
+      "count": 420,
+      "bytes": 137643
+    },
+    {
+      "index": 1,
+      "file": "brands/sooez/catalog/cat-chunk-01.json",
+      "count": 420,
+      "bytes": 127692
+    },
+    {
+      "index": 2,
+      "file": "brands/sooez/catalog/cat-chunk-02.json",
+      "count": 420,
+      "bytes": 130278
+    },
+    {
+      "index": 3,
+      "file": "brands/sooez/catalog/cat-chunk-03.json",
+      "count": 420,
+      "bytes": 122485
+    },
+    {
+      "index": 4,
+      "file": "brands/sooez/catalog/cat-chunk-04.json",
+      "count": 30,
+      "bytes": 8364
+    }
+  ]
+}

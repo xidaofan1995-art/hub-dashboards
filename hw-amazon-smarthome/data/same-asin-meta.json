@@ -1,0 +1,18 @@
+{
+  "total": 717,
+  "uniqueAsins": 324,
+  "chunks": [
+    {
+      "index": 0,
+      "file": "same/same-chunk-00.json",
+      "count": 400,
+      "bytes": 155245
+    },
+    {
+      "index": 1,
+      "file": "same/same-chunk-01.json",
+      "count": 317,
+      "bytes": 123335
+    }
+  ]
+}

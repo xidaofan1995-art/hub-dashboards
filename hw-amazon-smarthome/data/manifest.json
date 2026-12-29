@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "line": "hw-amazon-smarthome",
+  "businessDomain": "智能硬件 · 智能家居亚马逊出海对标（麦乐克方向）",
+  "marketplace": "US + DE/FR/JP/UK",
+  "latestSnapshot": "2026-12-23",
+  "updatedAt": "2026-12-27T12:54:40.310Z",
+  "isolationPolicy": "仅承载智能家居 45 款对标、毫米波专题及 US/DE/FR/JP/UK 智能家居样本；严格隔离个人选品 55 款及 Sooez 数据",
+  "counts": {
+    "opportunities": 45,
+    "top5": 5,
+    "decisions": 45,
+    "catalogRecords": 11061,
+    "catalogUniqueAsins": 10669,
+    "catalogChunks": 45,
+    "mmwaveProducts": 20,
+    "mmwaveReviews": 100,
+    "vocSamples": 46,
+    "reviewLinks": 29,
+    "groups": 201,
+    "crossMarketRows": 48,
+    "sameAsinRows": 717,
+    "sameAsinUnique": 324,
+    "sameAsinChunks": 2,
+    "keywordSignals": 333,
+    "keywordTrends": 30
+  }
+}

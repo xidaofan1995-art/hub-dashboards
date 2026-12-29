@@ -1,0 +1,462 @@
+{
+  "totalRecords": 11061,
+  "uniqueAsins": 10669,
+  "markets": [
+    {
+      "code": "US",
+      "count": 7095
+    },
+    {
+      "code": "FR",
+      "count": 1089
+    },
+    {
+      "code": "DE",
+      "count": 1001
+    },
+    {
+      "code": "UK",
+      "count": 945
+    },
+    {
+      "code": "JP",
+      "count": 931
+    }
+  ],
+  "routes": [
+    {
+      "name": "智能",
+      "count": 5949
+    },
+    {
+      "name": "跨站",
+      "count": 3966
+    },
+    {
+      "name": "品牌",
+      "count": 1130
+    },
+    {
+      "name": "类目",
+      "count": 14
+    },
+    {
+      "name": "轻小件",
+      "count": 2
+    }
+  ],
+  "brands": [
+    {
+      "name": "SONOFF",
+      "count": 163
+    },
+    {
+      "name": "SwitchBot",
+      "count": 163
+    },
+    {
+      "name": "meross",
+      "count": 152
+    },
+    {
+      "name": "Generic",
+      "count": 139
+    },
+    {
+      "name": "Leviton",
+      "count": 134
+    },
+    {
+      "name": "Inkbird",
+      "count": 131
+    },
+    {
+      "name": "Aqara",
+      "count": 130
+    },
+    {
+      "name": "GoveeLife",
+      "count": 126
+    },
+    {
+      "name": "Govee",
+      "count": 118
+    },
+    {
+      "name": "eufy Security",
+      "count": 101
+    },
+    {
+      "name": "YoLink",
+      "count": 98
+    },
+    {
+      "name": "X-Sense",
+      "count": 97
+    },
+    {
+      "name": "MOES",
+      "count": 96
+    },
+    {
+      "name": "Shelly",
+      "count": 92
+    },
+    {
+      "name": "treewell",
+      "count": 59
+    },
+    {
+      "name": "GHome Smart",
+      "count": 57
+    },
+    {
+      "name": "SENCKIT",
+      "count": 52
+    },
+    {
+      "name": "THIRDREALITY",
+      "count": 46
+    },
+    {
+      "name": "RAINPOINT",
+      "count": 45
+    },
+    {
+      "name": "TREATLIFE",
+      "count": 41
+    },
+    {
+      "name": "Graywind",
+      "count": 40
+    },
+    {
+      "name": "Broadlink",
+      "count": 37
+    },
+    {
+      "name": "Tapo",
+      "count": 36
+    },
+    {
+      "name": "TECKNET",
+      "count": 36
+    },
+    {
+      "name": "Temtop",
+      "count": 35
+    },
+    {
+      "name": "sainlogic",
+      "count": 34
+    },
+    {
+      "name": "スイッチボット(SwitchBot)",
+      "count": 28
+    },
+    {
+      "name": "TOPTES",
+      "count": 27
+    },
+    {
+      "name": "Gaoducash",
+      "count": 27
+    },
+    {
+      "name": "Lutron",
+      "count": 25
+    },
+    {
+      "name": "Zecamin",
+      "count": 24
+    },
+    {
+      "name": "ノーブランド品",
+      "count": 23
+    },
+    {
+      "name": "BaldrTherm",
+      "count": 23
+    },
+    {
+      "name": "greencycle",
+      "count": 23
+    },
+    {
+      "name": "MHCOZY",
+      "count": 23
+    }
+  ],
+  "chunks": [
+    {
+      "index": 0,
+      "file": "catalog/chunk-00.json",
+      "count": 248,
+      "bytes": 192731
+    },
+    {
+      "index": 1,
+      "file": "catalog/chunk-01.json",
+      "count": 248,
+      "bytes": 193086
+    },
+    {
+      "index": 2,
+      "file": "catalog/chunk-02.json",
+      "count": 248,
+      "bytes": 196839
+    },
+    {
+      "index": 3,
+      "file": "catalog/chunk-03.json",
+      "count": 248,
+      "bytes": 197047
+    },
+    {
+      "index": 4,
+      "file": "catalog/chunk-04.json",
+      "count": 248,
+      "bytes": 198501
+    },
+    {
+      "index": 5,
+      "file": "catalog/chunk-05.json",
+      "count": 248,
+      "bytes": 200074
+    },
+    {
+      "index": 6,
+      "file": "catalog/chunk-06.json",
+      "count": 248,
+      "bytes": 199263
+    },
+    {
+      "index": 7,
+      "file": "catalog/chunk-07.json",
+      "count": 248,
+      "bytes": 198407
+    },
+    {
+      "index": 8,
+      "file": "catalog/chunk-08.json",
+      "count": 248,
+      "bytes": 200017
+    },
+    {
+      "index": 9,
+      "file": "catalog/chunk-09.json",
+      "count": 248,
+      "bytes": 201280
+    },
+    {
+      "index": 10,
+      "file": "catalog/chunk-10.json",
+      "count": 248,
+      "bytes": 202672
+    },
+    {
+      "index": 11,
+      "file": "catalog/chunk-11.json",
+      "count": 248,
+      "bytes": 201288
+    },
+    {
+      "index": 12,
+      "file": "catalog/chunk-12.json",
+      "count": 248,
+      "bytes": 201040
+    },
+    {
+      "index": 13,
+      "file": "catalog/chunk-13.json",
+      "count": 248,
+      "bytes": 202675
+    },
+    {
+      "index": 14,
+      "file": "catalog/chunk-14.json",
+      "count": 248,
+      "bytes": 201612
+    },
+    {
+      "index": 15,
+      "file": "catalog/chunk-15.json",
+      "count": 248,
+      "bytes": 203260
+    },
+    {
+      "index": 16,
+      "file": "catalog/chunk-16.json",
+      "count": 248,
+      "bytes": 200457
+    },
+    {
+      "index": 17,
+      "file": "catalog/chunk-17.json",
+      "count": 248,
+      "bytes": 201276
+    },
+    {
+      "index": 18,
+      "file": "catalog/chunk-18.json",
+      "count": 248,
+      "bytes": 200372
+    },
+    {
+      "index": 19,
+      "file": "catalog/chunk-19.json",
+      "count": 248,
+      "bytes": 204357
+    },
+    {
+      "index": 20,
+      "file": "catalog/chunk-20.json",
+      "count": 248,
+      "bytes": 200284
+    },
+    {
+      "index": 21,
+      "file": "catalog/chunk-21.json",
+      "count": 248,
+      "bytes": 201991
+    },
+    {
+      "index": 22,
+      "file": "catalog/chunk-22.json",
+      "count": 248,
+      "bytes": 204621
+    },
+    {
+      "index": 23,
+      "file": "catalog/chunk-23.json",
+      "count": 248,
+      "bytes": 203450
+    },
+    {
+      "index": 24,
+      "file": "catalog/chunk-24.json",
+      "count": 248,
+      "bytes": 203487
+    },
+    {
+      "index": 25,
+      "file": "catalog/chunk-25.json",
+      "count": 248,
+      "bytes": 204428
+    },
+    {
+      "index": 26,
+      "file": "catalog/chunk-26.json",
+      "count": 248,
+      "bytes": 201920
+    },
+    {
+      "index": 27,
+      "file": "catalog/chunk-27.json",
+      "count": 248,
+      "bytes": 201669
+    },
+    {
+      "index": 28,
+      "file": "catalog/chunk-28.json",
+      "count": 248,
+      "bytes": 203362
+    },
+    {
+      "index": 29,
+      "file": "catalog/chunk-29.json",
+      "count": 248,
+      "bytes": 203793
+    },
+    {
+      "index": 30,
+      "file": "catalog/chunk-30.json",
+      "count": 248,
+      "bytes": 200773
+    },
+    {
+      "index": 31,
+      "file": "catalog/chunk-31.json",
+      "count": 248,
+      "bytes": 198944
+    },
+    {
+      "index": 32,
+      "file": "catalog/chunk-32.json",
+      "count": 248,
+      "bytes": 200748
+    },
+    {
+      "index": 33,
+      "file": "catalog/chunk-33.json",
+      "count": 248,
+      "bytes": 202173
+    },
+    {
+      "index": 34,
+      "file": "catalog/chunk-34.json",
+      "count": 248,
+      "bytes": 199375
+    },
+    {
+      "index": 35,
+      "file": "catalog/chunk-35.json",
+      "count": 248,
+      "bytes": 198658
+    },
+    {
+      "index": 36,
+      "file": "catalog/chunk-36.json",
+      "count": 248,
+      "bytes": 199443
+    },
+    {
+      "index": 37,
+      "file": "catalog/chunk-37.json",
+      "count": 248,
+      "bytes": 199508
+    },
+    {
+      "index": 38,
+      "file": "catalog/chunk-38.json",
+      "count": 248,
+      "bytes": 200481
+    },
+    {
+      "index": 39,
+      "file": "catalog/chunk-39.json",
+      "count": 248,
+      "bytes": 204799
+    },
+    {
+      "index": 40,
+      "file": "catalog/chunk-40.json",
+      "count": 248,
+      "bytes": 202307
+    },
+    {
+      "index": 41,
+      "file": "catalog/chunk-41.json",
+      "count": 248,
+      "bytes": 204592
+    },
+    {
+      "index": 42,
+      "file": "catalog/chunk-42.json",
+      "count": 248,
+      "bytes": 205548
+    },
+    {
+      "index": 43,
+      "file": "catalog/chunk-43.json",
+      "count": 248,
+      "bytes": 198976
+    },
+    {
+      "index": 44,
+      "file": "catalog/chunk-44.json",
+      "count": 149,
+      "bytes": 117722
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f2a3d">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a3d'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%233cc2af'/%3E%3Ccircle cx='16' cy='16' r='10' stroke='%236899f5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <title>智能家居亚马逊出海对标看板 · 智能硬件 · Hub Dashboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">智能硬件 · 智能家居亚马逊出海对标（麦乐克方向 · 严格隔离个人选品与 Sooez）· <span id="heroVersion">v1.0.0</span></div>
+          <h1>智能家居亚马逊出海对标看板</h1>
+          <p class="hero-sub">承载智能家居 45 款拆解对标、毫米波人体存在专题、美/德/法/日/英多站样本与 VOC 低星痛点验证 · 用于智能硬件海外产品定义</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero" id="exportDecisionsBtn">导出 decisions.json</button>
+          <button type="button" class="btn-hero" id="themeToggleBtn">切换主题</button>
+          <a class="btn-hero" href="../index.html">← 看板中心</a>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="智能家居对标指标" id="kpiGrid">
+        <div class="kpi"><div class="kpi-k">智能家居对标池</div><div class="kpi-v" id="kpiOppTotal">—</div><div class="kpi-d" id="kpiOppSub">加载中…</div></div>
+        <div class="kpi"><div class="kpi-k">多站智能家居全量库</div><div class="kpi-v" id="kpiCatalogTotal">—</div><div class="kpi-d" id="kpiCatalogSub">US + DE/FR/JP/UK 分片</div></div>
+        <div class="kpi"><div class="kpi-k">毫米波专题样本</div><div class="kpi-v" id="kpiMmwave">—</div><div class="kpi-d" id="kpiMmwaveSub">20 主机 · 36 月趋势 · 100 评论</div></div>
+        <div class="kpi"><div class="kpi-k">VOC 痛点与跨站对标</div><div class="kpi-v" id="kpiVoc">—</div><div class="kpi-d" id="kpiVocSub">46 低星样本(非故障率) · 48 跨站</div></div>
+        <div class="kpi"><div class="kpi-k">产品定义方向 / 快照</div><div class="kpi-v" id="kpiSnapshot">麦乐克对标</div><div class="kpi-d" id="kpiUpdatedAt">2026-12-23 · 传感器/安防/存在感知</div></div>
+      </section>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" aria-label="智能家居对标视图切换">
+    <div class="wrap tabs-row">
+      <div class="tabs-list" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-opportunities" aria-selected="true" data-tab="opportunities">
+          智能家居 45 款 &amp; Top 5 <span class="tab-pill" id="pillOpp">45</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-mmwave" aria-selected="false" data-tab="mmwave">
+          毫米波专题 (含 100 评论) <span class="tab-pill" id="pillMmwave">20+100</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-catalog" aria-selected="false" data-tab="catalog">
+          多站智能样本库 <span class="tab-pill" id="pillCatalog">—</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-voc" aria-selected="false" data-tab="voc">
+          VOC 痛点与跨站对标 <span class="tab-pill" id="pillVoc">46+48</span>
+        </button>
+      </div>
+      <div class="snap-meta" id="snapMetaBar">仅智能家居对标数据 · 麦乐克产品定义</div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- TAB 1: 45 SMART HOME + TOP 5 -->
+    <section id="panel-opportunities" role="tabpanel" aria-labelledby="tab-btn-opportunities">
+      <div class="top5-section">
+        <div class="top5-banner">
+          <div>
+            <h2>智能家居出海对标 Top 5（传感器 · 安防 · 存在感知产品定义线索与风险）</h2>
+            <p class="panel-sub">面向潜在合作方麦乐克：结合 6 个月稳态、15 种成本压力上限与低星 VOC 提炼产品定义切入点。</p>
+          </div>
+          <span class="tag tag-b">拆解对标 · 与个人试单严格分开</span>
+        </div>
+        <div class="top5-grid" id="top5Grid"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="chips" id="oppTrackChips" aria-label="细分赛道筛选"></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="seg" id="oppViewSeg">
+              <button type="button" data-view="cards" aria-pressed="true">卡片视图</button>
+              <button type="button" data-view="table" aria-pressed="false">表格视图</button>
+            </div>
+            <select id="oppPageSize" aria-label="每页显示条数" class="drawer-select" style="width:auto">
+              <option value="12" selected>12 条/页</option>
+              <option value="24">24 条/页</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="oppSearch">检索（ASIN / 品牌 / 检索词 / 标题）</label>
+            <input id="oppSearch" type="search" placeholder="如 Aqara、THIRDREALITY、presence、leak…">
+          </div>
+          <div class="field">
+            <label for="oppRoute">寻源路径</label>
+            <select id="oppRoute">
+              <option value="">全部路径</option>
+              <option value="智能">智能关键词 (smart#)</option>
+              <option value="品牌">品牌对标 (brand#)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oppPrice">售价区间 (USD)</label>
+            <select id="oppPrice">
+              <option value="">全部价格</option>
+              <option value="0-30">$30 以下</option>
+              <option value="30-60">$30 – $60</option>
+              <option value="60-999">$60 以上</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oppSignal">6个月趋势信号</label>
+            <select id="oppSignal">
+              <option value="">全部信号</option>
+              <option value="波动较小">波动较小</option>
+              <option value="波动较大">波动较大</option>
+              <option value="父体变化">父体变化</option>
+              <option value="样本不足">样本不足</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="oppSort">排序方式</label>
+            <select id="oppSort">
+              <option value="sales-desc">估算月销 ↓</option>
+              <option value="stress-desc">压力上限 stressUSD ↓</option>
+              <option value="rating-asc">评分 ↑（低分痛点机会优先）</option>
+              <option value="price-asc">售价 ↑</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div id="oppStatusText">加载中…</div>
+        <div class="pagination" id="oppPagination"></div>
+      </div>
+      <div id="oppContent"></div>
+    </section>
+
+    <!-- TAB 2: MMWAVE -->
+    <section id="panel-mmwave" role="tabpanel" aria-labelledby="tab-btn-mmwave" hidden>
+      <div id="mmwaveContent" class="section-stack">
+        <div class="empty-state">切换至此 Tab 后按需加载毫米波全套专题数据…</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SMART HOME MULTI-MARKET CATALOG -->
+    <section id="panel-catalog" role="tabpanel" aria-labelledby="tab-btn-catalog" hidden>
+      <div class="banner-note">
+        <b>多站智能家居全量样本（US + DE / FR / JP / UK）：</b>
+        涵盖美站 <code>smart#</code> / <code>brand#</code> 及德/法/日/英 <code>0–11</code> 组全部智能家居样本。支持按站点、品牌筛选，默认不加载图片 DOM，可勾选显示当前页 200px 缩略图。
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="chips" id="catQuickChips">
+            <button type="button" class="chip" data-slice="all" aria-pressed="true">全部智能家居样本</button>
+            <button type="button" class="chip" data-slice="o45" aria-pressed="false">45 款拆解对标</button>
+            <button type="button" class="chip" data-slice="screened" aria-pressed="false">规则初筛</button>
+            <button type="button" class="chip" data-slice="valid" aria-pressed="false">基础齐全</button>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+              <input type="checkbox" id="catShowThumbs"> 显示当前页缩略图 (≤24)
+            </label>
+            <select id="catPageSize" aria-label="每页条数" class="drawer-select" style="width:auto">
+              <option value="12">12 条/页</option>
+              <option value="24" selected>24 条/页</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="catSearch">检索（ASIN / 标题 / 品牌 / 检索词）</label>
+            <input id="catSearch" type="search" placeholder="输入关键词自动加载全部分片…">
+          </div>
+          <div class="field">
+            <label for="catMarket">站点 (marketplace)</label>
+            <select id="catMarket"><option value="">全部站点 (5站)</option></select>
+          </div>
+          <div class="field">
+            <label for="catRoute">路径</label>
+            <select id="catRoute"><option value="">全部路径</option></select>
+          </div>
+          <div class="field">
+            <label for="catBrand">高频品牌</label>
+            <select id="catBrand"><option value="">全部品牌</option></select>
+          </div>
+          <div class="field">
+            <label for="catSort">排序方式</label>
+            <select id="catSort">
+              <option value="sales-desc">估算月销 ↓</option>
+              <option value="price-asc">价格 ↑</option>
+              <option value="price-desc">价格 ↓</option>
+              <option value="rating-asc">评分 ↑（低分痛点）</option>
+              <option value="bsr-asc">BSR ↑</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-row" style="font-size:12px;color:var(--muted)">
+          <span id="catChunkProgress">按需分片：尚未加载</span>
+          <button type="button" class="btn" id="loadAllChunksBtn">加载全部分片索引</button>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div id="catStatusText">切换至此 Tab 后自动加载首片…</div>
+        <div class="pagination" id="catPagination"></div>
+      </div>
+      <div id="catContent"></div>
+    </section>
+
+    <!-- TAB 4: VOC & CROSS-MARKET -->
+    <section id="panel-voc" role="tabpanel" aria-labelledby="tab-btn-voc" hidden>
+      <div id="vocContent" class="section-stack">
+        <div class="empty-state">切换至此 Tab 后按需加载 46 条 VOC 样本、29 条匹配记录与 5 站跨站对标…</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">对标详情</h3>
+        <button type="button" class="btn" id="drawerCloseBtn">关闭 ✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <a class="hubback" href="../index.html">← 返回看板中心</a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

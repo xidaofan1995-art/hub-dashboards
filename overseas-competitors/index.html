@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f2a3d">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a3d'/%3E%3Ccircle cx='16' cy='16' r='8' stroke='%23ebb052' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <title>出海竞争对手研究看板 · Sooez · Hub Dashboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brand-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px; padding: 10px 14px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: var(--r-md);
+    }
+    .brand-pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: var(--on-navy); cursor: pointer;
+    }
+    .brand-pill[aria-pressed="true"] { background: #ebb052; color: #1d1404; border-color: #ebb052; }
+    .brand-slot { font-size: 12px; color: var(--on-navy-muted); }
+    .pp-card {
+      background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--amber);
+      border-radius: var(--r-md); padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+    }
+    .pp-check {
+      display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; padding: 6px 8px;
+      background: var(--bg); border-radius: var(--r-sm); cursor: pointer;
+    }
+    .pp-check input { margin-top: 3px; flex: none; }
+    .pp-check.done span { text-decoration: line-through; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">出海与供应链 · 独立竞争对手研究 · 多品牌扩展架构 · <span id="heroVersion">v1.0.0</span></div>
+          <h1 id="heroTitle">竞争对手研究 · Sooez（小橘子电子商务）</h1>
+          <p class="hero-sub">与选品候选池彻底隔离 · 收录美国站五期 500 榜、年度情景边界、A4 网格袋对标、官网目录 1,710 条与原版完整研究报告</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero" id="themeToggleBtn">切换主题</button>
+          <a class="btn-hero" href="../index.html">← 看板中心</a>
+        </div>
+      </div>
+
+      <div class="brand-bar" id="brandBar" aria-label="已建档竞品品牌切换"></div>
+
+      <section class="kpis" aria-label="竞品核心指标" id="kpiGrid">
+        <div class="kpi"><div class="kpi-k">关联主体（公开索引）</div><div class="kpi-v" id="kpiCompany">SOOEZ</div><div class="kpi-d" id="kpiCompanySub">加载中…</div></div>
+        <div class="kpi"><div class="kpi-k">美站 8 月 / 11 月同比</div><div class="kpi-v" id="kpiYoY">—</div><div class="kpi-d" id="kpiYoYSub">Top100 代表变体</div></div>
+        <div class="kpi"><div class="kpi-k">年化情景 (US Top100)</div><div class="kpi-v" id="kpiAnnual">—</div><div class="kpi-d" id="kpiAnnualSub">仅 8/11 月为实采样本</div></div>
+        <div class="kpi"><div class="kpi-k">五期榜 / 官网站点记录</div><div class="kpi-v" id="kpiSamples">—</div><div class="kpi-d" id="kpiSamplesSub">按期统计 · 非 500 独立 SKU</div></div>
+        <div class="kpi"><div class="kpi-k">境外搜索索引 / A4 对标</div><div class="kpi-v" id="kpiGlobal">—</div><div class="kpi-d" id="kpiGlobalSub">14 市场 · 11 渠道 · 10 证据源</div></div>
+      </section>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" aria-label="竞品研究模块切换">
+    <div class="wrap tabs-row">
+      <div class="tabs-list" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-overview" aria-selected="true" data-tab="overview">
+          品牌全景 · 情景 · 痛点核验 <span class="tab-pill">边界</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-periods" aria-selected="false" data-tab="periods">
+          美国站五期 Top100 明细 <span class="tab-pill" id="pillPeriods">500</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-catalog" aria-selected="false" data-tab="catalog">
+          官网目录 &amp; 境外索引 <span class="tab-pill" id="pillCatalog">1,710+98</span>
+        </button>
+      </div>
+      <div class="snap-meta" id="snapMetaBar">独立竞品档案 · 绝不混入选品池</div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <div id="overviewContent" class="section-stack">
+        <div class="empty-state">正在加载 Sooez 全景研判与边界数据…</div>
+      </div>
+    </section>
+
+    <section id="panel-periods" role="tabpanel" aria-labelledby="tab-btn-periods" hidden>
+      <div class="banner-warn">
+        <b>口径红线（500.csv）：</b>
+        本表汇总 <code>202508 / 202511 / 202608 / 202611 / recent</code> 五个期次各前 100 名（共 500 行）。<b>严禁将 500 行当作 500 个独立商品累加</b>；<code>recent</code> 为采集日前近 30 天，与 <code>202611</code> 时段重叠。
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="chips" id="periodChips" aria-label="期次切换"></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+              <input type="checkbox" id="p500ShowThumbs"> 显示当前页缩略图 (≤24)
+            </label>
+            <select id="p500PageSize" aria-label="每页条数" class="drawer-select" style="width:auto">
+              <option value="12">12 条/页</option>
+              <option value="24" selected>24 条/页</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="p500Search">检索（ASIN / 父体 / 标题 / 卖家 / 类目）</label>
+            <input id="p500Search" type="search" placeholder="如 B0C5JST432、Binder、Clipboard…">
+          </div>
+          <div class="field">
+            <label for="p500Cat">细分叶子类目</label>
+            <select id="p500Cat"><option value="">全部类目</option></select>
+          </div>
+          <div class="field">
+            <label for="p500Price">售价区间 (USD)</label>
+            <select id="p500Price">
+              <option value="">全部价格</option>
+              <option value="0-12">$12 以下</option>
+              <option value="12-20">$12 – $20</option>
+              <option value="20-999">$20 以上</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="p500Sort">排序方式</label>
+            <select id="p500Sort">
+              <option value="pos-asc">当期排名 ↑</option>
+              <option value="rev-desc">月营收 ↓</option>
+              <option value="sales-desc">估算月销 ↓</option>
+              <option value="price-asc">售价 ↑</option>
+              <option value="reviews-desc">评分数 ↓</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div id="p500StatusText">加载中…</div>
+        <div class="pagination" id="p500Pagination"></div>
+      </div>
+      <div id="p500Content"></div>
+    </section>
+
+    <section id="panel-catalog" role="tabpanel" aria-labelledby="tab-btn-catalog" hidden>
+      <div class="banner-note">
+        <b>官网目录与境外搜索索引口径：</b>
+        <code>catalog.csv</code>（1,710 条）为官网站点产品记录（非独立 SKU 数，美元为网页标价）；<code>amazon.csv</code>（98 条）为 14 个境外站点搜索索引线索，不代表实时库存与成交。
+      </div>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-head">
+          <div>
+            <h2>Sooez 官网目录（catalog.csv · 1,710 条）</h2>
+            <p class="panel-sub">按需加载分片（&lt; 250 KB/片），支持栏目筛选与 200px 产品缩略图预览。</p>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="catShowThumbs"> 显示当前页缩略图 (≤24)
+          </label>
+        </div>
+        <div class="toolbar-row" style="margin-bottom:12px">
+          <div class="field" style="flex:1;min-width:200px">
+            <input id="catSearch" type="search" placeholder="检索官网标题 / ASIN / 栏目…">
+          </div>
+          <div class="field" style="min-width:190px">
+            <select id="catFilter"><option value="">全部中文栏目</option></select>
+          </div>
+          <div class="field" style="min-width:150px">
+            <select id="catAmzFilter">
+              <option value="">全部链接状态</option>
+              <option value="has-asin">已确认 ASIN</option>
+              <option value="no-asin">未确认 ASIN</option>
+            </select>
+          </div>
+        </div>
+        <div class="status-bar">
+          <div id="catStatusText">加载中…</div>
+          <div class="pagination" id="catPagination"></div>
+        </div>
+        <div id="catContent"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>14 个境外亚马逊站点搜索索引（amazon.csv · 98 条）</h2>
+            <p class="panel-sub">覆盖英/德/日/加/澳/法/意/西等站点搜索命中记录，需进一步核实当地卖家与销量。</p>
+          </div>
+          <select id="amzMktFilter" class="drawer-select" style="width:auto"><option value="">全部境外市场</option></select>
+        </div>
+        <div class="status-bar">
+          <div id="amzStatusText">加载中…</div>
+          <div class="pagination" id="amzPagination"></div>
+        </div>
+        <div id="amzContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">竞品明细</h3>
+        <button type="button" class="btn" id="drawerCloseBtn">关闭 ✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <a class="hubback" href="../index.html">← 返回看板中心</a>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

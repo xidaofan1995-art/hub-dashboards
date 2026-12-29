@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "businessDomain": "出海与供应链 · 独立竞争对手研究",
+  "updatedAt": "2026-12-27T12:53:23.552Z",
+  "isolationPolicy": "独立竞争对手品牌目录，与个人选品候选池（sellersprite-us）及智能家居对标（hw-amazon-smarthome）严格隔离",
+  "brands": [
+    {
+      "slug": "sooez",
+      "name": "Sooez（小橘子电子商务）",
+      "sector": "办公收纳 · 文件夹 · 网格袋 · 文具出海",
+      "status": "已入库（首期标杆）",
+      "snapshot": "2026-12-23",
+      "headlineMetric": "US Top100 年化情景 ~$4,559万 · 8月同比 +3.6%",
+      "overviewFile": "brands/sooez/overview.json",
+      "periodsMetaFile": "brands/sooez/periods-meta.json",
+      "catalogMetaFile": "brands/sooez/catalog-meta.json",
+      "amazonGlobalFile": "brands/sooez/amazon-global.json"
+    }
+  ]
+}

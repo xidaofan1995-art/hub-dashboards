@@ -1,0 +1,85 @@
+{
+  "total": 500,
+  "periods": [
+    {
+      "period": "202508",
+      "label": "2025 年 8 月（返校季）",
+      "rows": 100,
+      "uniqueAsins": 100,
+      "uniqueParents": 98,
+      "totalRevUSD": 7690586.43,
+      "totalRev10kUSD": 769.06,
+      "dedupParentRev10kUSD": 757.57,
+      "totalSales": 755488,
+      "medianPriceUSD": 8.99
+    },
+    {
+      "period": "202511",
+      "label": "2025 年 11 月（黑五网一）",
+      "rows": 100,
+      "uniqueAsins": 100,
+      "uniqueParents": 97,
+      "totalRevUSD": 2806392.15,
+      "totalRev10kUSD": 280.64,
+      "dedupParentRev10kUSD": 270.73,
+      "totalSales": 288749,
+      "medianPriceUSD": 9
+    },
+    {
+      "period": "202608",
+      "label": "2026 年 8 月（返校季）",
+      "rows": 100,
+      "uniqueAsins": 100,
+      "uniqueParents": 100,
+      "totalRevUSD": 7964262.22,
+      "totalRev10kUSD": 796.43,
+      "dedupParentRev10kUSD": 796.43,
+      "totalSales": 763522,
+      "medianPriceUSD": 9.99
+    },
+    {
+      "period": "202611",
+      "label": "2026 年 11 月（黑五网一）",
+      "rows": 100,
+      "uniqueAsins": 100,
+      "uniqueParents": 100,
+      "totalRevUSD": 2927567.38,
+      "totalRev10kUSD": 292.76,
+      "dedupParentRev10kUSD": 292.76,
+      "totalSales": 297327,
+      "medianPriceUSD": 9.99
+    },
+    {
+      "period": "recent",
+      "label": "近 30 天（与 202611 重叠）",
+      "rows": 100,
+      "uniqueAsins": 100,
+      "uniqueParents": 99,
+      "totalRevUSD": 3324527.53,
+      "totalRev10kUSD": 332.45,
+      "dedupParentRev10kUSD": 326.12,
+      "totalSales": 332222,
+      "medianPriceUSD": 9.98
+    }
+  ],
+  "chunks": [
+    {
+      "index": 0,
+      "file": "brands/sooez/periods/p500-chunk-00.json",
+      "count": 220,
+      "bytes": 155831
+    },
+    {
+      "index": 1,
+      "file": "brands/sooez/periods/p500-chunk-01.json",
+      "count": 220,
+      "bytes": 137592
+    },
+    {
+      "index": 2,
+      "file": "brands/sooez/periods/p500-chunk-02.json",
+      "count": 60,
+      "bytes": 37015
+    }
+  ]
+}
