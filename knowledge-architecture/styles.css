@@ -1,26 +1,24 @@
 /* ==========================================================================
    14 域权威知识体系总看板 · 视觉规范实现（2026-12-26 Simon 拍板）
-   - 冷调冰蓝渐变背景 + 轻量通透磨砂卡片（1px 极细冷白/中性边框）
+   - 浅灰底与白色卡片（1px 极细冷白/中性边框）
    - 五组深稳编辑语义分色（深钴蓝 / 深墨青 / 深古铜琥珀 / 深靛蓝 / 深石板炭灰）
-   - 每张书卡顶部 2px 语义实线 + ~3% 极淡底染
+   - 每张书卡顶部 2px 语义实线
    - 次级胶囊严格白底 + 1px 中性细灰框 + 深墨字，零彩虹撞色
    - 零外部字体/图床，tabular-nums，严格适配 390px 与 1440px
    ========================================================================== */
 
 :root {
   color-scheme: light;
-  --bg-top: #f2f7fd;
-  --bg-mid: #e8f1fb;
-  --bg-bot: #f5f9fe;
-  --surface: rgba(255, 255, 255, 0.84);
-  --surface-strong: rgba(255, 255, 255, 0.94);
-  --surface-soft: rgba(248, 251, 255, 0.82);
-  --border-frost: rgba(255, 255, 255, 0.92);
-  --border-neutral: rgba(148, 163, 184, 0.28);
+  --page: #f8f9fa;
+  --surface: #fff;
+  --surface-strong: #fff;
+  --surface-soft: #fafbfc;
+  --border-frost: #fff;
+  --border-neutral: #e4e7eb;
   --border-pill: #d5dde7;
   --ink: #0f172a;
   --ink-2: #334155;
-  --ink-3: #64748b;
+  --ink-3: #58667a;
 
   /* 五组编辑语义分色 */
   --sem-cobalt: #1D4ED8;
@@ -38,8 +36,8 @@
   --sem: var(--sem-cobalt);
   --sem-tint: var(--sem-cobalt-tint);
 
-  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 14px 32px rgba(29, 78, 216, 0.09), 0 3px 10px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 1px 3px rgba(24,32,43,.035);
+  --shadow-hover: 0 3px 10px rgba(24,32,43,.06);
   --shadow-dialog: 0 24px 64px rgba(15, 23, 42, 0.24), 0 4px 16px rgba(15, 23, 42, 0.08);
 
   --r-sm: 8px;
@@ -75,15 +73,7 @@ html, body {
   overflow-x: clip;
 }
 
-body {
-  background-color: var(--bg-mid);
-  background-image:
-    radial-gradient(960px 520px at 88% 0%, rgba(186, 222, 255, 0.56), transparent 64%),
-    radial-gradient(840px 480px at 8% 6%, rgba(199, 218, 254, 0.45), transparent 65%),
-    radial-gradient(760px 440px at 50% 100%, rgba(209, 232, 252, 0.42), transparent 70%),
-    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
-  background-attachment: fixed;
-}
+body { background: var(--page); }
 
 a {
   color: var(--sem-cobalt);
@@ -137,7 +127,7 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(242, 247, 253, 0.84);
+  background: rgba(255,255,255,.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-neutral);
 }
@@ -381,7 +371,7 @@ button, input, select {
   border-radius: var(--r-md);
   border: 1px solid var(--border-neutral);
   border-top: 2px solid var(--sem);
-  background: linear-gradient(180deg, var(--sem-tint) 0%, var(--surface) 44%, var(--surface-strong) 100%);
+  background: var(--surface);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-card);
   cursor: pointer;
@@ -455,7 +445,7 @@ button, input, select {
   margin-top: 14px;
   padding: 16px 18px;
   border-radius: var(--r-md);
-  background: linear-gradient(180deg, var(--sem-tint) 0%, rgba(255, 255, 255, 0.94) 55%);
+  background: var(--surface);
   border: 1px solid var(--sem);
   box-shadow: var(--shadow-card);
 }
@@ -607,13 +597,7 @@ button, input, select {
 
 /* 筛选与搜索栏 */
 .filter-bar {
-  margin-top: 22px;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border: 1px solid var(--border-neutral);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-card);
+  margin: 0 0 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -656,7 +640,7 @@ button, input, select {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  flex: 1 1 360px;
+  flex: 0 0 auto;
   justify-content: flex-end;
 }
 
@@ -758,7 +742,7 @@ button, input, select {
   border-radius: var(--r-md);
   border: 1px solid var(--border-neutral);
   border-top: 2px solid var(--sem);
-  background: linear-gradient(180deg, var(--sem-tint) 0%, var(--surface) 44%, var(--surface-strong) 100%);
+  background: var(--surface);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
@@ -956,7 +940,7 @@ button, input, select {
   border-radius: 11px;
   border: 1px solid var(--border-pill);
   border-top: 2px solid var(--sem);
-  background: linear-gradient(180deg, var(--sem-tint) 0%, #ffffff 50%);
+  background: var(--surface);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -1320,7 +1304,7 @@ dialog::backdrop {
   padding: 5px 11px;
   border-radius: 8px;
   border: 1px solid var(--sem);
-  background: linear-gradient(180deg, var(--sem-tint) 0%, #ffffff 100%);
+  background: var(--surface);
   color: var(--sem);
   font-size: 12px;
   font-weight: 600;
@@ -1390,7 +1374,7 @@ dialog::backdrop {
 .step-card {
   padding: 12px 14px;
   border-radius: 10px;
-  background: linear-gradient(180deg, var(--sem-tint) 0%, #ffffff 42%);
+  background: var(--surface);
   border: 1px solid var(--border-pill);
 }
 
@@ -1642,3 +1626,19 @@ dialog::backdrop {
 .mode-row{justify-content:flex-start;margin:12px 0}.mode-row label{font-size:14px;max-width:100%;min-width:0}.mode-row select{max-width:100%;width:auto}.router-banner-info{min-width:0}
 #routerMatchTags button{white-space:normal;cursor:pointer}.workflow-card{min-height:0}.wf-name{margin:0}
 @media(max-width:650px){.intro{padding:15px 0}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.workflow-card{padding:12px 8px}.workflow-card:last-child{grid-column:span 2}.wf-tagline,#secRouter .sec-desc{display:none}.wf-name{font-size:14px}.mode-row label,.mode-row select{display:block;width:100%}.mode-row select{margin-top:5px}.intro input.text-input{font-size:16px}}
+/* 筛选归入书架，分区留白保持一致 */
+@media(min-width:651px) and (max-width:960px){.workflow-card:last-child{grid-column:1/-1}}
+@media(min-width:961px) and (max-width:1180px){.workflow-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.workflow-card{grid-column:span 2}.workflow-card:nth-child(n+4){grid-column:span 3}}
+#secRouter {margin-top:8px}
+#secBookshelf,#secTimelineLedger {margin-top:36px}
+.tier-header {border:0;padding-bottom:0;margin-bottom:12px}
+.filter-controls {width:auto;flex:0 0 auto}
+@media(max-width:650px){
+  #secBookshelf,#secTimelineLedger {margin-top:28px}
+  .filter-bar {margin:0 0 16px;padding:0}
+  .filter-controls {display:none}
+  .filter-pills {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .filter-pill {padding:8px 1px;font-size:13px;min-width:0}
+  .filter-pill .num-tabular {display:none}
+  .tier-header {gap:4px}
+}
