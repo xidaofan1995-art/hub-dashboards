@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>小满海关数据汇总可视化</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#16202e; --muted:#5b6b7d; --line:#dde4ec;
+  --navy:#0b1526; --navy2:#12263f; --orange:#f07300; --teal:#0b9683; --blue:#2f6fed;
+  --red:#cf3f3f; --amber:#b97a06; --amber-bg:#fdf3e0; --red-bg:#fdecec; --green-bg:#e6f5f1;
+  --chip:#e8edf3; --track:#e3e9f1; --shadow:0 1px 3px rgba(16,32,52,.07),0 6px 20px rgba(16,32,52,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1219; --card:#141d28; --ink:#e6edf5; --muted:#93a5ba; --line:#26344a;
+    --chip:#1d2a3c; --track:#223145; --amber-bg:#33270f; --red-bg:#381a1a; --green-bg:#10302a;
+    --shadow:0 1px 3px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 62%,#173a5e 100%);color:#eef4fb;
+  padding:34px 0 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,115,0,.28),transparent 68%);pointer-events:none}
+.hero .kicker{color:#ffb066;font-size:13px;font-weight:600;letter-spacing:.14em;margin:0 0 8px}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,5.4vw,42px);line-height:1.22;font-weight:800}
+.hero .sub{margin:0;color:#b9cadd;max-width:760px;font-size:15px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .meta span{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 12px;font-size:13px;color:#dbe7f4}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px;position:relative;z-index:1}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 14px}
+.kpi b{display:block;font-size:clamp(19px,3.4vw,27px);line-height:1.15;color:#fff}
+.kpi b em{font-style:normal;color:#ffb066}
+.kpi small{color:#a9bfd6;font-size:12.5px;line-height:1.45;display:block;margin-top:3px}
+.hero-warn{margin-top:16px;background:rgba(240,115,0,.14);border:1px solid rgba(255,176,102,.55);
+  border-radius:12px;padding:11px 15px;font-size:14px;color:#ffe3c7;position:relative;z-index:1}
+.hero-warn b{color:#ffb066}
+
+/* ---------- nav ---------- */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px;padding-top:9px;padding-bottom:9px}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:13.5px;padding:6px 11px;border-radius:999px;
+  background:var(--chip);min-height:32px;display:inline-flex;align-items:center}
+nav.toc a:hover{background:var(--orange);color:#fff}
+
+/* ---------- sections ---------- */
+section{margin:26px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+.sec-head .no{font-size:13px;font-weight:800;color:var(--orange);letter-spacing:.08em}
+.sec-head h2{margin:0;font-size:clamp(20px,3.6vw,27px);font-weight:800;line-height:1.3}
+.sec-head .tag{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.sec-lead{color:var(--muted);margin:2px 0 14px;max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid2>*,.grid3>*,.grid4>*,.concl>*,.rules>*,.kpis>*{min-width:0}
+.card,.chart{min-width:0;overflow-wrap:break-word}
+h3{margin:0 0 8px;font-size:16.5px}
+p{margin:0 0 10px}
+ul{margin:0;padding-left:19px}
+li{margin:4px 0}
+.small{font-size:13.5px;color:var(--muted)}
+strong.hl{color:var(--orange)}
+.callout{border-radius:14px;padding:14px 16px;font-size:14.5px}
+.callout.red{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.callout.amber{background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 45%,transparent)}
+.callout.green{background:var(--green-bg);border:1px solid color-mix(in srgb,var(--teal) 45%,transparent)}
+.callout b.t{display:block;margin-bottom:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;vertical-align:1px}
+.pill.p1{background:var(--orange);color:#fff}
+.pill.p2{background:var(--blue);color:#fff}
+.pill.p3{background:var(--chip);color:var(--muted)}
+.pill.warn{background:var(--red);color:#fff}
+.pill.ok{background:var(--teal);color:#fff}
+.pill.amb{background:var(--amber);color:#fff}
+
+/* conclusions */
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.concl .card{border-top:4px solid var(--orange)}
+.concl .card:nth-child(2){border-top-color:var(--teal)}
+.concl .card:nth-child(3){border-top-color:var(--blue)}
+.concl .card:nth-child(4){border-top-color:var(--red)}
+.concl .card:nth-child(5){border-top-color:var(--amber)}
+.concl .card:nth-child(6){border-top-color:#7a5fd0}
+.concl .big{font-size:21px;font-weight:800;line-height:1.35;margin-bottom:6px}
+.concl p{color:var(--muted);font-size:14px;margin:0}
+
+/* completeness */
+.comp .card h3{display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.dot.g{background:var(--teal)} .dot.a{background:var(--amber)} .dot.r{background:var(--red)}
+.comp ul{font-size:14px}
+
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:6px}
+.timeline .step{padding:12px 14px 4px;border-top:3px solid var(--line);position:relative;font-size:13.5px;color:var(--muted)}
+.timeline .step::before{content:"";position:absolute;top:-8px;left:14px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);border:3px solid var(--blue)}
+.timeline .step.hot{border-top-color:var(--orange)} .timeline .step.hot::before{border-color:var(--orange)}
+.timeline .step.dead{border-top-color:var(--red)} .timeline .step.dead::before{border-color:var(--red)}
+.timeline b{display:block;color:var(--ink);font-size:14.5px}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;box-shadow:var(--shadow)}
+.rule b{display:block;margin-bottom:3px}
+.rule .ic{color:var(--red);font-weight:800;margin-right:6px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);
+  -webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--chip) 65%,transparent);font-size:13px;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.p1row td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
+td .sub2{display:block;color:var(--muted);font-size:12.5px}
+.tbl-note{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:7px 16px;font-size:14px;cursor:pointer;min-height:36px;font-family:inherit}
+.filters button[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+@media (prefers-color-scheme: dark){ .filters button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)} }
+
+/* bar charts (DOM) */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.chart h3{margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;font-size:13.5px}
+.bar-row .lab{text-align:right;line-height:1.3}
+.bar-row .lab small{display:block;color:var(--muted);font-size:11.5px}
+.bar-row .vals{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;line-height:1.35}
+.bar-row .vals b{color:var(--ink);font-size:13.5px}
+.tracks{display:grid;gap:3px}
+.track{background:var(--track);border-radius:5px;height:11px;position:relative}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:5px;min-width:2px}
+.fill.buy{background:var(--orange)} .fill.sup{background:var(--blue)}
+.fill.teal{background:var(--teal)} .fill.navy{background:var(--navy2)}
+@media (prefers-color-scheme: dark){ .fill.navy{background:#7aa5e8} }
+.axis{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.axis .ticks{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:4px}
+
+/* stacked share */
+.stack{display:flex;height:44px;border-radius:10px;overflow:hidden;margin:12px 0 8px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden}
+.stack .cn{background:var(--orange)} .stack .vn{background:var(--teal)} .stack .ot{background:#8fa3ba}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.flow .node{flex:1 1 150px;background:var(--chip);border-radius:14px;padding:14px;text-align:center}
+.flow .node b{display:block;font-size:16px}
+.flow .node span{font-size:13px;color:var(--muted)}
+.flow .arr{display:flex;align-items:center;padding:0 8px;color:var(--orange);font-size:22px;font-weight:800}
+
+/* file index */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:36px}
+details ul{font-size:13.5px;color:var(--muted);padding-bottom:12px;word-break:break-all}
+details li b{color:var(--ink);font-weight:600}
+
+footer{margin:34px 0 10px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+
+/* §4B 头部公司清单 */
+.head-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.head-tools input{flex:1 1 200px;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:8px 16px;font-size:14px;min-height:38px;font-family:inherit}
+.head-tools .mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;cursor:pointer;min-height:36px;font-family:inherit}
+details.headcat{padding:2px 18px 8px;margin-bottom:12px}
+details.headcat>summary{font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details.headcat>summary .cnt{font-size:12.5px;color:var(--muted);font-weight:400}
+.head-meta{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
+.head-meta b{color:var(--ink)}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.co-grid>*{min-width:0}
+.co-col h4{margin:0 0 8px;font-size:14px}
+.co-col h4 .side{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.co-col.buy h4 .side{background:var(--orange)} .co-col.sup h4 .side{background:var(--blue)}
+.co-list{list-style:none;margin:0;padding:0}
+.co-list li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.co-list li:last-child{border-bottom:none}
+.co-list .nm{font-weight:600}
+.co-list .mt{display:block;color:var(--muted);font-size:12.5px}
+.head-note{font-size:13px;color:var(--muted);margin:12px 0 8px}
+.head-empty{display:none;color:var(--muted);padding:8px 0}
+@media (max-width:760px){ .co-grid{grid-template-columns:1fr} details.headcat{padding:2px 14px 8px} }
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .concl,.grid3{grid-template-columns:1fr 1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr}
+  .timeline .step{border-top:none;border-left:3px solid var(--line);padding:6px 0 14px 20px}
+  .timeline .step::before{top:10px;left:-8px}
+}
+@media (max-width:620px){
+  body{font-size:15px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .concl,.grid2,.grid3,.rules{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .card,.chart{padding:15px}
+  .bar-row{grid-template-columns:82px 1fr 74px;gap:7px;font-size:12.5px}
+  .axis{grid-template-columns:82px 1fr 74px;gap:7px}
+  .flow{flex-direction:column}
+  .flow .arr{justify-content:center;transform:rotate(90deg);padding:2px 0}
+  table{min-width:600px}
+}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#0b1526;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.25)">← 返回看板中心</a>
+
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">小满 CRM「智能貿易數據」 · 市场地图 v11</p>
+    <h1>小满海关数据<br>全部搜集与调研汇总</h1>
+    <p class="sub">2026 年 12 月 9 日至 25 日全部采集与调研的完整呈现：17 类精准口径主表、新品类核查、全球进出口商与代工链、国别品牌与欧洲量化、机会评分与两项深挖。所有数字标注口径，缺口如实标出。</p>
+    <div class="meta">
+      <span>汇总日期 2026-12-25</span><span>覆盖期 12-09 → 12-25</span>
+      <span>载体：市场地图 artifact v11（2026-12-17 交付）</span><span>未公开分享</span>
+    </div>
+    <div class="kpis num">
+      <div class="kpi"><b>17 <em>类</em></b><small>精准 AND 定版主表（传感器 6 + 摄像头 11）</small></div>
+      <div class="kpi"><b>5 <em>天</em></b><small>实际采集日：12 月 9、10、14、15、16 日</small></div>
+      <div class="kpi"><b>P1 <em>五类</em></b><small>室内 / 室外 / 门铃 / 人体存在 / 温湿度</small></div>
+      <div class="kpi"><b>6.5<em>/10</em></b><small>室内 + 人体存在组合机会：值得核查，不值得开模</small></div>
+      <div class="kpi"><b>59.0 <em>亿€</em></b><small>EU27 2025 年 CN 852589 进口，中国占 48.1%</small></div>
+      <div class="kpi"><b>6 <em>条</em></b><small>已证实代工链（26 行代工厂矩阵）</small></div>
+    </div>
+    <div class="hero-warn"><b>先说清定位：</b>本汇总与市场地图是<b>格局速览 + 深挖引用，不可作逐家筛选数据集</b>。小满账号已于 12 月 21 日到期停摆、是否续费未定；逐家完整表未落盘，分国终端份额海关给不了。引用任何数字前先读第 2 节口径规矩。</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="分区导航">
+  <div class="wrap">
+    <a href="#concl">核心结论</a><a href="#s0">0 完整性</a><a href="#s1">1 采集过程</a><a href="#s2">2 口径规矩</a>
+    <a href="#s3">3 起点四品类</a><a href="#s4">4 十七类主表</a><a href="#s4b">4B 头部公司清单</a><a href="#s5">5 新品类</a><a href="#s6">6 国家与单价</a>
+    <a href="#s7">7 伞形词与真安防池</a><a href="#s8">8 进出口商与代工链</a><a href="#s9">9 国别与欧洲</a>
+    <a href="#s10">10 机会评分</a><a href="#s11">11 扫地机器人</a><a href="#s12">12 痛点场景</a>
+    <a href="#s13">13 APEC 宏观</a><a href="#s14">14 未闭环</a><a href="#s15">15 文件索引</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 核心结论 -->
+<section id="concl">
+  <div class="sec-head"><span class="no">TL;DR</span><h2>核心结论</h2></div>
+  <p class="sec-lead">六条判断，每条的证据与口径在对应章节展开。</p>
+  <div class="concl">
+    <div class="card"><div class="big">没有国别空白</div><p>只有价格带缝隙 + 本土信任层。Tapo 是多国低端事实标准，无订阅在多数市场不稀缺，差异化须落在联动逻辑与信任渠道。（§9）</p></div>
+    <div class="card"><div class="big">P1 五类定版</div><p>室内 286/185、室外 320/266、门铃 132/99、人体存在 66/43、温湿度 542/412（采购商/供应商，精准 AND）。旧 OR 误标已逐类纠正。（§4）</p></div>
+    <div class="card"><div class="big">组合机会 6.5/10</div><p>室内 + 人体存在：值得 2 周低成本核查、不值得直接开模备货。无订阅 + 本地 + RTSP 已非差异化，差异化只在联动逻辑。（§10）</p></div>
+    <div class="card"><div class="big">两个池子严禁拼用</div><p>smart camera 头部是 Sony 传感器/模组链，与 cctv / ip / security camera 真安防池基本不重叠。车载摄像头 AND 与 OR 双口径同样严禁拼用。（§7、§2）</p></div>
+    <div class="card"><div class="big">欧洲不可见 ≠ 空白</div><p>是法人流转：荷兰占欧盟外进口入口 29.4%，鹿特丹清关后欧盟内自由流通，终端在海关里看不见。（§9）</p></div>
+    <div class="card"><div class="big">扫地机器人只观察</div><p>五维 16/25、P2 末位。FCC Covered List 使外国生产新机型在美国基本拿不到授权，决定性约束在合规不在产品。（§11）</p></div>
+  </div>
+</section>
+
+<!-- 0 -->
+<section id="s0">
+  <div class="sec-head"><span class="no">§0</span><h2>完整性自检</h2><span class="tag">先说清缺什么</span></div>
+  <div class="grid3 comp">
+    <div class="card"><h3><span class="dot g"></span>已补齐</h3>
+      <ul>
+        <li>17 类口径核实（精准 AND 定版）</li>
+        <li>头部公司格局</li>
+        <li>中英文痛点与场景</li>
+        <li>新品类核查</li>
+        <li>摄像头全球进出口商细表与代工厂矩阵</li>
+        <li>17 个市场/区域国别品牌</li>
+        <li>Eurostat 欧洲进口量化</li>
+        <li>机会评分、室内加人体存在深挖、扫地机器人深挖</li>
+      </ul></div>
+    <div class="card"><h3><span class="dot a"></span>部分补齐 · 抽样替代口径</h3>
+      <ul>
+        <li><b>近 3 年趋势</b>：靠最新单据日期与头部公司最新日期判断，无逐年总量</li>
+        <li><b>单价</b>：仅单品单据可信样本（见 §6）</li>
+        <li><b>国家分布</b>：头部摘要提及频次，不是份额（见 §6）</li>
+      </ul>
+      <p class="small" style="margin-top:10px">这三项引用时必须标「抽样替代」，不能当总量/份额用。</p></div>
+    <div class="card"><h3><span class="dot r"></span>未补齐</h3>
+      <ul>
+        <li><b>17 类逐家完整表未落盘</b>：每类买卖家各前 50 家头部摘要在 12 个批次文件里，原始逐家清单未存档</li>
+        <li><b>分国终端份额</b>海关数据给不了</li>
+        <li>比利时分发节点归因待核</li>
+        <li>麦乐克品牌与海关申报对应关系未解：品牌词、公司名、中文名在小满均为 0 记录，推断为通用品名申报或 OEM/经销商出口，<b>未证实</b></li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="sec-head"><span class="no">§1</span><h2>账号与采集过程</h2></div>
+  <p class="sec-lead">数据源：小满 CRM「智能貿易數據」（OKKI Leads 一站式獲客下，crm.xiaoman.cn/new_discovery/ciq-datum）。平台自称覆盖 200+ 国家/地区、30 亿贸易记录、2,675 万采购商、2,295 万供应商——此为平台自述口径。</p>
+  <div class="card">
+    <div class="timeline">
+      <div class="step hot"><b>12-09 首查</b>起点四品类 + 摄像头拆分；当晚经批准试建交易动态监测，5 次提交均返回「体验系统无法使用该功能」，规则数保持 12 条未变。</div>
+      <div class="step"><b>12-10 分批明细</b>17 类每类买卖家各前 50 家头部摘要，12 个批次文件完成。</div>
+      <div class="step"><b>12-14 换号续采</b>旧账号 admin_4051 登录被拒两次，换新账号 admin_1088；三批补充查核定版 17 类精准 AND。</div>
+      <div class="step"><b>12-15 / 12-16 扩展</b>新品类两批、智能家居扩展、伞形词与真安防池、全球进出口商格局。</div>
+      <div class="step dead"><b>12-21 到期停摆</b>周一复查发现 OKKI CRM 应用已到期、入口消失；12-22 用户确认到期，是否续费未表明。复查记为「未查」，非数据为 0。</div>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>采集纪律</h3>
+      <ul>
+        <li>两个账号接力，跨度 12 月 9 日至 21 日共 12 天，<b>实际采集集中在 5 天</b>（9、10、14、15、16 日）；账号开通日期与套餐时长无记录。</li>
+        <li><b>全部只读</b>：未修改、删除、关注、营销、解锁询盘、导出。</li>
+        <li>用户明确：不在平台内建监测、不保存数据，小满只作数据源，收集后整理归档到外面，导出仅为分析。</li>
+        <li>旧账号已采数据已整理归档、不重复搜集；新账号只做补充完善（趋势、口径矛盾核实、缺失品类/公司/痛点、每周变化复查）。</li>
+      </ul></div>
+    <div class="card"><h3>每周自动化</h3>
+      <ul>
+        <li>周一约 10:57 只读复查 P1 五类（账号到期期间无法执行）。</li>
+        <li>周五约 18:51 快照归档，有实质变化才汇报。</li>
+        <li>12 月 18 日、25 日两次周归档已完成。</li>
+      </ul>
+      <div class="callout amber" style="margin-top:12px"><b class="t">当前状态</b>账号到期后复查停摆。续费恢复后只补充完善、不重采已有部分，周一复查补查 P1 五类。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="sec-head"><span class="no">§2</span><h2>口径规矩</h2><span class="tag">引用任何数字前必读</span></div>
+  <div class="rules">
+    <div class="rule"><b><span class="ic">!</span>精准 AND 为主，OR 只作对照</b>两者数字差数倍，引用必须标模式。车载摄像头是唯一双口径例外，AND 与 OR <b>严禁拼用</b>。</div>
+    <div class="rule"><b><span class="ic">!</span>出口/过境首读常为 0</b>该字段异步加载，旧批次出口为 0 的记录不可信，须二次读复核。本页数字均为二次读后口径。</div>
+    <div class="rule"><b><span class="ic">!</span>「10000+」是封顶不是总量</b>显示封顶 10,000 条（500 页 × 20 条）。</div>
+    <div class="rule"><b><span class="ic">!</span>公司页总量是全贸易口径</b>「交易总单据量/金额」是该公司全部贸易累计，不是该品类单据量。</div>
+    <div class="rule"><b><span class="ic">!</span>金额与数量单位不可靠</b>美国等国海关金额常为 0，数量单位件/箱/托盘混杂，单价仅单品单据可信。</div>
+    <div class="rule"><b><span class="ic">!</span>HS 编码不能单独搜</b>单独搜返回 0，必须与产品关键词组合；HS 过滤是前缀匹配、不严格。年份过滤不可靠。</div>
+    <div class="rule"><b><span class="ic">!</span>「100 家」≠ 100 家独立公司</b>重复行、占位名、拼写变体、买卖家重叠普遍。去重后 PIR 仅约 12 家独立公司（重复最重），其余多为 91–100 家。</div>
+    <div class="rule"><b><span class="ic">!</span>伞形词与真安防池严禁拼用</b>smart camera 与 cctv / ip / security camera 是两个基本不重叠的池子（见 §7）。</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="sec-head"><span class="no">§3</span><h2>起点四品类</h2><span class="tag">2026-12-09 首查</span></div>
+  <div class="grid2">
+    <div class="card"><h3>紧固件 fastener / HS7318 <span class="pill warn">进出口封顶</span></h3>
+      <p>进出口均 10000+ 封顶，单据跨度 2014-05-26 至 2026-12-02。买家以美国为主，另厄瓜多尔、西班牙、新西兰、比利时、印度、巴基斯坦、匈牙利；供应商以中国大陆为主，另香港、印度、西班牙、越南、德国、加拿大、美国。</p>
+      <p class="small">通用收货人 TO THE ORDER（美国）963,235 单不是真实买家。</p></div>
+    <div class="card"><h3>箱包 luggage / HS4202 <span class="pill warn">进出口封顶</span></h3>
+      <p>进出口均 10000+ 封顶，2014-01-22 至 2026-12-02。买家美国、印度、加拿大；供应商中国大陆、香港、新加坡、泰国、越南、印尼、印度、意大利、菲律宾。</p>
+      <p class="small">头部买家：Samsonite、VIP Industries、Safari、Travelers Club、Lojel。</p></div>
+    <div class="card"><h3>摄像头 camera / HS8525 <span class="pill warn">初始宽口径 · 封顶</span></h3>
+      <p>进出口均 10000+ 封顶，2014-12-08 至 2026-12-02。买家美国、印度、越南；供应商泰国、越南、中国大陆、韩国、香港、美国。</p>
+      <p class="small">例：Axis 网络摄像头 ← SVI 泰国 243,079 美元 / 607 件；Amazon 门铃 ← 歌尔越南 665,492 美元 / 3,789 箱（单位为箱，不可折单价）。</p></div>
+    <div class="card"><h3>环境传感器（初始口径）</h3>
+      <p>进口 <b class="num">4,587</b>、出口/过境 <b class="num">250</b>，最新 2026-11-28，跨度 2015-01-22 至 2026-11-28。混汽车传感器零件与温湿度、空气质量传感器，后拆为 6 个传感器细分。</p></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card"><h3>摄像头随即拆分</h3>
+      <p>安防 HS852589 各组合与手机模组分开。手机模组 camera module + HS852581 精准口径进口 244、出口 48，最新 2026-10-16（后 AND 复核为采购商 54 / 供应商 40、进口 137 / 出口 30）；宽口径 camera + HS852581 进出口均封顶。买家印度、越南、孟加拉；供应商韩国、中国大陆、香港、三星体系内。孟加拉 Redmi 模组单价约 1.31–10.69 美元/件。</p></div>
+    <div class="card"><h3>品类完整性说明</h3>
+      <p>小满首页无可浏览的产品分类表，「4,707 个产品类别」是当日更新涉及类别数、不是分类体系，细分只能靠关键词组合自建。这也是 17 类口径需要逐类核实的原因。</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="sec-head"><span class="no">§4</span><h2>17 类主表</h2><span class="tag">精准 AND · 2026-12-14 三批补充查核定版</span></div>
+  <p class="sec-lead">旧基线多处 OR 误标精准 AND，已逐类纠正、旧数作废或标注。格式：采购商 / 供应商 / 进口单据 / 出口单据 / 最新单据。国家覆盖每类 12–24 国；每类买卖家各前 50 家头部摘要在 12 个批次文件（2026-12-10 完成），去重独立公司数总表在第十二批末尾。</p>
+
+  <div class="filters" role="group" aria-label="品类筛选">
+    <button type="button" data-filter="all" aria-pressed="true">全部 17 类</button>
+    <button type="button" data-filter="sensor" aria-pressed="false">传感器 6 类</button>
+    <button type="button" data-filter="camera" aria-pressed="false">摄像头 11 类</button>
+    <button type="button" data-filter="p1" aria-pressed="false">只看 P1 五类</button>
+  </div>
+
+  <div class="chart" style="margin-bottom:14px">
+    <h3>采购商 / 供应商规模对比</h3>
+    <div class="legend"><span><i style="background:var(--orange)"></i>采购商</span><span><i style="background:var(--blue)"></i>供应商</span><span>精准 AND 口径 · 车载为 AND 口径 · surveillance 为真安防大池</span></div>
+    <div class="bars" id="chart17"></div>
+    <div class="axis"><span></span><div class="ticks num" id="axis17"></div><span></span></div>
+    <p class="tbl-note">线性标尺、零基线。surveillance camera（2,983/2,247）量级远超其余品类，小池条形短是真实比例，数值见右侧与下表。</p>
+  </div>
+
+  <div class="tbl-wrap"><table id="tbl17">
+    <thead><tr><th>品类（口径）</th><th class="n">采购商</th><th class="n">供应商</th><th class="n">进口单据</th><th class="n">出口单据</th><th>最新单据</th><th>头部与备注</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="tbl-note">OR 对照数与旧数纠正记录见各行备注；引用时必须标 AND / OR。出口单据为二次读口径（首读常为 0，见 §2）。每类头部公司清单见 <a href="#s4b">§4B</a>（2026-12-10 批次头部摘要，与本表定版数口径不同）。</p>
+</section>
+
+<!-- 4B -->
+<section id="s4b">
+  <div class="sec-head"><span class="no">§4B</span><h2>17 类头部公司清单</h2><span class="tag">12 个批次文件 · 2026-12-10 采集</span></div>
+  <div class="callout amber" style="margin-bottom:14px"><b class="t">先读口径：这是头部摘要，不是逐家完整表</b>
+    数据源为 2026-12-10 的 12 个批次文件「小满海关数据_分批明细_*.md」。采集时每类取采购商/供应商各前 50 家（PIR、人体存在等小池列全），但<b>批次文件正文只保存了头部摘要</b>——下表列出的是文件里实际写明的公司（每侧约 4–16 条），完整前 50 家逐家明细在当时的浏览器汇报原文中、<b>原始逐家清单未落盘</b>，账号到期后也无法补采。公司名、国家、最新单据日期、代表产品均照文件原文，文件没写的留空、不推断（公司名里含国名也不代替国家栏）；部分公司名为平台截断显示，照原样保留。</div>
+  <div class="callout red" style="margin-bottom:14px"><b class="t">两套总数不可混用</b>
+    批次文件是 <b>2026-12-10 采集时口径</b>，多类当时为 OR 检索或旧口径（如室内摄像头文件记采购商 1,124 / 供应商 1,260，§4 复核后 1,124 为 OR 数、1,260 未复现）；§4 主表是 2026-12-14 三批补充查核后的<b>精准 AND 定版数</b>（室内 286/185）。每类卡片同时标出两套数对照，引用规模以 §4 为准，头部公司构成看本节。交易总单据量为公司全贸易口径，非本品类单据量。</div>
+
+  <div class="filters" role="group" aria-label="头部清单品类筛选" id="headFilters">
+    <button type="button" data-hfilter="all" aria-pressed="true">全部 17 类</button>
+    <button type="button" data-hfilter="sensor" aria-pressed="false">传感器 6 类</button>
+    <button type="button" data-hfilter="camera" aria-pressed="false">摄像头 11 类</button>
+    <button type="button" data-hfilter="p1" aria-pressed="false">只看 P1 五类</button>
+  </div>
+  <div class="head-tools">
+    <input type="search" id="headSearch" placeholder="搜索公司名（如 TP-LINK、歌尔 GOERTEK、HIKVISION）" aria-label="搜索公司名">
+    <button type="button" class="mini" id="headExpand">全部展开</button>
+    <button type="button" class="mini" id="headCollapse">全部折叠</button>
+  </div>
+  <div id="headCats"></div>
+  <p class="head-empty" id="headEmpty">没有匹配的公司，换个关键词试试。</p>
+  <p class="tbl-note">去重口径各批不完全一致（有的严格字面、有的归一化拼写），跨类比较以各卡片注明为准；17 类去重后独立公司数总表在第十二批文件末尾。国家分布除文件单列者外，为头部列示公司的国家提及汇总，不是份额。</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="sec-head"><span class="no">§5</span><h2>新品类核查</h2><span class="tag">精准 AND · 12-15 与 12-16 两批</span></div>
+
+  <h3 style="margin:14px 0 8px">12-15 一批</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>品类</th><th class="n">采购商</th><th class="n">供应商</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>smart lock</td><td class="n">2,736</td><td class="n">2,209</td><td>头部被通用、起亚等<b>汽车锁污染</b>，不能当智能门锁纯池；换口径重查是未选候选、未启动 <span class="pill warn">非纯池</span></td></tr>
+      <tr><td>robot vacuum</td><td class="n">2,555</td><td class="n">2,358</td><td>封顶窗口仅约 9 个月、近期密度极高，头部立讯等 ODM 层（深挖见 §11）</td></tr>
+      <tr><td>smart speaker</td><td class="n">1,191</td><td class="n">812</td><td>头部高度集中歌尔、立讯</td></tr>
+      <tr><td>smart thermostat</td><td class="n">198</td><td class="n">169</td><td>小池，独立性弱</td></tr>
+      <tr><td>video doorbell</td><td class="n">921</td><td class="n">745</td><td>与门铃同品类异名子池、并入不单列；对照池 327/261 与门铃 HS 口径 132/99 <b>严禁拼用</b></td></tr>
+      <tr><td>CO2 sensor</td><td class="n">1,432</td><td class="n">1,057</td><td>工业 / 医疗 / 冷链，作传感器配套观察</td></tr>
+      <tr><td>air quality sensor</td><td class="n">468</td><td class="n">356</td><td>作传感器配套观察</td></tr>
+    </tbody></table></div>
+
+  <h3 style="margin:20px 0 8px">12-16 智能家居扩展一批</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>品类</th><th class="n">采购商</th><th class="n">供应商</th><th class="n">进口</th><th class="n">出口</th><th>最新</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr class="p1row"><td><b>smart plug</b></td><td class="n">1,480</td><td class="n">976</td><td class="n">4,863</td><td class="n">127</td><td class="num">2026-12-06</td><td><b>新池最大</b>，TP-Link 与零售头部，值得看</td></tr>
+      <tr><td>curtain motor</td><td class="n">1,148</td><td class="n">918</td><td class="n">5,266</td><td class="n">366</td><td class="num">2026-12-03</td><td>印度买家 + 中国卖家；smart curtain 249/196</td></tr>
+      <tr><td>smart light</td><td class="n">800</td><td class="n">635</td><td class="n">3,082</td><td class="n">511</td><td class="num">2026-12-01</td><td>TP-Link 主导；smart bulb 377/295，smart lighting 207/177</td></tr>
+      <tr><td>smart switch</td><td class="n">2,246</td><td class="n">1,897</td><td class="n">10000+</td><td class="n">2,873</td><td>—</td><td>混 Cisco 网络交换机 <span class="pill warn">非纯池</span></td></tr>
+      <tr><td>pet feeder</td><td class="n">2,468</td><td class="n">2,309</td><td class="n">9,914</td><td class="n">7,326</td><td>—</td><td>普通喂食器与零售为主；smart pet feeder 125/104/475/2</td></tr>
+      <tr><td>smart hub</td><td class="n">321</td><td class="n">234</td><td class="n">1,098</td><td class="n">885</td><td>—</td><td>混电视/机顶盒 hub 与 ODM；smart home hub 130/87，smart gateway 187/145</td></tr>
+      <tr><td>smart mirror / smart fan</td><td class="n">252 / 233</td><td class="n">188 / 159</td><td class="n">—</td><td class="n">—</td><td>—</td><td>小池低优先；smart ceiling fan 27/25 近乎无池</td></tr>
+      <tr><td>smart home system</td><td class="n">154</td><td class="n">186</td><td class="n">1,682</td><td class="n">66</td><td>—</td><td>楼宇/电气集成 Schneider、Vimar、Loxone</td></tr>
+      <tr><td>zigbee sensor</td><td class="n">32</td><td class="n">25</td><td class="n">351</td><td class="n">0</td><td>—</td><td>极小但纯度高，Schneider / Vimar / Loxone 链</td></tr>
+      <tr><td>matter device</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>—</td><td>Matter 协议基本不出现在海关申报描述里 <span class="pill warn">不可用</span></td></tr>
+    </tbody></table></div>
+  <p class="tbl-note">「—」为原汇总未记录该字段，不代表为 0。smart plug / curtain motor / smart light 值得看；smart switch、pet feeder、smart hub 污染重、非纯池。</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="sec-head"><span class="no">§6</span><h2>国家格局与单价样本</h2><span class="tag">抽样替代口径</span></div>
+  <div class="grid2" style="align-items:start">
+    <div class="chart">
+      <h3>国家提及频次</h3>
+      <div class="legend"><span>头部摘要提及频次——<b>不是市场份额、逐国公司数或贸易额</b></span></div>
+      <div class="bars" id="chartCountry"></div>
+      <div class="axis"><span></span><div class="ticks num" id="axisCountry"></div><span></span></div>
+      <p class="tbl-note">四极：越南、印度、中国大陆、美国。 新加坡多为集团区域实体，秘鲁多为分销商重复出现；欧洲消费摄像头头部几乎不可见（法人流转，见 §9）。</p>
+    </div>
+    <div class="card">
+      <h3>可信单价样本 <span class="pill amb">仅单品单据</span></h3>
+      <div class="tbl-wrap" style="box-shadow:none"><table style="min-width:0">
+        <thead><tr><th>品类</th><th class="n">单价（美元）</th></tr></thead>
+        <tbody>
+          <tr><td>温湿度传感器（WiFi）</td><td class="n">14.07</td></tr>
+          <tr><td>婴儿监护器</td><td class="n">31.49 / 49.84</td></tr>
+          <tr><td>trail camera</td><td class="n">33.43</td></tr>
+          <tr><td>PIR + HS9032</td><td class="n">1.47 / 2.00</td></tr>
+          <tr><td>工业摄像头 HS852582</td><td class="n">4,794.74</td></tr>
+          <tr><td>燃气传感器（工程类）</td><td class="n">438.36</td></tr>
+        </tbody></table></div>
+      <p class="small" style="margin-top:10px">室外、门铃、home security 无可信单件样本。金额常为 0、单位件/箱/托盘混杂，样本不可外推为品类均价。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="sec-head"><span class="no">§7</span><h2>摄像头伞形词与真安防池</h2><span class="tag">2026-12-16</span></div>
+  <div class="callout red" style="margin-bottom:14px"><b class="t">严禁拼用</b>smart camera 与 cctv / ip / security camera 三词基本不重叠，是两个不同的池子；三词彼此高度重叠。</div>
+  <div class="grid2" style="align-items:start">
+    <div class="card">
+      <h3>smart camera 伞形词 <span class="pill amb">模组链</span></h3>
+      <p class="num"><b>1,075</b> 采购商 / <b>925</b> 供应商 / 进口 7,272 / 出口 914，最新 2026-11-26。</p>
+      <p>头部是 <b>Sony 图像传感器 / 手机模组与车载工业视觉</b>，与消费安防低重叠，适合找模组链。</p>
+      <ul class="small" style="color:var(--ink)">
+        <li>进口商前 30 国家分布：越南 11、印度 5、印尼 4、秘鲁 2、巴基斯坦 2、美国 2，其余各 1 或未知。</li>
+        <li>出口商前 30：中国大陆 8、香港 4、日本 3、越南 3、美国 3、新加坡 2、未知 4，韩国/老挝/伊朗/德国各 1；Sony Semiconductor 实体近半。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>真安防池三词 <span class="pill ok">高度重叠</span></h3>
+      <div class="tbl-wrap" style="box-shadow:none"><table style="min-width:0">
+        <thead><tr><th>关键词</th><th class="n">采购商</th><th class="n">供应商</th><th class="n">进口</th><th class="n">出口</th><th>最新</th></tr></thead>
+        <tbody>
+          <tr><td>ip camera</td><td class="n">5,507</td><td class="n">4,357</td><td class="n">10000+</td><td class="n">7,784</td><td class="num">2026-12-11</td></tr>
+          <tr><td>cctv camera</td><td class="n">8,023</td><td class="n">6,793</td><td class="n">10000+</td><td class="n">10000+</td><td class="num">2026-12-08</td></tr>
+          <tr><td>security camera</td><td class="n">4,321</td><td class="n">2,557</td><td class="n">10000+</td><td class="n">10000+</td><td class="num">2026-12-06</td></tr>
+        </tbody></table></div>
+      <p class="small" style="margin-top:10px">头部：富誉/富士康越南（Arlo）、Hanwha、海康、大华。「10000+」为显示封顶。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="sec-head"><span class="no">§8</span><h2>全球进出口商格局与代工链</h2></div>
+  <div class="card" style="margin-bottom:14px">
+    <h3>三层流向（主流）</h3>
+    <div class="flow">
+      <div class="node"><b>中国</b><span>设计与供应链<br>品牌运营：萤石、乐橙、Reolink</span></div>
+      <div class="arr">→</div>
+      <div class="node"><b>越南组装</b><span>ODM：歌尔、联岳、富誉、华勤<br>另泰国群光、台湾中磊/Vivotek、韩国模组上游</span></div>
+      <div class="arr">→</div>
+      <div class="node"><b>美国终端</b><span>品牌买家为主流<br>另印度工程集成、拉美分销、欧洲法人流转</span></div>
+    </div>
+    <p class="small" style="margin-top:12px">买家层分：美国品牌买家、印度工程集成、越南双重角色、拉美分销、欧洲法人流转。细表买家 32 家、供应 34 家，含 ADI、Wesco/Anixter 专业分销，Best Buy / Costco / Home Depot / Walmart 零售，ADT、SimpliSafe、Night Owl、Lorex、Swann、Roku、Alarm.com、Ubiquiti、Verkada。</p>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>代工链</th><th>状态</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>歌尔越南 → Amazon</td><td><span class="pill ok">已证实</span></td><td>门铃等品类头部供应</td></tr>
+      <tr><td>联岳 → TP-Link USA</td><td><span class="pill ok">已证实</span></td><td>室内摄像头供应</td></tr>
+      <tr><td>富誉越南 → Ubiquiti / Arlo</td><td><span class="pill ok">已证实</span></td><td>真安防池头部</td></tr>
+      <tr><td>华来 → Wyze / Roku</td><td><span class="pill ok">已证实</span></td><td></td></tr>
+      <tr><td>群光泰国 → Vivint</td><td><span class="pill ok">已证实</span></td><td>室外摄像头供应含群光泰国</td></tr>
+      <tr><td>Hanwha 自有越南 / 韩国工厂</td><td><span class="pill ok">已证实</span></td><td>自有工厂，非外包代工</td></tr>
+      <tr><td>华勤 → Amazon</td><td><span class="pill amb">部分证实</span></td><td></td></tr>
+      <tr><td>Meari → Wyze</td><td><span class="pill amb">部分证实</span></td><td></td></tr>
+      <tr><td>CE Link → Reolink Argus</td><td><span class="pill amb">部分证实</span></td><td></td></tr>
+      <tr><td>Eufy、Google Nest、SimpliSafe、ADT、Night Owl、Alarm.com、Verkada 逐型号 OEM；Axis 统一制造地</td><td><span class="pill warn">查不到 · 留空</span></td><td>不推测填充</td></tr>
+    </tbody></table></div>
+  <p class="tbl-note">代工厂矩阵共 26 行，上表为其中已证实 6 条、部分证实 3 条与查不到留空项。</p>
+
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><h3 class="num">6,665 万台</h3><p class="small">IDC 2025 上半年消费智能摄像头出货（量级锚点）</p></div>
+    <div class="card"><h3 class="num">83.6 亿 vs 125 亿美元</h3><p class="small">GMI 智能家居安防收入约 83.6 亿美元，对 IMARC 125 亿美元——两家口径不同</p></div>
+    <div class="card"><h3 class="num">约 430 亿美元</h3><p class="small">宽口径视频监控市场</p></div>
+  </div>
+  <p class="tbl-note">量级锚点口径分开、不可拼数。</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="sec-head"><span class="no">§9</span><h2>国别品牌与欧洲量化</h2><span class="tag">17 个市场/区域 · 北欧、中东按区域计</span></div>
+  <div class="callout green" style="margin-bottom:14px"><b class="t">核心结论</b>没有国别空白，只有<b>价格带缝隙 + 本土信任层</b>。Tapo 是多国低端事实标准。无订阅在多数市场不稀缺（欧洲本土品牌主打无订阅/本地存储，东南亚/拉美/中东 microSD 免费是默认），订阅钱在专业监控与运营商捆绑。差异化须落在联动逻辑与信任渠道。</div>
+
+  <div class="grid2" style="align-items:start">
+    <div class="card"><h3>本土层举例</h3>
+      <ul>
+        <li>美国 Wyze / ADT / Vivint；英国 Yale / Hive</li>
+        <li>德国 Bosch / ABUS / Eve；法国 Netatmo / Somfy</li>
+        <li>北欧 Verisure / Sector Alarm；巴西 Intelbras</li>
+        <li>印度 CP Plus / Qubo；印尼 Bardi</li>
+        <li>日本 Panasonic / Buffalo；韩国墙板 + 运营商</li>
+        <li>澳大利亚 Swann；墨西哥 Steren；秘鲁纯分销</li>
+      </ul></div>
+    <div class="card"><h3>认证可改写牌局 · 进入易难</h3>
+      <ul>
+        <li><b>印度</b> STQC/BIS 2025-04-09 强制、旧库存 2026-04-01 禁售，Tapo/小米/eufy 退出 Amazon.in 主流。</li>
+        <li><b>巴西</b> Anatel + 税负约 CIF 50%–70%，Intelbras 堡垒。</li>
+        <li><b>秘鲁</b> MTC + FTA 零关税门槛最低，但价格被压。</li>
+        <li>进入易难：秘鲁与东南亚分销最易；巴西、印度、日本、韩国最难；欧洲难在渠道与隐私。</li>
+      </ul></div>
+  </div>
+
+  <div class="chart" style="margin-top:14px">
+    <h3>Eurostat Comext 实查：EU27 进口来源结构（2025 年，CN 852589 宽口径）</h3>
+    <p class="small">2026-12-17 并入地图 v11。EU27 自欧盟外进口 59.0 亿欧元（+10.1%）。</p>
+    <div class="stack num" role="img" aria-label="中国占48.1%，越南占7.4%，其他来源占44.5%">
+      <div class="cn" style="width:48.1%">中国 48.1%</div>
+      <div class="vn" style="width:7.4%">7.4%</div>
+      <div class="ot" style="width:44.5%">其他来源 44.5%</div>
+    </div>
+    <div class="legend num">
+      <span><i style="background:var(--orange)"></i>中国 28.4 亿欧元（+16.1%）</span>
+      <span><i style="background:var(--teal)"></i>越南 4.38 亿欧元（+19.8%）</span>
+      <span>中越合计 55.5%</span>
+    </div>
+    <div class="grid3 num">
+      <div><h3>荷兰 = 入口分发节点</h3><p class="small">占欧盟外进口入口 29.4%，中国货 26.0% 先落荷兰；荷兰欧盟内出口 20.1 亿对进口 3.17 亿，净分发约 16.9 亿欧元；德国欧盟内接收 20.7 亿欧元。</p></div>
+      <div><h3>比利时归因待核</h3><p class="small">欧盟外进口中中国占 92.6%，像又一分发节点，归因待核（未闭环）。</p></div>
+      <div><h3>单价差 2 倍</h3><p class="small">越南货进口单价 158 欧元/公斤，为中国货 79 欧元/公斤的 2 倍。</p></div>
+    </div>
+    <div class="callout amber" style="margin-top:12px"><b class="t">口径警告</b>852589 含数码相机/摄像机，是<b>宽口径上限信封 + 结构份额</b>，不可与消费口径或小满池子拼数。欧洲终端不可见是法人流转非真空白：EZVIZ Europe B.V. 荷兰、Reolink 德/荷/英办公室、Amazon EU 卢森堡总部 + 德/法/波/捷仓库，鹿特丹清关后欧盟内自由流通。</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="sec-head"><span class="no">§10</span><h2>机会评分与最小组合深挖</h2></div>
+  <div class="chart" style="margin-bottom:14px">
+    <h3>五维评分（满分 25）</h3>
+    <div class="legend"><span><i style="background:var(--orange)"></i>P1</span><span><i style="background:var(--blue)"></i>P2</span><span><i style="background:#8fa3ba"></i>P3</span><span>扫地机器人为 P2 末位观察（见 §11）</span></div>
+    <div class="bars" id="chartScore"></div>
+    <div class="axis"><span></span><div class="ticks num"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div><span></span></div>
+    <p class="tbl-note">home security 20 分但与 P1 重叠、属套装叙事非独立品类；温湿度 19 分为配套定位。</p>
+  </div>
+
+  <div class="card" style="margin-bottom:14px"><h3>五类定位评分（/10）</h3>
+    <div class="grid4 num" style="margin-top:8px">
+      <div><b style="font-size:20px">7/10</b><p class="small">home security——套装叙事，非独立品类</p></div>
+      <div><b style="font-size:20px">5/10</b><p class="small">camera module——供应链情报层</p></div>
+      <div><b style="font-size:20px">5/10</b><p class="small">dashcam——参照层</p></div>
+      <div><b style="font-size:20px">4/10 · 3/10</b><p class="small">baby monitor 室内功能延伸；trail 美国狩猎蜂窝月费模式与无订阅定位相悖</p></div>
+    </div></div>
+
+  <h3 style="margin:16px 0 8px">室内 + 人体存在最小组合 <span class="pill p1">用户 2026-12-14 亲口定版深挖</span></h3>
+  <div class="grid2" style="align-items:start">
+    <div class="card"><h3>室内价格带与阵营</h3>
+      <ul class="num">
+        <li>极低 15–35 美元、主流 35–70 美元、中高 70–140 美元。</li>
+        <li>订阅阵营 Ring / Arlo / Blink / Wyze，对无订阅 Tapo / Reolink / Eufy / Imou / Aqara 本地。</li>
+      </ul>
+      <h3 style="margin-top:14px">Matter 摄像头仍早期</h3>
+      <p>Matter 1.5 于 2025-11-20 发布；控制器 SmartThings 与 Home Assistant 已上线，Apple / Google / Alexa 未确认支持摄像头类型。LG 室内摄像头经核为 HomeKit Secure Video、非 Matter。</p></div>
+    <div class="card"><h3>人体存在供应</h3>
+      <ul class="num">
+        <li>海凌科 LD2410 模组约 2.2–3.4 美元、LD2450 约 3.7–5.1 美元（2026 年 11–12 月 B2B）。</li>
+        <li>消费层：涂鸦白牌 5–18 美元、Matter Thread 电池款 34–50 美元、分区旗舰 68–83 美元。</li>
+        <li>Matter 无 presence/mmWave 设备类型，雷达只暴露为 occupancy。</li>
+      </ul></div>
+  </div>
+  <div class="callout green" style="margin-top:14px"><b class="t">组合机会 6.5/10：值得 2 周低成本核查、不值得直接开模备货</b>
+    无订阅 + 本地 + RTSP 已非差异化，差异化只在<b>联动逻辑</b>（存在感知驱动隐私自动遮蔽、人来录像静坐不漏），目标跨 Home Assistant / SmartThings、本地闭环、不锁 App。首攻美国众筹/独立站，欧洲第二，拉美分销不首攻。传感器 Matter 先行，摄像头 RTSP/ONVIF 先行。<b>最大证伪风险：HA 玩家自拼约 73 美元不愿付溢价。</b></div>
+  <div class="callout amber" style="margin-top:12px"><b class="t">定价锚待拍板（未确认）</b>
+    深挖原定 79–99 美元；卖家精灵分析后助手建议工作锚 <b class="num">69–79 美元</b>、79–99 降为挑战价（Tapo C210 + Aqara FP300 单买合计约 71 美元；存在感知美站约 35.7 万美元/月、Aqara 占 69.4%）。该建议待用户拍板、未确认，是否并进地图 v12 未定。样品清单、落地页、2 周核查启动已于 2026-12-15 按用户指令暂停，启动包已备未启动。</div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="sec-head"><span class="no">§11</span><h2>扫地机器人深挖</h2><span class="tag">2026-12-15 · 五维 16/25</span></div>
+  <div class="callout red" style="margin-bottom:14px"><b class="t">决定性约束：FCC Covered List</b>
+    FCC 2026-07-28 把外国生产先进机器人列入 Covered List，外国生产新机型在美国基本拿不到授权，除非绑定在美生产的 Conditional Approval；截至 2026-12-02 获批 19 家无中国扫地厂商，旧授权机型可继续卖。欧洲当时无同类规则。不升 P1、P2 末位观察。</div>
+  <div class="grid2" style="align-items:start">
+    <div class="card"><h3>品牌集中中国厂商（IDC 2025 前三季度）</h3>
+      <ul class="num">
+        <li>石头 21.7%、科沃斯 14.1%、追觅 12.4%、小米 10.0%、云鲸 7.5%。</li>
+        <li>旗舰牌价约 1,500 美元、街价 800–1,000 美元，锚点用街价。</li>
+        <li>无强制订阅是标配，真 recurring 是耗材。</li>
+      </ul></div>
+    <div class="card"><h3>层级评分（/10）</h3>
+      <ul class="num">
+        <li>整机品牌 2、白牌 4、部件 2、耗材配套 6、<b>为工厂做 AI 获客/出海服务 7</b>。</li>
+        <li>只做软件联动兼容 + 季度 FCC 复查（下一次 2027-03-15）。</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <div class="sec-head"><span class="no">§12</span><h2>痛点与场景</h2><span class="tag">中英文平台</span></div>
+  <div class="grid3">
+    <div class="card"><h3>误报：共同头号问题</h3><p>误报是多类共同头号问题，形态各异——这正是存在感知联动逻辑的切入点（§10）。</p></div>
+    <div class="card"><h3>订阅痛点只在三处构成差异化</h3><p>baby monitor、trail 蜂窝、home security；人体存在与 dashcam 无订阅是标配。</p></div>
+    <div class="card"><h3>智能家居偏好</h3><p>无订阅、本地可控、能进 Home Assistant，与 Matter 方向一致；最集中痛点为订阅费与多 App 割裂。</p></div>
+  </div>
+  <p class="tbl-note">证据以二手汇总为主，未爬电商逐条评论，此为局限。</p>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <div class="sec-head"><span class="no">§13</span><h2>APEC 宏观层</h2><span class="tag">外源卡，非小满数据</span></div>
+  <div class="card">
+    <p>CDX-GPT 卡（2026-12-07，partially_verified、置信 medium、<b>约 2027-01-06 失效</b>）：</p>
+    <ul class="num">
+      <li>2026 年 1–10 月中国对 APEC 其他 20 个经济体进出口 27.08 万亿元（+25.4%，占全国 60.4%）；深圳对 APEC 3.65 万亿元（+42.08%，占深圳 69.55%）。</li>
+      <li>HS 731815 紧固件 2025 年中国出口全球 44.9 亿美元（+5.3%），美国 5.62 亿美元（−4.5%），越南 3.52 亿美元（+29.7%）。</li>
+    </ul>
+    <div class="callout amber" style="margin-top:12px"><b class="t">警告</b>三个统计对象不能跨组相加；731815 识别不了精密非标；不得与小满口径拼数；失效前需重拉，地图更新或引用时须刷新或标过期。</div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <div class="sec-head"><span class="no">§14</span><h2>未闭环与待拍板</h2><span class="tag">醒目清单</span></div>
+  <div class="grid2">
+    <div class="callout red"><b class="t">账号与数据缺口</b>
+      <ul>
+        <li>小满账号到期、是否续费未表明；续费恢复后只补充完善、不重采，周一复查补查 P1 五类。</li>
+        <li>逐家完整表、分国终端份额仍缺；终端份额海关给不了。</li>
+        <li>导出权限未核实（列表页无导出按钮），需问小满客服/顾问才知。</li>
+      </ul></div>
+    <div class="callout amber"><b class="t">待拍板与时效</b>
+      <ul>
+        <li>定价锚（69–79 美元工作锚）与并图 v12 待拍板，未确认前不按已定推进。</li>
+        <li>换口径重查智能锁纯池为未选候选。</li>
+        <li>APEC 卡约 2027-01-06 失效，引用须刷新或标过期。</li>
+        <li>买家线索搜集自 2026-10-14 起叫停，本汇总不含联系方式搜集，未经新授权不转线索开发。</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section id="s15">
+  <div class="sec-head"><span class="no">§15</span><h2>文件索引</h2><span class="tag">逐个验证存在</span></div>
+
+  <details open>
+    <summary>小满原始批次（workspace/your_files/）</summary>
+    <ul>
+      <li><b>小满海关数据_四品类调研_2026-12-09.md</b>（11,947 字节）</li>
+      <li><b>小满海关数据_九细分品类调研_2026-12-09.md</b>（10,529 字节）</li>
+      <li><b>小满海关数据_补查10项_2026-12-10.md</b>（5,808 字节）</li>
+      <li><b>小满海关数据_100家扩充汇总_2026-12-10.md</b>（6,425 字节）</li>
+      <li><b>小满海关数据_分批明细_第一批至第十二批_2026-12-10.md</b>（12 个文件，1,961–3,246 字节，17 类头部摘要与去重总表）</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>调研合成（workspace/research_notes/）</summary>
+    <ul>
+      <li><b>摄像头传感器用户痛点与使用场景调研_2026-12-09.md</b>（23,847 字节）；<b>中文平台痛点_2026-12-10.md</b>（20,645 字节）</li>
+      <li><b>传感器头部公司线上调研_2026-12-09.md</b>（19,634 字节）；<b>摄像头头部公司线上调研_2026-12-09.md</b>（36,593 字节，25 家）</li>
+      <li><b>市场地图_国家机会与头部公司交叉_2026-12-14.md</b>（24,012 字节）；17 类机会评分与优先级（21,727 字节）；数据缺口审计与趋势补数计划（19,789 字节）；口径冻结表（23,880 字节）</li>
+      <li><b>市场地图_新账号口径验证补充与补充查核第二、三批_2026-12-14.md</b>（2,854 / 3,039 / 2,486 字节）</li>
+      <li>深挖：室内摄像头公司与产品（15,351 字节）、人体存在传感器公司与产品（22,813 字节）、室内加人体存在组合机会与落地核查（27,758 字节），均 2026-12-14</li>
+      <li>市场地图：国家分布与单价样本补齐（11,441 字节）、补齐五类公司调研（15,722 字节）、补齐五类痛点与场景（22,929 字节）、新品类核查（2,073 字节），均 2026-12-15</li>
+      <li>深挖：扫地机器人供应链与 ODM（11,620 字节）、品牌与产品（13,503 字节）、痛点与机会评分（22,254 字节），均 2026-12-15</li>
+      <li><b>智能摄像头全球进出口商格局_2026-12-16.md</b>（17,936 字节）；进出口商细表（16,528 字节）；国别品牌深挖（98,886 字节）；智能家居品类与智能摄像头进出口商_小满核查（2,303 字节）</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>归档、快照与地图本体</summary>
+    <ul>
+      <li>workspace/goals/1-50/hidden_files/：<b>market-map-snapshot-2026-12-14.md</b>、<b>market-map-snapshot-2026-12-21.md</b>（到期受阻记录）</li>
+      <li><b>market-map-weekly-archive-2026-12-18.md</b>、<b>market-map-weekly-archive-2026-12-25.md</b></li>
+      <li>地图本体：artifact <b>shi-chang-di-tu</b> v11（2026-12-17），本地约 432,690 字节，未公开分享。</li>
+      <li>本页主稿：<b>小满海关数据_全部搜集与调研汇总_2026-12-25.md</b>（23,001 字节、16 节）</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  <p>主稿：小满海关数据_全部搜集与调研汇总_2026-12-25.md（23,001 字节、189 行、16 节）· 汇总日期 2026-12-25 · 覆盖期 2026-12-09 至 2026-12-25。数字口径：17 类与新品类为精准 AND（OR 为对照、严禁拼用），「10000+」为显示封顶，趋势/单价/国家分布为抽样替代口径，Eurostat 为 CN 852589 宽口径。未公开分享。</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  function fmt(n){ return n.toLocaleString("en-US"); }
+
+  /* §4 17类主表：精准AND定版（2026-12-14）。imp/exp 为单据数，cap 表示封顶 */
+  var cats = [
+    {g:"sensor", name:"PIR 红外人体", cal:"纯关键词 AND", buy:863, sup:682, imp:4163, exp:283, date:"2026-12-08", note:"远大于 HS9025 口径 47/52，头部贸易商噪声重；头部 Schneider、Legrand、Havells；去重后仅约 12 家独立公司"},
+    {g:"sensor", p1:1, name:"人体存在传感器", cal:"关键词 AND 无 HS", buy:66, sup:43, imp:77, exp:74, date:"2026-11-28", note:"OR 口径 2,232/1,920 已弃用为规模数"},
+    {g:"sensor", p1:1, name:"温湿度传感器", cal:"+HS9025", buy:542, sup:412, imp:1654, exp:66, date:"2026-12-02", note:"头部 Huawei、Schneider 工程/数据中心需求；WiFi 温湿度单价样本 14.07 美元"},
+    {g:"sensor", name:"烟雾传感器", cal:"+HS8531", buy:808, sup:615, imp:2299, exp:223, date:"2026-11-26", note:"旧采购商 615 为误记；头部 Siemens、Securiton、Apollo、Huawei"},
+    {g:"sensor", name:"烟雾报警器", cal:"关键词 AND", buy:1145, sup:968, imp:4369, exp:295, date:"2026-11-28", note:"OR 对照 3,558/2,924"},
+    {g:"sensor", name:"燃气传感器", cal:"+HS902790", buy:394, sup:327, imp:2799, exp:475, date:"2026-12-01", note:"精准头部 Denso 汽车氧传感器噪声，真燃气须人工筛；工程类单价样本 438.36 美元"},
+    {g:"camera", p1:1, name:"室内摄像头", cal:"+HS852589", buy:286, sup:185, imp:1729, exp:17, date:"2026-12-03", note:"OR 1,124/756/5,873/181，旧基线 1,124 为 OR，旧供应商 1,260 未复现、不引用；头部 TP-Link、Amazon；供应联岳越南、华勤、华橙"},
+    {g:"camera", p1:1, name:"室外摄像头", cal:"+HS852589", buy:320, sup:266, imp:1779, exp:42, date:"2026-12-01", note:"OR 1,543/1,070/9,168/781，旧 1,541/1,069 为 OR；头部 TP-Link、Amazon；供应华橙、华勤、群光泰国"},
+    {g:"camera", p1:1, name:"门铃摄像头", cal:"+HS852589", buy:132, sup:99, imp:1111, exp:564, date:"2026-12-01", note:"OR 324/248/2,448/1,711，旧出口 0 为异步首读；头部 Amazon、Eufy；供应歌尔、华勤"},
+    {g:"camera", name:"home security camera", cal:"+HS852589", buy:153, sup:84, imp:424, exp:36, date:"2026-08-11", note:"OR 对照 2,426/1,654"},
+    {g:"camera", name:"婴儿监护器", cal:"+HS852589", buy:121, sup:83, imp:603, exp:3, date:"2026-11-27", note:"单价样本 31.49、49.84 美元"},
+    {g:"camera", name:"surveillance camera", cal:"+HS852589", buy:2983, sup:2247, imp:"10000+", exp:"10000+", date:"2026-11-30", note:"真安防大池；进出口均封顶"},
+    {g:"camera", name:"trail camera", cal:"+HS852589", buy:139, sup:149, imp:825, exp:9, date:"2026-12-01", note:"单价样本 33.43 美元"},
+    {g:"camera", name:"工业摄像头", cal:"+HS852589", buy:651, sup:604, imp:4484, exp:196, date:"2026-10-26", note:"旧 1,388/1,279 作废，约砍半；HS852582 子查 6/12/14/13 可忽略，单价样本 4,794.74 美元；头部 Prama Hikvision India、Omron、海康机器人"},
+    {g:"camera", name:"车载摄像头", cal:"+HS852589 · 双口径", buy:125, sup:66, imp:229, exp:313, date:"2026-10-23", note:"AND 口径（Suzuki/Maruti 备件重）；OR 428/305/2,099/1,334 为 OEM 需求，头部 Hyundai、Mobis、McNex Vina；双口径严禁拼用"},
+    {g:"camera", name:"行车记录仪", cal:"+HS852589", buy:657, sup:560, imp:2660, exp:119, date:"2026-11-27", note:"旧出口 1,907 未复现、作废"},
+    {g:"camera", name:"摄像头模组", cal:"+HS852581", buy:54, sup:40, imp:137, exp:30, date:"2026-08-07", note:"OR 对照 75/58/244/48"}
+  ];
+
+  var chartEl = document.getElementById("chart17");
+  var tbody = document.querySelector("#tbl17 tbody");
+  var axisEl = document.getElementById("axis17");
+
+  function renderCats(filter){
+    var rows = cats.filter(function(c){
+      if(filter==="all") return true;
+      if(filter==="p1") return !!c.p1;
+      return c.g===filter;
+    });
+    var max = Math.max.apply(null, rows.map(function(c){ return Math.max(c.buy, c.sup); }));
+    var sorted = rows.slice().sort(function(a,b){ return b.buy - a.buy; });
+    chartEl.innerHTML = sorted.map(function(c){
+      return '<div class="bar-row"><div class="lab">' + c.name +
+        (c.p1 ? ' <span class="pill p1">P1</span>' : '') +
+        '<small>' + c.cal + '</small></div>' +
+        '<div class="tracks">' +
+          '<div class="track"><div class="fill buy" style="width:' + (c.buy/max*100).toFixed(1) + '%"></div></div>' +
+          '<div class="track"><div class="fill sup" style="width:' + (c.sup/max*100).toFixed(1) + '%"></div></div>' +
+        '</div>' +
+        '<div class="vals"><b>' + fmt(c.buy) + '</b> 采购<br><b>' + fmt(c.sup) + '</b> 供应</div></div>';
+    }).join("");
+    axisEl.innerHTML = "<span>0</span><span>" + fmt(Math.round(max/2)) + "</span><span>" + fmt(max) + "</span>";
+    tbody.innerHTML = rows.map(function(c){
+      return '<tr' + (c.p1 ? ' class="p1row"' : '') + '><td><b>' + c.name + '</b>' +
+        (c.p1 ? ' <span class="pill p1">P1</span>' : '') +
+        '<span class="sub2">' + c.cal + ' · ' + (c.g==="sensor" ? "传感器" : "摄像头") + '</span></td>' +
+        '<td class="n">' + fmt(c.buy) + '</td><td class="n">' + fmt(c.sup) + '</td>' +
+        '<td class="n">' + (typeof c.imp==="number" ? fmt(c.imp) : c.imp) + '</td>' +
+        '<td class="n">' + (typeof c.exp==="number" ? fmt(c.exp) : c.exp) + '</td>' +
+        '<td class="num">' + c.date + '</td><td>' + c.note + '</td></tr>';
+    }).join("");
+  }
+  renderCats("all");
+
+  var btns = document.querySelectorAll(".filters button");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      renderCats(b.getAttribute("data-filter"));
+    });
+  });
+
+  /* §6 国家提及频次（抽样替代：头部摘要频次，非份额） */
+  var countries = [
+    ["越南",78],["印度",58],["中国大陆",54],["美国",40],
+    ["新加坡",21],["德国",15],["香港",15],["秘鲁",12]
+  ];
+  var cmax = 78;
+  document.getElementById("chartCountry").innerHTML = countries.map(function(c){
+    return '<div class="bar-row"><div class="lab">' + c[0] + '</div>' +
+      '<div class="tracks"><div class="track" style="height:16px"><div class="fill teal" style="width:' +
+      (c[1]/cmax*100).toFixed(1) + '%"></div></div></div>' +
+      '<div class="vals"><b>' + c[1] + '</b> 次提及</div></div>';
+  }).join("");
+  document.getElementById("axisCountry").innerHTML = "<span>0</span><span>39</span><span>78</span>";
+
+  /* §10 五维评分 /25 */
+  var scores = [
+    ["室内摄像头",21,"P1"],["室外摄像头",21,"P1"],["门铃摄像头",20,"P1"],
+    ["home security",20,"P2"],["人体存在传感器",19,"P1"],["温湿度传感器（配套）",19,"P1"],
+    ["PIR",17,"P2"],["surveillance",17,"P2"],["烟雾报警器",16,"P2"],["婴儿监护",16,"P2"],
+    ["行车记录仪",16,"P2"],["扫地机器人（观察）",16,"P2"],["烟雾传感器",15,"P3"],
+    ["燃气传感器",15,"P3"],["工业摄像头",14,"P3"],["trail",14,"P3"],
+    ["车载",10,"P3"],["摄像头模组",9,"P3"]
+  ];
+  var tierColor = {P1:"var(--orange)", P2:"var(--blue)", P3:"#8fa3ba"};
+  document.getElementById("chartScore").innerHTML = scores.map(function(s){
+    return '<div class="bar-row"><div class="lab">' + s[0] + '<small>' + s[2] + '</small></div>' +
+      '<div class="tracks"><div class="track" style="height:15px"><div class="fill" style="background:' +
+      tierColor[s[2]] + ';width:' + (s[1]/25*100).toFixed(1) + '%"></div></div></div>' +
+      '<div class="vals"><b>' + s[1] + '</b> / 25</div></div>';
+  }).join("");
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* §4B 数据：12个批次文件(2026-12-10)头部摘要原文。
+     每条公司 [公司名, 国家(文件标注, 无则空), 日期/代表产品(文件标注, 无则空)]。
+     then=采集时总数(采购商/供应商), now=§4精准AND定版数 */
+  var H = [
+  {g:"sensor", name:"PIR 红外人体", en:"PIR sensor + HS9025", batch:"第一批前3类",
+   cal:"精准 AND（HS9025 口径，与 §4 纯关键词口径不同）", then:"47 / 52（两侧列全）", now:"863 / 682（纯关键词 AND）",
+   dedup:"去重后约 12 家独立公司，TOSHIBA LIGHTING 各实体占多数，重复极重",
+   note:"HS9032 头部补充各前 10 家：采购商/供应商以 ROLLS ROYCE PLC（英国）、ROLLS-ROYCE POWER SYSTEMS AG（德国）、NINGBO EHOME（中国）为主，其余 108/92 家未逐家列出。系统内大量重复行、占位名（NO DISPONIBLE 等）照原样，未去重。",
+   buy:[["PEGATRON TECHNOLOGY INDONESIA","印尼","2026-04-02"],["EPI VIET NAM TECHNOLOGIES","越南",""],["PT SCHNEIDER ELECTRIC IT INDONESIA","",""],["TOSHIBA LIGHTING 各实体","菲律宾 / 韩国 / 中国",""]],
+   sup:[["AMERICAN HONDA MOTOR","美国",""],["COMPUTIME","香港",""],["PEGATRON","台湾",""],["BAJAJ AUTO","印度",""],["EPI VIET NAM","",""],["LEGRAND PHILIPPINES","",""],["VIETNAM SEIKO","",""]]},
+
+  {g:"sensor", p1:1, name:"人体存在传感器", en:"human presence sensor（无 HS）", batch:"第一批前3类",
+   cal:"精准 AND，无 HS", then:"65（列前 50）/ 41（列全）", now:"66 / 43",
+   dedup:"91 行（50+41）；采购商与供应商高度重合，同一批公司在两侧各出现一次，非两次独立核实",
+   note:"批次文件未分采购/供应两侧列示头部，下为合并头部；其余 15 家采购商未逐家列出。",
+   combined:[["LITE-ON TECHNOLOGY 多国实体","波兰、土耳其、泰国、西班牙、印度、韩国、美国、越南、菲律宾、英国、德国、新加坡、中国、荷兰",""],["SAMSUNG ELECTRONICS","越南 / 菲律宾",""],["LG INNOTEK","越南 / 韩国",""],["ABB 多国实体","印度、瑞典、挪威、芬兰、意大利、加拿大、西班牙、荷兰、德国、捷克、美国、墨西哥、越南",""],["RAJGURU ELECTRONICS","印度",""]]},
+
+  {g:"sensor", p1:1, name:"温湿度传感器", en:"temperature humidity sensor + HS9025", batch:"第一批前3类",
+   cal:"精准 AND", then:"540 / 410（各列前 50）", now:"542 / 412",
+   dedup:"100 行去重后 100 家独立公司",
+   note:"其余采购商 490 家、供应商 360 家未逐家列出。",
+   buy:[["PT SCHNEIDER ELECTRIC IT INDONESIA","",""],["HUAWEI DEL PERU","",""],["PT HUAWEI TECH INVESTMENT","",""],["SENSORS VIETNAM","",""],["HONEYWELL AUTOMATION INDIA","",""],["RITTAL","秘鲁",""],["EPI VIET NAM","",""],["SAMSUNG ELECTRONICS VIETNAM","",""],["SCHNEIDER ELECTRIC INDIA","",""],["TESTO INDIA","",""]],
+   sup:[["HUAWEI INTERNATIONAL","新加坡 / 香港 / 中国",""],["SCHNEIDER ELECTRIC IT LOGISTICS","",""],["E+E ELEKTRONIK","奥地利",""],["RITTAL","德国",""],["DIGI-KEY","",""],["MOUSER","",""],["XIAMEN MILESIGHT IOT","",""],["SHENZHEN FOREVER YOUNG","","WiFi 温湿度传感器 · 2026-11-17"],["TESTO","",""],["GREYSTONE","",""]]},
+
+  {g:"sensor", name:"烟雾传感器", en:"smoke sensor + HS8531", batch:"第二批 smoke-sensor",
+   cal:"系统默认排序（采集时口径）", then:"1,499 / 1,151（各取前 50）", now:"808 / 615",
+   dedup:"严格字面去重 98 家（买卖两侧重叠 2 组：SIEMENS—印度、SUMITRONICS VIETNAM—越南）；归一化拼写后 94 家",
+   note:"另有 AQARA 型号 JY-GZ 烟雾传感器（EIGENSTONE TECHNOLOGY，中国，2025-12-23）。HOCHIKI、VESTAS、RITTAL、HUAWEI 等不同国家/法律后缀分别计数，未合并。",
+   buy:[["SIEMENS","印度","2026-02-19 · OH360 多合一烟雾探测器"],["PT HUAWEI TECH INVESTMENT","印尼","2026-10-27 · ALARM BOX"],["GIANG VIET SYSTEM INTEGRATED","越南",""],["ATOS GLOBAL LLP","印度",""],["ASES SECURITY","印度",""],["SEGURICENTRO","秘鲁",""],["VESTAS WIND TECHNOLOGY VIETNAM","",""],["CONSILIUM VIET NAM","",""],["SEOJIN VIET NAM","",""],["HOCHIKI EUROPE","印度",""],["SCHNEIDER ELECTRIC IT VIETNAM","",""],["RITTAL","印度",""],["HONEYWELL AUTOMATION INDIA","",""],["SAMSUNG DISPLAY VIETNAM","",""],["PANASONIC ELECTRIC WORKS VIETNAM","",""]],
+   sup:[["SECURITON","瑞士 / 德国",""],["APOLLO FIRE DETECTORS","英国",""],["HUAWEI INTERNATIONAL","新加坡 / 香港 / 中国",""],["HONEYWELL INTERNATIONAL","马来西亚",""],["VESTAS WIND SYSTEMS","丹麦",""],["JIANGSHAN QIANSHENG TRADING","中国",""],["CONSILIUM MARINE & SAFETY","瑞典",""],["HOCHIKI ASIA PACIFIC","新加坡",""],["TEXON","韩国",""],["RAVEL ELECTRONICS","印度",""],["RITTAL","德国",""],["SIEMENS","中国 / 印度 / 新加坡",""],["HANGZHOU HIKVISION","中国","HILOOK HF-CS1"],["PANASONIC","日本",""],["HEKATRON","德国",""],["DELTA CONTROLS","加拿大",""]]},
+
+  {g:"sensor", name:"烟雾报警器", en:"smoke alarm（无 HS）", batch:"第三批 smoke-alarm",
+   cal:"无 HS，非精准（采集时口径）", then:"3,554 / 2,916（各取前 50）", now:"1,145 / 968（关键词 AND）",
+   dedup:"去重后 99 家；唯一重复 HONEYWELL INTERNATIONAL (INDIA) PVT LTD（印度，采购第 3 位、供应第 22 位）",
+   note:"已剔除无关公司：采购商 D&C VINA（越南，塑料管）；供应商 SUNGHWA PLUS、SUNGHWAPLUS（韩国，塑料管/ABS 连接件）。部分供应商平台未显示国家，记未知国家，未推断。",
+   buy:[["TRAN DUY","越南","2026-10-23 · Hochiki 烟雾探测器"],["ATOS GLOBAL LLP","印度",""],["HONEYWELL INTERNATIONAL (INDIA)","印度",""],["RAVEL ELECTRONICS","印度","光电烟雾报警器"],["VIETNAM SAFETY TECHNOLOGY","越南",""],["DAHUA TECHNOLOGY INDIA","","DHI-HY-SA2FA"],["PT HUAWEI TECH INVESTMENT","印尼",""],["SIEMENS LTD","印度","OP121"],["SAMSUNG ELECTRONICS VIETNAM","",""],["PRAMA HIKVISION INDIA","","光电烟雾报警器"]],
+   sup:[["HONEYWELL INTERNATIONAL","马来西亚","FSP-951G-E"],["HORING LIH INDUSTRIAL","台湾",""],["CARRIER FIRE & SECURITY SINGAPORE","",""],["HOCHIKI ASIA PACIFIC","新加坡",""],["SIEMENS","新加坡","OP720"],["CONSILIUM MARINE & SAFETY","瑞典",""],["SECURITON","瑞士 / 德国",""],["DAHUA TECHNOLOGY(HK)","","DHI-HY-C131"],["HANGZHOU HIKVISION","","HF-CS1"],["HIKVISION INTERNATIONAL","","HF S2E"],["EATON","英国",""],["APOLLO FIRE DETECTORS","",""],["SYSTEM SENSOR","墨西哥",""]]},
+
+  {g:"sensor", name:"燃气传感器", en:"gas sensor + HS902790", batch:"第四批 gas-sensor",
+   cal:"OR 检索，按最近交易日期降序逐家甄别", then:"1,364 / 1,152", now:"394 / 327",
+   dedup:"去重后 99 家；仅 1 组重复 SHAW MOISTURE METERS (UK)—英国（采购第 25、供应第 28）；按品牌集团合并更少",
+   note:"国家/地区覆盖合计 22 个。已剔除：汽车尾气氧/氮氧化物传感器（DENSO、NGK、TOYOTA、FORD、BOSCH 等）、医疗血气分析（ROCHE 等）、实验室分析仪器部件（AGILENT、SHIMADZU）、纯物流货代、未知国家公司（CUBIC SENSOR、HANWEI、SHANDONG 等）。纳入可燃/有毒气体传感器与气体检测报警类。",
+   buy:[["RHEEM SALES","美国","2026-12-01"],["FAUJI FERTILIZER","巴基斯坦","氨泄漏 ULTIMA X5000"],["ENERGYPETROL","厄瓜多尔","H2S"],["ASTAP","厄瓜多尔",""],["NPI PERU","秘鲁",""],["YOKOGAWA VIETNAM","",""],["ABB AUTOMATION VIETNAM","",""],["MSA DEL PERU","",""],["DRAEGER VIETNAM","",""],["MEKTEC VIETNAM","","HCl/SO2 · NEW COSMOS XPS-7"],["MSA DE COLOMBIA","",""],["SIEMENS VIETNAM","",""]],
+   sup:[["DESCON ENGINEERING FZE","美国","氨泄漏 ULTIMA X5000"],["DET TRONICS","美国","H2S"],["TELEDYNE ANALYTICAL","美国",""],["YOKOGAWA ENGINEERING ASIA","新加坡",""],["HONEYWELL ANALYTICS","美国",""],["NEW COSMOS ELECTRIC","日本","PH3"],["DRAEGER SAFETY","德国",""],["MSA SAFETY","美国 / 瑞士 / 新加坡",""],["TESTO","德国","H2S"],["HORIBA","新加坡",""],["TSI","美国",""]]},
+
+  {g:"camera", p1:1, name:"室内摄像头", en:"indoor camera + HS852589", batch:"第五批 indoor-camera",
+   cal:"文件标「精准开启」，但 §4 复核 1,124 为 OR 数、1,260 未复现不引用", then:"1,124 / 1,260（各取前 50）", now:"286 / 185",
+   dedup:"精确去重 100 家；归一化近似写法后约 94–95 家（TP LINK/TP-LINK、AMAZON COM/AMAZONCOM 等）",
+   note:"国家分布（文件单列）：采购商越南、美国、秘鲁、印度、加拿大、乌克兰、哥伦比亚、印尼、菲律宾、巴基斯坦；供应商中国大陆、香港、台湾、美国、越南、新加坡、巴拿马、波兰、泰国、葡萄牙、阿联酋及未知国家。个别最新单据含 outdoor/doorbell 等同 HS 产品，已如实保留。",
+   buy:[["VIETNAM DRAGON DISTRIBUTION","越南","2026-10-16"],["TP-LINK TECHNOLOGIES VIETNAM","",""],["TP LINK SYSTEMS","美国","2026-12-01"],["INTCOMEX PERU","秘鲁",""],["AMAZON","美国 / 加拿大",""],["CISCO COMMERCE INDIA","","Meraki MV13M"],["ANIXTER INDIA","",""],["ROKU","",""],["ARLO TECHNOLOGIES","美国","Essential3"],["POWER MOBILE LIFE","美国","Eufy · 2026-12-03"],["BOSCH","印度",""],["TP-LINK UKRAINE","",""]],
+   sup:[["HANGZHOU HUACHENG NETWORK TECHNOLOGY","中国","2026-10-16"],["CIF GROUP","美国",""],["LIANYUE VIETNAM","","2026-12-01"],["HUAQIN TELECOM HONG KONG","中国",""],["TP-LINK","新加坡 / 香港",""],["FUYU PRECISION","越南","Arlo"],["CISCO SYSTEMS","台湾 / 中国",""],["HANGZHOU HIKVISION","中国",""],["CHICONY ELECTRONICS THAILAND","",""],["BOSCH SECURITY SYSTEMS","葡萄牙",""],["VERKADA","台湾",""],["JOVISION","中国",""]]},
+
+  {g:"camera", p1:1, name:"室外摄像头", en:"outdoor camera + HS852589", batch:"第六批 outdoor-camera",
+   cal:"采集时口径（§4 复核旧 1,541/1,069 为 OR）", then:"1,541 / 1,069（各取前 50）", now:"320 / 266",
+   dedup:"精确去重 98 家；TP LINK SYSTEMS（美国）采购出现 2 次、供应出现 1 次；归一化后更低",
+   note:"非规范名称照原样：INDIVIDUALS OR ORGANIZATIONS DO NOT HAVE A TAX CODE（越南）、N/A（美国）、NO DISPONIBLE（巴拿马），部分国家显示未知国家。",
+   buy:[["VIETNAM DRAGON DISTRIBUTION","越南",""],["TP-LINK INDIA","","VIGI C445"],["PT TPLINK INDONESIA","","VIGI 5MP"],["INTCOMEX PERU","",""],["TP-LINK TECHNOLOGIES VIETNAM","",""],["AMAZON","美国 / 加拿大",""],["ARLO TECHNOLOGIES","","太阳能套装"],["CISCO","","Meraki MV52/MV72"],["BOSCH","印度",""],["XIAOMI","印尼 / 越南","CW300"],["LG INNOTEK VIETNAM","",""],["VIVINT","",""],["ROKU","",""]],
+   sup:[["HANGZHOU HUACHENG","中国",""],["CIF GROUP","美国",""],["TP-LINK","中国 / 新加坡 / 香港",""],["HUAQIN TELECOM HONG KONG","",""],["CHICONY ELECTRONICS THAILAND","","Vivint V40"],["LIANYUE VIETNAM","",""],["XIAOMI H K","香港 / 中国大陆",""],["DBG TECHNOLOGY VIETNAM","",""],["FUYU PRECISION","越南","Arlo"],["CISCO SYSTEMS","台湾 / 中国",""],["HANGZHOU HIKVISION","",""],["SHENZHEN TENDA","",""],["TIANJIN HUALAI","","Wyze"]]},
+
+  {g:"camera", p1:1, name:"门铃摄像头", en:"doorbell camera + HS852589", batch:"第七批 doorbell-home-security",
+   cal:"OR 检索", then:"324 / 247（各取前 50）", now:"132 / 99",
+   dedup:"100 行实际 97 个独立组合；重复 3 组均为空格差异（HQ TELECOM—美国、AMAZON COM SERVICES LLC DGL—美国、DAHUA TECHNOLOGY HK—中国大陆）",
+   note:"部分公司名为平台截断显示（如 GOERTEK SMART TECHNOLOGY VINA COMPA），按页面显示记录。",
+   buy:[["AMAZON","美国","2026-12-01"],["CLOUD NETWORK TECHNOLOGY SINGAPORE 多国实体","美国 / 英国 / 荷兰 / 越南 / 德国 / 台湾 / 捷克 / 中国大陆 / 加拿大 / 澳大利亚",""],["POWER MOBILE LIFE","美国","Eufy · 2026-12-03"],["EZTECH DIGITAL","","Reolink"],["HQ TELECOM SINGAPORE","","BDM00300U"],["TP-LINK","","KD110"],["GOERTEK VINA","越南","Ring"],["PANASONIC VIETNAM","","VL-VC3530BX"]],
+   sup:[["DBG TECHNOLOGY VIETNAM","","BDM00300U"],["FUYU PRECISION","越南",""],["HUAQIN TELECOM HONG KONG","",""],["GOERTEK SMART TECHNOLOGY VINA","",""],["CHICONY THAILAND","",""],["SHENZHEN REOLINK","",""],["LIANYUE VIETNAM","","KD110"],["HANGZHOU HIKVISION","",""],["ANKER","","Eufy"],["SERCOMM","",""],["DAHUA","",""],["TP-LINK","","TAPO D230S1"]]},
+
+  {g:"camera", name:"home security camera", en:"home security camera + HS852589", batch:"第七批 doorbell-home-security",
+   cal:"OR 检索，部分最新交易为门铃等关联品类，已如实保留", then:"2,423 / 1,650（各取前 50）", now:"153 / 84",
+   dedup:"100 行实际 94 个独立组合；买卖两侧重合 4 组（CLOUD NETWORK—香港、WELDEX—美国、TP-LINK SYSTEMS—美国、FUYU—越南）",
+   note:"",
+   buy:[["CLOUD NETWORK TECHNOLOGY SINGAPORE 多国实体","",""],["WELDEX","美国",""],["INTCOMEX PERU","",""],["TP-LINK SYSTEMS","美国",""],["PT TPLINK INDONESIA","",""],["XIAOMI TECHNOLOGY INDIA","","360 Home Security Camera 2K"],["NIGHT OWL","",""],["SIMPLISAFE","",""],["SWANN","",""],["FUYU PRECISION","越南",""]],
+   sup:[["PRECISION TECHNOLOGY COMPONENT FULIAN","",""],["FUYU PRECISION","越南",""],["CIF GROUP","",""],["HANGZHOU HIKVISION","",""],["HANWHA TECHWIN SECURITY VIETNAM","",""],["HANGZHOU EZVIZ","","CS-H9C"],["ZHUHAI XIAOMI","",""],["SHENZHEN TENDA","",""],["HUAQIN","",""],["IDIS","韩国",""],["SODA VISION","新加坡",""]]},
+
+  {g:"camera", name:"婴儿监护器", en:"baby monitor + HS852589", batch:"第八批 baby-monitor",
+   cal:"精准开启（采集时口径）", then:"132 / 91（各取前 50）", now:"121 / 83",
+   dedup:"100 行实际 100 家独立公司；同名不同国家分别计（如 PEACH IMPORTS LLP 印度与未知国家计 2 家）",
+   note:"另有较多厄瓜多尔个人买家，代表产品多为 1080P 有线摄像头当 baby monitor 用；UPS/FEDEX 等物流方作为供应商行出现，系平台原样。部分公司名为原始单据字段（N/A、NO DISPONIBLE、个人姓名等），原样保留。",
+   buy:[["PEACH IMPORTS LLP","印度","BOIFUN"],["POWER MOBILE LIFE","美国","Eufy"],["NAZER ENTERPRISE","印度","LOLLIPOP CAMERA"],["BLUMAPLE LLP","印度","VTECH"],["MIKU","美国","MK56A00SOLO"],["INTCOMEX PERU","","NEXXT NHC-B200"],["AMAZON COM CA","",""],["PRAMA HIKVISION INDIA","",""],["DAHUA TECHNOLOGY INDIA","",""],["VVDN TECHNOLOGIES","印度","CUBO AI PLUS"],["GERRY S INTERNATIONAL","巴基斯坦","SM650"]],
+   sup:[["MY USA MARKETPLACE","美国","BOIFUN"],["CIF GROUP","",""],["ANKER INNOVATIONS","中国大陆",""],["MASTERWORK AOITEK TECH","台湾","LOLLIPOP CAMERA"],["THUNDERCOMM IOT TECHNOLOGY","中国大陆 / 香港","MIKU"],["UMBRA HK","",""],["BEABA ASIA","香港","ZEN CONNECT"],["TENSUN NETWORK","","ABM600"],["YIWU ZHUOYANG","",""],["AMAZON EXPORT SALES","中国大陆","VTECH"]]},
+
+  {g:"camera", name:"surveillance camera", en:"surveillance camera + HS852589", batch:"第九批 surveillance-trail",
+   cal:"OR 检索（文件注明与精确口径不同、勿混用）", then:"3,301 / 3,298（各取前 50）", now:"2,983 / 2,247",
+   dedup:"100 行实际 96 家；买卖两侧重合 3 组（GOERTEK TECHNOLOGY VINA—越南、STREAMAX—越南、INDIVIDUALS OR ORGANIZATIONS—越南）",
+   note:"越南采购商占比很高。真安防大池，与 smart camera 伞形词严禁拼用（§7）。",
+   buy:[["SECURE HOUSE LTD","越南",""],["CE LINK","美国 / 香港",""],["AMAZON","美国 / 英国 / 荷兰",""],["TP-LINK VIETNAM","",""],["HANWHA VISION","美国 / 欧洲 / 日本 / 澳洲",""],["TOA","日本",""],["GOERTEK","香港 / 美国",""],["SNAP ONE","",""],["SAMSUNG ELECTRONICS VIETNAM","",""],["BOSCH VIETNAM","",""]],
+   sup:[["HANGZHOU HIKVISION","",""],["海康","",""],["HANWHA TECHWIN SECURITY VIETNAM","",""],["DBG TECHNOLOGY VIETNAM","",""],["GOERTEK VINA","",""],["HANGZHOU EZVIZ","",""],["CE LINK VIETNAM","",""],["TP-LINK","新加坡 / 香港",""],["HONEYWELL","马来西亚",""],["VIVOTEK","台湾",""],["IDIS","韩国",""],["ZHEJIANG DAHUA","",""],["TIANDY","",""]]},
+
+  {g:"camera", name:"trail camera", en:"trail camera + HS852589", batch:"第九批 surveillance-trail",
+   cal:"OR 检索", then:"153 / 160（各取前 50）", now:"139 / 149",
+   dedup:"100 行实际 99 家；仅买卖两侧重合 1 组（PROMETHEUS GROUP LLC—美国）",
+   note:"户外/狩猎品牌为主。个别最新交易信息与品类不完全吻合，已按原文保留；国家栏未知国家为页面原文。",
+   buy:[["EXODUS DIRECT","美国",""],["PRADCO OUTDOOR BRANDS","美国","EDGE CELLULAR"],["ASIM NAVIGATION INDIA","","BROWNING"],["PROMETHEUS GROUP","美国",""],["SPYPOINT","加拿大 / 美国",""],["BASS PRO SHOPS","",""],["ATM RETAIL","印度","STEALTH CAM"],["BUSHNELL","",""],["CABELAS","加拿大",""]],
+   sup:[["SHENZHEN LONG ZHI YUAN","中国大陆",""],["DOBEST","美国",""],["RICHFULL","中国大陆",""],["SERCOMM","菲律宾","EDGE CELLULAR"],["PROMETHEUS GROUP","泰国 / 菲律宾 / 美国",""],["SHIBAKAWA THAILAND","",""],["CIF GROUP","",""],["LIMITLESS USA","",""]]},
+
+  {g:"camera", name:"工业摄像头", en:"industrial camera + HS852589", batch:"第十批 industrial-camera",
+   cal:"文件标「精准开启」，但 §4 复核旧 1,388/1,279 作废、约砍半", then:"1,388 / 1,279（各取前 50）", now:"651 / 604",
+   dedup:"规范化去重 93 家（采购 50 行→46，供应 50 行→49，买卖重合 2 家）；不分国家只按公司名去重为 89 家",
+   note:"采购侧印度+越南制造/自动化线为主。个别名称页面本身截断，已照实保留。",
+   buy:[["PRAMA HIKVISION INDIA","印度","MV-CS023"],["OMRON AUTOMATION","印度",""],["BALLUFF AUTOMATION INDIA","",""],["SANDVIK MINING","印度","矿用相机部件"],["GOERTEK TECHNOLOGY VINA","越南","KEYENCE CA-H500MX"],["RTC TECHNOLOGY","越南",""],["COGNEX SENSORS INDIA","",""],["FOXCONN HON HAI INDIA","",""],["CANON VIETNAM","",""],["SAMSUNG ELECTRONICS VIETNAM","",""],["PEGATRON VIETNAM","",""],["LUXSHARE","越南",""],["FUYU PRECISION","越南",""],["WISTRON VIETNAM","",""]],
+   sup:[["HANGZHOU HIKROBOT INTELLIGENT","中国大陆",""],["OMRON","日本",""],["NANNING GOERTEK","",""],["BALLUFF","德国",""],["SODA VISION","新加坡","BASLER"],["COGNEX IRELAND","爱尔兰 / 中国大陆",""],["ZHEJIANG HUARAY","",""],["BASLER ASIA","新加坡",""],["FLIR","香港",""],["SUZHOU DCCK","",""],["SANDVIK","芬兰 / 中国大陆",""],["LUXSHARE","香港",""],["OPT MACHINE VISION","中国大陆",""],["BAUMER","德国 / 印度",""],["ANIXTER","美国",""]]},
+
+  {g:"camera", name:"车载摄像头", en:"vehicle camera + HS852589", batch:"第十一批 vehicle-camera",
+   cal:"精准 AND（keyword_operator=AND），与 §4 定版一致", then:"125 / 66（各取前 50）", now:"125 / 66（AND）；OR 428 / 305",
+   dedup:"严格字面去重 100 家；疑似同一实体拼写/国家变体未合并，实体归并后少于 100",
+   note:"双口径严禁拼用：OR 口径头部为 HYUNDAI MOTOR INDIA、MOBIS INDIA、MARUTI SUZUKI、MCNEX VINA（整车厂需求）；AND 口径头部为 SUZUKI 各国经销商，大量为 SPARE PARTS FOR MARUTI SUZUKI VEHICLE-CAMERA 备件单据。",
+   buy:[["SUZUKI AUTO SOUTH AFRICA","",""],["SUZUKI PHILIPPINES","",""],["M/S MACH INDIA","","JM600 H5"],["SUZUKI MOTOR DE MEXICO","",""],["PT SUZUKI INDOMOBIL SALES","",""],["MERCEDES-BENZ INDIA","",""],["LG ELECTRONICS VEHICLE COMPONENTS","美国",""],["TESLA MOTORS PHILIPPINES","","FASCIA CAMERA"],["ZF COMMERCIAL VEHICLE","印度","JM600 H2"],["MAGNA MIRROR SYSTEMS","美国",""]],
+   sup:[["MARUTI SUZUKI INDIA","印度 / 未知国家",""],["WUHAN JIMU INTELLIGENT TECHNOLOGY","","JM600 H5"],["STREAMAX TECHNOLOGY","",""],["MERCEDES-BENZ AG","德国",""],["LG ELECTRONICS VIETNAM HAI PHONG","中国大陆 / 土耳其 / 越南 / 未知国家",""],["HOWEN TECHNOLOGIES","",""],["ROBERT BOSCH","德国",""],["UAB TELETONIKA TELEMATICS","立陶宛",""],["JIMU INTELLIGENT","",""]]},
+
+  {g:"camera", name:"行车记录仪", en:"dashcam + HS852589", batch:"第十二批 dashcam-camera-module",
+   cal:"OR 检索", then:"656 / 558（各取前 50）", now:"657 / 560",
+   dedup:"100 行对应 100 家独立公司，无重复行；SHENZHEN LINGDU TECHNOLOGY（中国大陆/香港）按不同国家计 2 家",
+   note:"§4 定版旧出口 1,907 未复现、作废（本批文件记进口 2,644、出口 1,907）。",
+   buy:[["ARK IMPORT & EXPORT","印度","4K WIFI GPS"],["HYUNDAI MOBIS","印度",""],["HIKVISION INDIA","","AE-DC5313-C6"],["KUKWANG TELECOM","越南",""],["PT GLOBAL SUKSES SOLUSI","印尼",""],["HIKVISION USA","",""],["LG ELECTRONICS INDIA","",""],["HARMAN INDIA","",""],["INTCOMEX PERU","",""],["PRAMA HIKVISION","印度",""]],
+   sup:[["MOTREX","马来西亚",""],["HIKVISION INTERNATIONAL","",""],["HOWEN TECHNOLOGIES","",""],["HANGZHOU HIKVISION","",""],["TRANSCEND","台湾",""],["PITTASOFT","韩国",""],["GEOTAB","加拿大",""],["DR ING H C F PORSCHE","德国",""]]},
+
+  {g:"camera", name:"摄像头模组", en:"camera module + HS852581", batch:"第十二批 dashcam-camera-module",
+   cal:"OR 检索", then:"75 / 58（各取前 50）", now:"54 / 40（AND）；OR 75 / 58",
+   dedup:"100 行对应 98 家独立公司；重复 2 组均为买卖交叉（ASUS TECHNOLOGY (VIETNAM)—越南、TOP INTERCUBE ELECTRONICS VINA—越南）",
+   note:"供应商第 29 家 NAMUGA PHU THO TECHNOLOGY 交易总单据量 9,567，相邻行 CHEMTRONICS 的 19,697 勿混淆。",
+   buy:[["ANAM ELECTRONICS VIET NAM","",""],["GLORY PHILIPPINES","",""],["PARTRON VINA","",""],["SUNLIN VIETNAM","",""],["NIDEC VIET NAM","",""],["ASUS TECHNOLOGY VIETNAM","",""],["KUNSHAN Q TECHNOLOGY","","三星 Galaxy 模组"],["INTEGRATED MICRO-ELECTRONICS","菲律宾",""],["SAMSUNG INDIA ELECTRONICS","",""]],
+   sup:[["SUNLIN ELECTRONICS","韩国",""],["ANAM ELECTRONICS HK","",""],["PARTRON","韩国",""],["TOP ENGINEERING","韩国",""],["POWERLOGICS","韩国",""],["ASUS GLOBAL","新加坡",""],["LG INNOTEK VIETNAM","",""],["SHARP","日本",""],["YAMAHA","日本",""]]}
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function coList(rows){
+    return '<ul class="co-list">' + rows.map(function(r){
+      var meta = [r[1], r[2]].filter(Boolean).join(" · ");
+      return '<li data-co="' + esc((r[0]+" "+r[1]+" "+r[2]).toLowerCase()) + '"><span class="nm">' + esc(r[0]) + '</span>' +
+        (meta ? '<span class="mt">' + esc(meta) + '</span>' : '') + '</li>';
+    }).join("") + '</ul>';
+  }
+  function countriesOf(c){
+    var seen = {}, out = [];
+    [c.buy||[], c.sup||[], c.combined||[]].forEach(function(rows){
+      rows.forEach(function(r){
+        (r[1]||"").split(/[、\/]/).forEach(function(x){
+          x = x.trim(); if(x && !seen[x]){ seen[x]=1; out.push(x); }
+        });
+      });
+    });
+    return out;
+  }
+
+  var wrap = document.getElementById("headCats");
+  wrap.innerHTML = H.map(function(c, i){
+    var cols;
+    if(c.combined){
+      cols = '<div class="co-col buy"><h4><span class="side"></span>头部公司（文件合并列示 ' + c.combined.length + ' 条，买卖两侧高度重合）</h4>' + coList(c.combined) + '</div>';
+    } else {
+      cols = '<div class="co-col buy"><h4><span class="side"></span>采购商头部（文件列示 ' + c.buy.length + ' 条）</h4>' + coList(c.buy) + '</div>' +
+             '<div class="co-col sup"><h4><span class="side"></span>供应商头部（文件列示 ' + c.sup.length + ' 条）</h4>' + coList(c.sup) + '</div>';
+    }
+    var cs = countriesOf(c);
+    return '<details class="headcat" data-g="' + c.g + '"' + (c.p1 ? ' data-p1="1" open' : '') + '>' +
+      '<summary>' + esc(c.name) + (c.p1 ? ' <span class="pill p1">P1</span>' : '') +
+      ' <span class="cnt">' + esc(c.en) + ' · ' + (c.g==="sensor" ? "传感器" : "摄像头") + ' · ' + esc(c.batch) + '</span></summary>' +
+      '<p class="head-meta">采集时口径：' + esc(c.cal) + '<br>' +
+      '采集时总数（采购商/供应商）：<b class="num">' + esc(c.then) + '</b>；§4 精准 AND 定版：<b class="num">' + esc(c.now) + '</b>（两套数不可混用）<br>' +
+      '去重：' + esc(c.dedup) + '<br>' +
+      '头部列示国家提及：' + (cs.length ? esc(cs.join("、")) : "文件未标注国家") + '</p>' +
+      '<div class="co-grid"' + (c.combined ? ' style="grid-template-columns:1fr"' : '') + '>' + cols + '</div>' +
+      (c.note ? '<p class="head-note">' + esc(c.note) + '</p>' : '') +
+      '</details>';
+  }).join("");
+
+  var cards = Array.prototype.slice.call(wrap.querySelectorAll("details.headcat"));
+  var filter = "all", query = "";
+  function apply(){
+    var any = false;
+    cards.forEach(function(card){
+      var okG = filter==="all" || (filter==="p1" ? card.hasAttribute("data-p1") : card.getAttribute("data-g")===filter);
+      var hits = 0;
+      card.querySelectorAll(".co-list li").forEach(function(li){
+        var hit = !query || li.getAttribute("data-co").indexOf(query) >= 0;
+        li.style.display = hit ? "" : "none";
+        if(hit) hits++;
+      });
+      var show = okG && hits > 0;
+      card.style.display = show ? "" : "none";
+      if(show){ any = true; if(query) card.open = true; }
+    });
+    document.getElementById("headEmpty").style.display = any ? "none" : "block";
+  }
+  var fbtns = document.querySelectorAll("#headFilters button");
+  fbtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      fbtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      filter = b.getAttribute("data-hfilter");
+      apply();
+    });
+  });
+  document.getElementById("headSearch").addEventListener("input", function(e){
+    query = e.target.value.trim().toLowerCase();
+    apply();
+  });
+  document.getElementById("headExpand").addEventListener("click", function(){
+    cards.forEach(function(c){ if(c.style.display!=="none") c.open = true; });
+  });
+  document.getElementById("headCollapse").addEventListener("click", function(){
+    cards.forEach(function(c){ c.open = false; });
+  });
+})();
+</script>
+</body>
+</html>
